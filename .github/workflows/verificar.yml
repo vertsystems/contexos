@@ -17,13 +17,16 @@ jobs:
   sistema:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+        # Actions fixadas por SHA (e não por tag móvel): uma tag como @v7 pode ser
+        # reapontada pra um commit malicioso; o SHA não. O comentário guarda a versão
+        # legível. Pra atualizar, trocar SHA e comentário juntos.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         # fetch-depth: 0 — o `segredo` enumera por `git ls-files`, que não precisa
         # do histórico, mas o checkout completo evita surpresa se um check futuro
         # olhar commits.
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "20"
       - name: sistema
