@@ -21,10 +21,14 @@
  * onde o texto precisa citar as duas IAs de propósito: a pergunta da instalação,
  * o README, o catálogo de skills externas.
  *
- * Também é o que sincroniza depois do /atualizar-sistema: a versão nova chega no
- * formato do Claude Code (.claude/skills/), e rodar `codex` de novo converte só o
- * que chegou, sobrescrevendo skill do produto e preservando skill que o usuário
- * criou.
+ * Skill com o mesmo nome nas duas pastas: fica a que veio da pasta da outra IA.
+ * Se o conteúdo for diferente (já descontada a conversão), a que estava aqui vai
+ * antes pro _backup/<data-hora>/skills/ e a saída avisa com ⚠, nunca com ✓.
+ * Skill que só existe numa das pastas passa intacta.
+ *
+ * A atualização do sistema (scripts/atualizar.js) não passa por aqui: ela usa
+ * caminhoNaBase() e conteudoNaBase() pra escrever a versão nova direto no
+ * formato da base. As regras de conversão moram só neste arquivo.
  */
 
 const fs = require("fs");
@@ -82,6 +86,80 @@ function converterTexto(t, de, para) {
     .split(PROTEGIDO)
     .map((p, i) => (i % 2 ? p : rs.reduce((acc, [re, sub]) => acc.replace(re, sub), p)))
     .join("");
+}
+
+/** Arquivo que a conversão reescreve: README e .md de templates/ e da pasta de skills. */
+function ehTextoDaIA(rel, ia) {
+  const r = barra(rel);
+  return r === "README.md" || (/\.md$/i.test(r) && (r.startsWith("templates/") || r.startsWith(barra(ia.skills) + "/")));
+}
+
+/**
+ * Caminho na base de um arquivo publicado. O Contex OS sai sempre no formato do
+ * Claude Code; numa base Codex, .claude/skills/ vira .agents/skills/ e o molde
+ * templates/perfis/claude-md-* vira agents-md-*.
+ */
+function caminhoNaBase(relPublicado, ia) {
+  const pub = IAS.claude;
+  let r = barra(relPublicado);
+  if (ia.id === pub.id) return r;
+  const sk = barra(pub.skills) + "/";
+  if (r.startsWith(sk)) r = barra(ia.skills) + "/" + r.slice(sk.length);
+  const perfil = "templates/perfis/" + pub.prefixoPerfil;
+  if (r.startsWith(perfil)) r = "templates/perfis/" + ia.prefixoPerfil + r.slice(perfil.length);
+  return r;
+}
+
+/** Conteúdo (Buffer) de um arquivo publicado, como ele fica na base. */
+function conteudoNaBase(relPublicado, buf, ia) {
+  const pub = IAS.claude;
+  if (ia.id === pub.id || !ehTextoDaIA(caminhoNaBase(relPublicado, ia), ia)) return buf;
+  return Buffer.from(converterTexto(buf.toString("utf8"), pub, ia), "utf8");
+}
+
+/** Pasta nova de backup, relativa à raiz: _backup/AAAA-MM-DD-HHMMSS. Não cria. */
+function pastaBackup(raiz, agora = new Date()) {
+  const d2 = (n) => String(n).padStart(2, "0");
+  const nome = `${agora.getFullYear()}-${d2(agora.getMonth() + 1)}-${d2(agora.getDate())}-${d2(agora.getHours())}${d2(agora.getMinutes())}${d2(agora.getSeconds())}`;
+  let rel = path.join("_backup", nome);
+  for (let i = 2; fs.existsSync(path.join(raiz, rel)); i++) rel = path.join("_backup", `${nome}-${i}`);
+  return rel;
+}
+
+/**
+ * Onde um arquivo da base fica dentro do backup. A pasta de skills vira só
+ * skills/: dentro do backup não pode existir .claude/skills nem .agents/skills,
+ * senão a IA carregaria a cópia guardada como skill de verdade.
+ */
+function caminhoNoBackup(relBase) {
+  const r = barra(relBase);
+  for (const ia of Object.values(IAS)) {
+    const sk = barra(ia.skills) + "/";
+    if (r.startsWith(sk)) return "skills/" + r.slice(sk.length);
+  }
+  return r;
+}
+
+function copiar(de, para) {
+  if (fs.statSync(de).isDirectory()) {
+    for (const f of fs.readdirSync(de)) copiar(path.join(de, f), path.join(para, f));
+    return;
+  }
+  fs.mkdirSync(path.dirname(para), { recursive: true });
+  fs.copyFileSync(de, para);
+}
+
+/** A skill da outra IA, convertida, é igual à daqui? Compara arquivo por arquivo. */
+function mesmaSkill(origem, destino, de, para) {
+  const ler = (dir) => new Map(listar(dir).map((f) => [barra(path.relative(dir, f)), fs.readFileSync(f)]));
+  const a = ler(origem), b = ler(destino);
+  if (a.size !== b.size) return false;
+  for (const [rel, buf] of a) {
+    if (!b.has(rel)) return false;
+    const conv = /\.md$/i.test(rel) ? Buffer.from(converterTexto(buf.toString("utf8"), de, para), "utf8") : buf;
+    if (!conv.equals(b.get(rel))) return false;
+  }
+  return true;
 }
 
 function mdsDe(dir) {
@@ -198,18 +276,31 @@ function converter(raiz, alvoId) {
   const paraSkills = path.join(raiz, alvo.skills);
   if (fs.existsSync(deSkills)) {
     fs.mkdirSync(paraSkills, { recursive: true });
-    let movidas = 0, substituidas = 0;
+    let movidas = 0, substituidas = 0, backup = null;
+    const diferentes = [];
     for (const nome of fs.readdirSync(deSkills)) {
       const origem = path.join(deSkills, nome);
       if (!fs.statSync(origem).isDirectory()) continue;
       const destino = path.join(paraSkills, nome);
-      if (fs.existsSync(destino)) { rmrf(destino); substituidas++; } else movidas++;
+      if (fs.existsSync(destino)) {
+        // Mesmo nome dos dois lados: só substitui em silêncio se for a mesma skill.
+        if (!mesmaSkill(origem, destino, outra, alvo)) {
+          backup = backup || pastaBackup(raiz);
+          copiar(destino, path.join(raiz, backup, caminhoNoBackup(path.join(alvo.skills, nome))));
+          diferentes.push(nome);
+        }
+        rmrf(destino); substituidas++;
+      } else movidas++;
       fs.renameSync(origem, destino);
     }
     const sobras = fs.existsSync(path.join(raiz, outra.raiz)) ? listar(path.join(raiz, outra.raiz)) : [];
     rmrf(path.join(raiz, outra.raiz));
     log.push(`skills: ${movidas} movidas e ${substituidas} substituídas em ${barra(alvo.skills)}/; ${outra.raiz}/ removida` +
       (sobras.length ? ` (junto com ${sobras.length} arquivo(s) que só a ${outra.nome} usava)` : ""));
+    if (diferentes.length)
+      log.push(`⚠ ${diferentes.length} skill(s) estavam nas duas pastas com conteúdo diferente: ${diferentes.join(", ")}. ` +
+        `Ficou a versão de ${barra(outra.skills)}/; a que estava em ${barra(alvo.skills)}/ foi guardada em ${barra(backup)}/skills/. ` +
+        `Comparar as duas e trazer de volta o que for do usuário.`);
   }
 
   // ── 2. moldes de perfil: claude-md-* ↔ agents-md-* ──
@@ -317,7 +408,7 @@ function main() {
     const log = converter(raiz, cmd);
     console.log(`\nIA: ${IAS[cmd].nome}`);
     if (!log.length) console.log("  ✓ já estava nesse formato, nada a mudar");
-    log.forEach((l) => console.log("  ✓ " + l));
+    log.forEach((l) => console.log("  " + (l.startsWith("⚠") ? l : "✓ " + l)));
     const pedacos = pedacosDe(raiz, IAS[cmd === "claude" ? "codex" : "claude"], arquivosDeTexto(raiz, IAS[cmd]));
     if (pedacos.length) {
       console.log(`  ✗ ainda há ${pedacos.length} referência(s) à outra IA:`);
@@ -331,5 +422,8 @@ function main() {
   }
 }
 
-module.exports = { IAS, MARCA_VISITA, detectar, pedacosDe, arquivosDeTexto, converterTexto, textoVisita };
+module.exports = {
+  IAS, MARCA_VISITA, detectar, pedacosDe, arquivosDeTexto, converterTexto, textoVisita, converter, barra,
+  ehTextoDaIA, caminhoNaBase, conteudoNaBase, pastaBackup, caminhoNoBackup, copiar,
+};
 if (require.main === module) main();

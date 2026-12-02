@@ -14,25 +14,21 @@ Diferença que importa:
 - **`/atualizar`** → atualiza a memória do **seu negócio** (clientes, foco, estrutura)
 - **`/atualizar-sistema`** → atualiza o **Contex OS** (skills, templates, correções)
 
-O que é do sistema e pode ser substituído: `.claude/skills/` (só as que vieram do produto), `templates/`, `scripts/`, `.env.example`, `LICENSE`, `README.md`.
+O que é do sistema e pode ser substituído: as skills que vieram do produto, `templates/`, `scripts/`, `.env.example`, `LICENSE`, `README.md`.
 
-O que é do usuário e **nunca** se toca: `_memoria/`, `identidade/`, `CLAUDE.md`, `.env`, e toda pasta de trabalho (`conteudo/`, `site/`, `propostas/`, `clientes/`, `materiais/`…).
+O que é do usuário e **nunca** se toca: `_memoria/`, `identidade/`, `CLAUDE.md`, `.env`, as skills que ele criou, e toda pasta de trabalho (`conteudo/`, `site/`, `propostas/`, `clientes/`, `materiais/`…).
 
-<!-- ia:inicio -->
-**A versão nova chega sempre no formato do Claude Code** (`.claude/skills/`,
-`templates/perfis/claude-md-*`, texto falando em `CLAUDE.md`). É assim que o
-Contex OS é publicado, independente da IA da base. Numa base Codex, o passo 2 traz
-essas pastas como estão e o passo 2b converte o que chegou com
-`node scripts/ia.js codex`. Numa base Claude Code, rodar `node scripts/ia.js claude`
-no mesmo ponto só regenera o `AGENTS.md` de visita, e não custa nada.
-`node scripts/ia.js status` diz qual é a base.
-<!-- ia:fim -->
+Quem decide o que entra é o `scripts/atualizar.js`, não esta skill. Ele compara
+arquivo por arquivo com o histórico do produto e separa o que é versão antiga
+intocada (troca) do que o usuário editou (fica, a menos que ele peça a nova).
+Tudo que ele sobrescreve vai antes pro `_backup/`, e a versão nova já sai no
+formato da IA da base. Esta skill só busca, mostra, pergunta e confere.
 
 ---
 
 ## Workflow
 
-### Passo 1 — Ver o que mudou, antes de mexer
+### Passo 1 — Buscar a versão nova
 
 **Se o repositório do Contex OS está configurado** (o `/instalar` deixa como `contexos`):
 
@@ -49,80 +45,68 @@ O GitHub redireciona o endereço antigo por um tempo, mas não pra sempre.
 
 ```bash
 git fetch contexos main
-git log --oneline HEAD..contexos/main
 ```
-
-Se não houver nada novo: "Você já está na versão mais recente" e parar.
-
-Se houver, mostrar o resumo do que mudou (mensagens de commit, em linguagem normal) e perguntar se aplica.
 
 **Se não houver git** (ele baixou o zip), seguir pelo Passo 4.
 
-### Passo 2 — Trazer só as pastas do sistema
-
-Essa é a parte que protege o trabalho dele. Em vez de `git pull` (que mistura tudo e gera conflito no `CLAUDE.md` e na memória), trazer **só** o que é do produto:
-
-<!-- ia:inicio -->
-```bash
-git checkout contexos/main -- .claude/skills templates scripts .env.example LICENSE README.md
-```
-
-O caminho é `.claude/skills` mesmo numa base Codex: é o nome da pasta **no
-repositório de origem**, não na base. Nada fora dessa lista é tocado. Memória,
-marca e trabalho ficam exatamente como estavam.
-
-### Passo 2b — Converter o que chegou pro formato da base
+### Passo 2 — Ver o plano, antes de mexer
 
 ```bash
-node scripts/ia.js codex     # base Codex: move o que chegou em .claude/skills/ pra .agents/skills/ e reescreve
-node scripts/ia.js claude    # base Claude Code: só regenera o AGENTS.md de visita
+node scripts/atualizar.js plano
 ```
 
-Na base Codex, o script trata `.claude/skills/` recém-chegada como a remessa do
-produto: cada skill de lá substitui a de mesmo nome em `.agents/skills/`, skill
-que só existe em `.agents/skills/` (a que o usuário criou) fica intocada, e
-`.claude/` some de novo. Templates e README que chegaram também são reescritos.
-Rodar **antes** do Passo 3 conferir a lista final.
-<!-- ia:fim -->
+Só lê. Se disser "já está na versão mais recente", falar isso e parar.
 
-### Passo 3 — Cuidar das skills personalizadas
+Senão, contar em linguagem normal o que vem: skills novas (uma linha do que cada
+uma faz), skills atualizadas, e o resumo dos commits que o plano lista. Depois
+perguntar se aplica.
 
-Skill que o usuário criou (pelo `/mapear-rotinas` ou na mão) **não vem do produto e não pode ser perdida**. O comando acima não apaga arquivo que só existe local, mas conferir mesmo assim:
+Três grupos pedem atenção:
 
-Antes de aplicar, listar o que existe em `.claude/skills/` e comparar com o que vem do repositório. Skill que só existe local é personalizada: avisar que foi preservada, e nunca sobrescrever.
+- **Editadas por você, sem novidade do produto:** ficam como estão. Só avisar
+- **Conflito, você editou e o produto também mudou:** mostrar o que a versão
+  nova muda, lendo a do produto com `git show contexos/main:<caminho no produto>`
+  e comparando com a dele, e perguntar uma por uma se ele **mantém a dele** ou
+  **fica com a nova**. Se a nova tiver algo que ele quer e a dele também, a
+  resposta pode ser "fica com a nova e depois a gente reaplica o seu ajuste": a
+  dele vai estar no `_backup/`
+- **Suas, fora do produto:** skills que ele criou. Intocadas, só avisar
 
-Se uma skill do produto foi **editada pelo usuário**, o `checkout` vai substituir a versão dele.
-
-`git status` não serve pra detectar isso: depois que ele roda `/salvar`, tudo está commitado e o status vem limpo mesmo com a skill alterada. A comparação certa é contra a versão do produto:
+### Passo 3 — Aplicar
 
 ```bash
-git diff --name-only HEAD contexos/main -- .claude/skills
+node scripts/atualizar.js aplicar
+node scripts/atualizar.js aplicar --substituir carrossel,proposta   # as que ele escolheu trocar pela nova
 ```
 
-Isso lista o que diverge, misturando edição dele com novidade da versão nova. Pra separar, olhar o que mudou de cada lado desde o ponto em comum:
+Sem `--substituir`, todo conflito fica com a versão dele. Nome errado no
+`--substituir` faz o comando parar antes de escrever qualquer coisa.
 
-```bash
-base=$(git merge-base HEAD contexos/main)
-git diff --name-only $base HEAD -- .claude/skills        # o que ELE mexeu
-git diff --name-only $base contexos/main -- .claude/skills # o que o PRODUTO mudou
-```
+O comando grava `.contexos-versao` (a versão aplicada, que a próxima
+atualização usa pra saber o que o produto mudou) e roda o `scripts/ia.js` da
+versão nova pra regenerar o arquivo de visita da outra IA.
 
-Skill que aparece nas duas listas é conflito real: mostrar o que a versão nova traz e perguntar se mantém a dele ou aceita a nova. **Nunca sobrescrever em silêncio.**
+Se `scripts/atualizar.js` não existir (instalação de antes dele), trazer só a
+pasta de scripts primeiro, com `git checkout contexos/main -- scripts`, e voltar
+pro Passo 2.
 
-Se o workspace não for repositório git (ele baixou o zip), essa detecção não existe: nesse caso, avisar antes de aplicar que edição local em skill do produto será substituída.
+### Passo 4 — Sem git: baixar e aplicar da pasta
 
-### Passo 4 — Sem git: baixar e sincronizar
-
-Se ele não clonou (baixou o zip), fazer o mesmo por download, numa pasta temporária:
+Se ele não clonou (baixou o zip), baixar a versão nova numa pasta temporária:
 
 ```bash
 curl -L https://github.com/vertsystems/contexos/archive/refs/heads/main.tar.gz -o /tmp/contexos.tgz
 mkdir -p /tmp/contexos-novo && tar -xzf /tmp/contexos.tgz -C /tmp/contexos-novo --strip-components=1
+node scripts/atualizar.js plano /tmp/contexos-novo
+node scripts/atualizar.js aplicar /tmp/contexos-novo
 ```
 
-Depois copiar **só** `.claude/skills/`, `templates/`, `scripts/`, `.env.example`, `LICENSE` e `README.md` de `/tmp/contexos-novo/` pra cá (o nome da pasta de skills é o do repositório de origem, mesmo que a base seja outra IA), rodar o Passo 2b, e limpar a pasta temporária no fim.
+Sem histórico, o script não tem como saber se um arquivo diferente foi editado
+por ele: troca pela versão nova e guarda o daqui no `_backup/`. Avisar isso
+**antes** de aplicar, com a lista que o plano mostra. Limpar a pasta temporária
+no fim.
 
-Aproveitar pra sugerir: "Da próxima vez fica mais fácil se você clonar em vez de baixar o zip, aí a atualização é automática."
+Aproveitar pra sugerir: "Da próxima vez fica mais fácil se você clonar em vez de baixar o zip, aí a atualização sabe o que você editou."
 
 ### Passo 5 — Conferir que nada quebrou
 
@@ -132,21 +116,27 @@ node scripts/verificar.js sistema
 
 Atualização traz arquivo novo e apaga arquivo velho: é onde aparece skill que
 deixou de carregar, referência apontando pra template que não veio, contagem
-desatualizada e pedaço da outra IA que a conversão do Passo 2b não pegou. Se acusar algo, resolver **antes** de relatar: o usuário não tem
-como saber que a skill parou de ser encontrada.
+desatualizada e pedaço da outra IA que a conversão não pegou. Se acusar algo,
+resolver **antes** de relatar: o usuário não tem como saber que a skill parou
+de ser encontrada.
 
 ### Passo 6 — Relatar
+
+O resumo do `aplicar` já sai no formato certo. Repassar em linguagem normal:
 
 ```
 ✓ Sistema atualizado
 
 Skills novas (2):        oferta, imprensa
 Skills atualizadas (4):  carrossel, seo, proposta, landing
-Preservadas (1):         relatorio-cliente (sua, não mexi)
+Mantidas (1):            whatsapp (você editou, ficou a sua)
+Suas, intocadas (1):     relatorio-cliente
 
 Seu trabalho não foi tocado: memória, marca, conteúdo e propostas
 estão exatamente como estavam.
 ```
+
+Se algo foi pro `_backup/`, dizer onde está e o que tem lá.
 
 Se entrou skill nova, **demonstrar** em vez de mandar reiniciar: explicar em uma linha o que ela faz e oferecer usar na hora.
 
@@ -156,11 +146,11 @@ Se a skill nova não aparecer na lista do `/` nessa sessão, ela funciona igual:
 
 ## Regras
 
-- **Nunca `git pull` nem `git merge`.** Traz o trabalho do usuário pro meio do conflito. Sempre `checkout` das pastas do sistema
-- **Nunca trocar a base de IA nessa skill.** O Passo 2b converte pro formato que a base já tem. Trocar é `node scripts/ia.js <outra>` a pedido do usuário, fora daqui
+- **Nunca `git pull`, `git merge` nem `git checkout` das pastas do sistema.** Quem traz a versão nova é o `scripts/atualizar.js`, que sabe o que o usuário editou. A única exceção é a do Passo 3, pra trazer o próprio script quando ele ainda não existe
+- **Nunca trocar a base de IA nessa skill.** O script escreve no formato que a base já tem. Trocar é `node scripts/ia.js <outra>` a pedido do usuário, fora daqui
 - **Nunca tocar em `_memoria/`, `identidade/`, `CLAUDE.md`, `.env` ou pasta de trabalho.** Nenhuma dessas vem do produto
-- **Skill personalizada é intocável.** Se não veio do repositório, nem olhar
-- Skill do produto que o usuário editou: perguntar antes de substituir, mostrando o que muda
+- **Conflito se pergunta, um por um.** Nunca passar `--substituir` sem o usuário ter escolhido a versão nova daquela skill
+- **`_backup/` é do usuário.** Não apagar sem ele pedir
 - Mostrar o que vem **antes** de aplicar. Atualização silenciosa em sistema que o cliente usa pra trabalhar é péssima ideia
 - Nunca `git reset --hard`, `clean -fd` ou `checkout --force` no diretório de trabalho
 - Se o usuário nunca rodou `/instalar` aqui, mandar rodar o `/instalar` em vez dessa skill

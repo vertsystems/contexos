@@ -212,6 +212,9 @@ Quando o usuário pedir skill nova:
    também `fontes:` no frontmatter — as leis e normas que sustentam a peça, com
    a data de conferência, apontando pro template onde a citação completa vive.
    O `node scripts/verificar.js sistema` cobra isso
+8. Ajustar uma skill que veio do produto também pode. O `/atualizar-sistema`
+   mantém a edição e só pergunta quando a versão nova mudou a mesma skill; o que
+   for sobrescrito a pedido vai antes pro `_backup/`
 
 ---
 
@@ -319,11 +322,14 @@ node scripts/verificar.js sistema                     # integridade do próprio 
 O `sistema` é o único que não olha o trabalho, e sim o sistema: skill que não
 carrega (frontmatter quebrado, BOM, `name` trocado, gatilho faltando), referência
 a skill ou arquivo que não existe, script que uma skill manda rodar e não está
-lá, contagem desatualizada, skill fora do catálogo e skill jurídica sem `fontes:`
-declarada. Skill que o usuário criou
+lá, contagem desatualizada, skill fora do catálogo, skill jurídica sem `fontes:`
+declarada e script com Páscoa ou tabela de feriado própria em vez da do
+`scripts/br.js`. Skill que o usuário criou
 passa pela mesma conferência de carregar e fica fora da contagem e do catálogo,
 que são do produto. Rodar depois de criar skill, depois de atualizar o sistema,
-e antes de publicar versão nova.
+e antes de publicar versão nova. Antes de publicar, rodar também
+`node --test testes/*.test.js`: prova que a atualização não perde edição e que
+feriado e vencimento caem na data certa. O CI roda os dois em todo push.
 
 Isso não é preciosismo: em teste real, o sistema entregou CSV que o Google
 rejeita, calendário com todos os dias da semana errados, tabela cuja soma não

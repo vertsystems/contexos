@@ -6,7 +6,9 @@ Referência única de onde cada coisa é salva. O `/instalar` escolhe uma das du
 
 **Nada é criado antes de ser necessário.** O workspace começa com o `CLAUDE.md`, a `_memoria/` e as pastas do sistema. Nada além disso. Cada pasta de trabalho nasce na primeira vez que uma skill precisa dela.
 
-As pastas do sistema (`.claude/skills/`, `templates/`, `scripts/`) convivem na mesma raiz. O `/atualizar-sistema` substitui só elas quando sai versão nova. O trabalho nunca é tocado.
+As pastas do sistema (`.claude/skills/`, `templates/`, `scripts/`) convivem na mesma raiz. O `/atualizar-sistema` mexe só nelas quando sai versão nova, e skill do produto que você editou fica a sua, a menos que você escolha a nova. O trabalho nunca é tocado.
+
+Duas coisas na raiz são da atualização: `.contexos-versao` (a versão do Contex OS aplicada por último, que a próxima atualização usa de referência) e `_backup/`, que só aparece quando algo seu foi sobrescrito, com a versão de antes guardada por data e hora. Os dois são seus e vão junto no `/salvar`.
 
 ---
 

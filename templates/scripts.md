@@ -74,6 +74,7 @@ Conforme você for ativando skills, isso aqui vai sendo populado. Lista do que c
 | `/publicar-video` | **já vem pronto** em `scripts/publicar-video.js` | Valida capítulo em 00:00, mínimo de três e limite de título |
 | `/retencao-de-video` | **já vem pronto** em `scripts/retencao-video.js` | Classifica a curva de retenção e acha o segundo de cada queda |
 | todas as que lidam com data, CPF/CNPJ ou dinheiro | **já vem pronto** em `scripts/br.js` | Módulo compartilhado: feriado, dia útil, CNPJ alfanumérico, E.164 |
+| `/atualizar-sistema` | **já vem pronto** em `scripts/atualizar.js` | Traz a versão nova sem perder skill editada: plano antes, backup do que sobrescreve |
 
 ## Pré-requisitos comuns
 
@@ -121,7 +122,8 @@ Ele confere se toda skill tem frontmatter legível (BOM invisível no início do
 arquivo já derrubou três), se o `name:` bate com a pasta, se a `description` tem
 o gatilho que faz a skill ser encontrada, se alguma skill manda rodar script que
 não existe, se a contagem de skills nos textos ainda confere, e se o workspace
-está inteiro no formato de uma IA só. A skill que você criou passa pela
+está inteiro no formato de uma IA só, e se algum script trouxe Páscoa ou
+tabela de feriado própria em vez de usar a do `scripts/br.js`. A skill que você criou passa pela
 conferência de carregar e fica fora da contagem e do catálogo, que são do
 produto. Rode depois de criar skill com o `/mapear-rotinas` e depois do
 `/atualizar-sistema`.
@@ -130,8 +132,8 @@ produto. Rode depois de criar skill com o `/mapear-rotinas` e depois do
 E `scripts/ia.js`: deixa o workspace no formato da IA que o usuário usa, Claude
 Code (`CLAUDE.md` + `.claude/skills/`) ou Codex (`AGENTS.md` + `.agents/skills/`),
 e gera pra outra um arquivo de entrada de visita. A instalação roda uma vez;
-depois só se o usuário pedir pra trocar a base, ou logo após o
-`/atualizar-sistema`, que traz a versão nova sempre no formato do Claude Code:
+depois, só se o usuário pedir pra trocar a base. Skill com o mesmo nome nas duas
+pastas e conteúdo diferente não some: a versão substituída vai pro `_backup/`.
 
 ```bash
 node scripts/ia.js status                     # formato ativo, e se sobrou pedaço da outra
@@ -139,7 +141,18 @@ node scripts/ia.js codex                      # ou claude
 ```
 <!-- ia:fim -->
 
-São os **quatro** scripts que o sistema entrega prontos. Os outros da tabela acima são criados sob demanda pela skill que precisar deles.
+E `scripts/atualizar.js`: é o que o `/atualizar-sistema` roda pra trazer a
+versão nova. Compara cada arquivo do sistema com o histórico do produto e
+separa versão antiga intocada (troca) de edição do usuário (fica, a menos que
+ele escolha a nova). O que ele sobrescreve vai antes pro `_backup/`, e a versão
+aplicada fica registrada em `.contexos-versao`:
+
+```bash
+node scripts/atualizar.js plano               # só lê: o que vem e o que acontece com cada skill
+node scripts/atualizar.js aplicar             # aplica; --substituir <skill> pra trocar uma editada pela nova
+```
+
+São os **cinco** scripts que o sistema entrega prontos. Os outros da tabela acima são criados sob demanda pela skill que precisar deles.
 
 **Outro gerador** (Midjourney, Leonardo, Firefly, o que você já paga): não há integração, e não vale montar. Gere a imagem lá e passe o arquivo — o `/carrossel` aceita foto pronta do mesmo jeito.
 

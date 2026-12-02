@@ -1106,6 +1106,21 @@ function verSistema(raiz = ".") {
     iaOk = false;
   }
   if (iaOk) ok(`formato ${base.nome} inteiro, com ${outra.entrada} de visita pra ${outra.nome} e nada mais dela`);
+
+  // ── 6. uma conta, um dono ─────────────────────────────────────
+  // Páscoa e tabela de feriado moram no scripts/br.js. Script com cópia própria
+  // funciona hoje e diverge na próxima mudança de lei: quem atualizar o br.js
+  // deixa o vencimento calculado pelo outro errado, sem ninguém saber.
+  const dirScripts = path.join(raiz, "scripts");
+  if (fs.existsSync(dirScripts)) {
+    const CONTA_DO_BR = /function\s+pascoa\s*\(|Tiradentes|Proclamação da República/;
+    const copias = fs.readdirSync(dirScripts)
+      .filter((f) => f.endsWith(".js") && f !== "br.js" && f !== "verificar.js")
+      .filter((f) => CONTA_DO_BR.test(fs.readFileSync(path.join(dirScripts, f), "utf8")));
+    if (copias.length)
+      erro(`script com Páscoa ou tabela de feriado própria (o dono é o scripts/br.js: usar \`require("./br.js")\`): ${copias.join(", ")}`);
+    else ok("Páscoa e feriado só no scripts/br.js, sem cópia em outro script");
+  }
 }
 
 // ─────────────────────────── SEGREDO ───────────────────────────
