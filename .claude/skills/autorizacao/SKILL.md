@@ -1,5 +1,10 @@
 ---
 name: autorizacao
+fontes: >
+  Código Civil arts. 20, 132, 614, 615 e 616, LGPD (Lei 13.709/2018) arts. 7º, 8º, 11 e 14,
+  Lei 9.610/1998 art. 29, ECA (Lei 8.069/1990) art. 17, CDC arts. 20, 26 e 51, Res. CFM
+  2.336/2023 e Res. CFO-196/2019 — textos oficiais, conferidos em 22/09/2026. Citação completa
+  em templates/juridico/autorizacao-de-imagem.md e templates/juridico/aceite-de-entrega.md.
 description: >
   Monta o termo que falta antes de publicar o cliente ou fechar o projeto: autorização de
   imagem, voz e depoimento (foto de paciente, antes e depois, vídeo, áudio, foto de evento,

@@ -60,7 +60,7 @@ const PRONTO_VAGO = /^(ok|feito|pronto|concluído|terminado|quando estiver (ok|b
  * "senha do wifi: casa2024". Só acusa quando o valor depois do separador tem dígito —
  * "Senha: pedir pro Bruno" é o jeito certo e não acusa.
  */
-const SENHA = /\b(senhas?|pin|password|c[oó]digo\s+(?:de\s+acesso|do\s+alarme|do\s+cofre|do\s+painel)|token)\b[^|\n:=]{0,24}?\s*(?:[:=]|\s(?:é|eh)\s)\s*(\S*\d\S*)/i;
+const SENHA = /\b(senhas?|pin|password|c[oó]digo\s+(?:de\s+acesso|do\s+alarme|do\s+cofre|do\s+painel)|token)\b[^|\n:=]{0,24}?\s*(?:[:=]|\s(?:é|eh)\s)\s*(\S*\d\S*)/i; // contexos:segredo-ok — regex detector do próprio script, não uma senha
 
 /** Pendência aberta. A forma com dois-pontos dentro do colchete passa pelo gerar-docx. */
 const PLACEHOLDER = /\[(a confirmar|preencher|confirmar)[^\]]*\]/gi;

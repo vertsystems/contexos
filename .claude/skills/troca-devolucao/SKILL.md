@@ -1,5 +1,9 @@
 ---
 name: troca-devolucao
+fontes: >
+  CDC (Lei 8.078/1990), arts. 18, 20, 24, 26, 30, 35, 39, 49, 50 e 51, Decreto 7.962/2013 e
+  Código Civil art. 132 — texto compilado no Planalto, conferido em 22/09/2026. Citação
+  completa, artigo por artigo, em templates/juridico/troca-devolucao.md.
 description: >
   Separa o que a loja é obrigada a aceitar do que ela escolhe oferecer: arrependimento de 7 dias
   (só fora da loja), defeito (30 ou 90 dias, em qualquer canal, com 30 dias pra consertar) e troca

@@ -1,5 +1,11 @@
 ---
 name: publicidade-regulada
+fontes: >
+  Provimento OAB 205/2021, Res. CFM 2.336/2023, Código de Ética Odontológica (Res. CFO-118/2012,
+  alt. 271/2025) e Res. CFO-196/2019, Código de Ética do Psicólogo (art. 20) e Lei 6.530/1978
+  com Res. COFECI 1.065/2007 — relidos no texto oficial em 23/09/2026. Cada termo com artigo,
+  vigência e fonte em templates/juridico/lexico-publicidade.json e
+  templates/juridico/publicidade-regulada.md.
 description: >
   Confere post, anúncio, bio ou landing de profissão regulada (advogado, médico, dentista,
   psicólogo, corretor de imóveis) contra a regra do conselho e a política de anúncios da Meta,

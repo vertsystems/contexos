@@ -1,5 +1,9 @@
 ---
 name: revisar-contrato
+fontes: >
+  Código Civil (Lei 10.406/2002), arts. 406, 412 e 413, Lei 9.610/1998 arts. 4º, 27, 49 e 50,
+  e CPC art. 63 (redação da Lei 14.879/2024) — textos oficiais (Planalto), conferidos em
+  23/09/2026. Citação completa, artigo por artigo, em templates/juridico/revisao-de-contrato.md.
 description: >
   Lê o contrato que o cliente ou a empresa grande mandou pra assinar, ou o NDA que chegou antes
   da reunião, e devolve o painel de risco: cláusula, qual é o problema, e a redação alternativa

@@ -208,6 +208,10 @@ Quando o usuário pedir skill nova:
    encontrada
 6. Seguir o formato das skills que já existem: frontmatter com `name` e
    `description`, corpo com dependências, workflow e regras
+7. Skill que orienta com lei em cima (puxa de `templates/juridico/`) declara
+   também `fontes:` no frontmatter — as leis e normas que sustentam a peça, com
+   a data de conferência, apontando pro template onde a citação completa vive.
+   O `node scripts/verificar.js sistema` cobra isso
 
 ---
 
@@ -219,6 +223,10 @@ Quando o usuário pedir skill nova:
 - Antes de qualquer `git add`/commit, conferir que nenhum arquivo com
   segredo entrou no stage. Se aparecer `.env`, chave `.pem`, `token`,
   `credentials.json` ou similar, **parar** e avisar o usuário
+- Isso não depende mais de alguém lembrar: `node scripts/verificar.js segredo`
+  varre todo arquivo versionado, o hook `.githooks/pre-commit` barra o commit com
+  segredo (ligar uma vez por clone com `git config core.hooksPath .githooks`), e o
+  CI repete os dois checks em todo push e pull request
 - Dados de cliente (lista de contatos, planilha de vendas, CPF/CNPJ de
   terceiro) não vão pra prompt de ferramenta externa sem o usuário
   autorizar explicitamente
@@ -311,7 +319,8 @@ node scripts/verificar.js sistema                     # integridade do próprio 
 O `sistema` é o único que não olha o trabalho, e sim o sistema: skill que não
 carrega (frontmatter quebrado, BOM, `name` trocado, gatilho faltando), referência
 a skill ou arquivo que não existe, script que uma skill manda rodar e não está
-lá, contagem desatualizada e skill fora do catálogo. Skill que o usuário criou
+lá, contagem desatualizada, skill fora do catálogo e skill jurídica sem `fontes:`
+declarada. Skill que o usuário criou
 passa pela mesma conferência de carregar e fica fora da contagem e do catálogo,
 que são do produto. Rodar depois de criar skill, depois de atualizar o sistema,
 e antes de publicar versão nova.
