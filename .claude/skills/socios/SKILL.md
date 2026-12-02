@@ -1,5 +1,9 @@
 ---
 name: socios
+fontes: >
+  Código Civil (Lei 10.406/2002), arts. 997, 1.029, 1.057, 1.061, 1.076 e 1.085, CPC (Lei
+  13.105/2015), Lei 14.451/2022 e Lei 15.270/2025 — textos compilados no Planalto, conferidos
+  em 23/09/2026. Citação completa, artigo por artigo, em templates/juridico/acordo-de-socios.md.
 description: >
   Entrevista os sócios começando pelos cenários ruins (um sai, um morre, um para de trabalhar e
   continua sócio, os dois empatam, um vende pra estranho) e devolve a folha de decisões pra levar

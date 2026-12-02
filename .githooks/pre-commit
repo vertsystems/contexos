@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Bloqueia o commit se houver chave, token ou senha com valor escrito em arquivo
+# versionado. Fail-closed: na dúvida, não deixa passar.
+#
+# Ligar uma vez por clone:
+#   git config core.hooksPath .githooks
+#
+# Marca o mesmo verificador que o CI roda, então o que passa aqui passa lá.
+# Exemplo de molde que o scanner acusa à toa se silencia com o comentário
+# `contexos:segredo-ok` na própria linha ou na linha logo acima.
+node scripts/verificar.js segredo . || {
+  echo ""
+  echo "pre-commit: chave, token ou senha em arquivo versionado — commit bloqueado."
+  echo "Conserte a linha acima, ou marque 'contexos:segredo-ok' se for exemplo de molde."
+  exit 1
+}

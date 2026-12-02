@@ -958,6 +958,15 @@ function verSistema(raiz = ".") {
   const doProduto = pastas.filter((n) => !proprias.includes(n));
   let skillsOk = 0;
 
+  // Skill que puxa de templates/juridico/ orienta com lei em cima. O frontmatter
+  // tem que declarar `fontes:` — assim a regra do arquivo de regras ("artigo,
+  // fonte oficial e data de conferência") deixa de depender de alguém abrir o
+  // template pra ver se a base existe. Vale pra qualquer skill, do produto ou do
+  // usuário: quem dá resposta jurídica sem fonte declarada é o risco, não quem a
+  // escreveu.
+  let juridicas = 0;
+  const juridicasSemFontes = [];
+
   for (const nome of pastas) {
     const arq = path.join(dirSkills, nome, "SKILL.md");
     if (!fs.existsSync(arq)) { erro(`${nome}/ não tem SKILL.md`); continue; }
@@ -981,11 +990,19 @@ function verSistema(raiz = ".") {
     } else if (!/use\s+quando/i.test(fm)) { // description em bloco (>) quebra a linha entre as duas palavras
       erro(`${nome}: description sem gatilho ("Use quando o usuário disser…") — sem isso a skill não é acionada pelo que o usuário fala`);
     } else skillsOk++;
+
+    if (/templates\/juridico\//.test(t)) {
+      juridicas++;
+      if (!/^fontes:/m.test(fm)) juridicasSemFontes.push(nome);
+    }
   }
   if (skillsOk === pastas.length) {
     const quais = proprias.length ? `, ${doProduto.length} do Contex OS e ${proprias.length} do workspace` : "";
     ok(`${pastas.length} skills carregam (frontmatter, nome e gatilho conferidos${quais})`);
   }
+  if (juridicasSemFontes.length)
+    erro(`skill jurídica sem \`fontes:\` no frontmatter (orienta com lei sem declarar a base): ${juridicasSemFontes.join(", ")}`);
+  else if (juridicas) ok(`as ${juridicas} skills jurídicas declaram \`fontes:\` no frontmatter`);
 
   // ── 2. referências quebradas nos .md do sistema ───────────────
   // Só o que é do sistema: skills (do produto e do usuário), templates/,

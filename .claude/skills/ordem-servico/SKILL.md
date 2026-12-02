@@ -1,5 +1,9 @@
 ---
 name: ordem-servico
+fontes: >
+  CDC (Lei 8.078/1990), arts. 20, 26, 39 e 40, Código Civil e MP 2.200-2/2001 — texto
+  compilado no Planalto, conferido em 22/09/2026. Citação completa, artigo por artigo, em
+  templates/juridico/ordem-de-servico.md.
 description: >
   Monta a ordem de serviço do atendimento técnico (assistência, oficina, refrigeração,
   elétrica, informática): equipamento com marca, modelo e série, estado na entrada com foto,
