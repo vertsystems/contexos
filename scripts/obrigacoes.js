@@ -84,78 +84,19 @@ function morrer(msg, dica) {
 }
 
 // ─────────────────────────── feriados ───────────────────────────
+// Páscoa, feriado e dia útil vêm do br.js, o dono dessa conta no sistema: a
+// tabela é uma só e muda num lugar só quando a lei muda. Aqui fica só a tabela
+// do ano (pra listar no fim) e a tradução do erro pra mensagem do script.
 
-/** Páscoa pelo algoritmo de Meeus/Jones/Butcher (calendário gregoriano). */
-function pascoa(ano) {
-  const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100;
-  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
-  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
-  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7;
-  const m = Math.floor((a + 11 * h + 22 * l) / 451);
-  const mes = Math.floor((h + l - 7 * m + 114) / 31);
-  const dia = ((h + l - 7 * m + 114) % 31) + 1;
-  return new Date(ano, mes - 1, dia);
-}
-
-function mais(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
-function chave(d) { return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`; }
+const br = require("./br.js");
+const { ddmm: chave, proximoUtil, anteriorUtil, ultimoUtil } = br;
 
 /**
- * Feriados nacionais mais os dias em que banco não abre (Carnaval, Corpus Christi).
- * Ponto facultativo entra porque o que decide vencimento é banco fechado, não
- * repartição. Feriado estadual e municipal não entra: passar por --feriado.
+ * Feriados nacionais mais os dias em que banco não abre, e os locais passados
+ * por --feriado. Devolve { "DD/MM": nome }.
  */
 function feriados(ano, extras) {
-  const p = pascoa(ano);
-  const lista = {
-    [`01/01`]: "Confraternização Universal",
-    [chave(mais(p, -48))]: "Carnaval (segunda, banco fechado)",
-    [chave(mais(p, -47))]: "Carnaval (terça, banco fechado)",
-    [chave(mais(p, -2))]: "Sexta-feira Santa",
-    [`21/04`]: "Tiradentes",
-    [`01/05`]: "Dia do Trabalho",
-    [chave(mais(p, 60))]: "Corpus Christi (banco fechado)",
-    [`07/09`]: "Independência",
-    [`12/10`]: "Nossa Senhora Aparecida",
-    [`02/11`]: "Finados",
-    [`15/11`]: "Proclamação da República",
-    [`20/11`]: "Consciência Negra (Lei 14.759/2023)",
-    [`25/12`]: "Natal",
-  };
-  for (const f of extras) {
-    if (!/^\d{2}\/\d{2}$/.test(f)) morrer(`feriado "${f}" fora do formato DD/MM`);
-    lista[f] = "feriado local (informado)";
-  }
-  return lista;
-}
-
-function ehUtil(d, fer) { return d.getDay() !== 0 && d.getDay() !== 6 && !fer[chave(d)]; }
-
-/** Empurra pro dia útil seguinte. Devolve a data e o motivo do empurrão, se houve. */
-function proximoUtil(d, fer) {
-  let x = d, motivo = null;
-  while (!ehUtil(x, fer)) {
-    if (!motivo) motivo = fer[chave(x)] ? fer[chave(x)] : DIAS[x.getDay()] === "sáb" ? "sábado" : "domingo";
-    x = mais(x, 1);
-  }
-  return { data: x, motivo };
-}
-
-/** Antecipa pro dia útil anterior (obrigação trabalhista: o empregado recebe até a data). */
-function anteriorUtil(d, fer) {
-  let x = d, motivo = null;
-  while (!ehUtil(x, fer)) {
-    if (!motivo) motivo = fer[chave(x)] ? fer[chave(x)] : DIAS[x.getDay()] === "sáb" ? "sábado" : "domingo";
-    x = mais(x, -1);
-  }
-  return { data: x, motivo };
-}
-
-/** Último dia útil do mês (0 a 11). */
-function ultimoUtil(ano, mes, fer) {
-  let x = new Date(ano, mes + 1, 0);
-  while (!ehUtil(x, fer)) x = mais(x, -1);
-  return x;
+  try { return br.feriados(ano, extras); } catch (e) { morrer(e.message); }
 }
 
 // ─────────────────────────── dinheiro ───────────────────────────
@@ -198,7 +139,7 @@ function linhasDe(ano, enq, op) {
   const mensal = (dia, nome, oque, valor, fonte) => {
     for (let m = 0; m < 12; m++) {
       const bruta = new Date(ano, m, dia);
-      const { data: d, motivo } = proximoUtil(bruta, fer);
+      const { data: d, motivo } = proximoUtil(bruta, op.feriados);
       const anoComp = m === 0 ? anoAnt : ano;
       const comp = m === 0 ? `dez/${anoAnt}` : `${mesNome(m - 1)}/${ano}`;
       const v = typeof valor === "function" ? valor(anoComp) : valor;
@@ -221,7 +162,7 @@ function linhasDe(ano, enq, op) {
   if (enq === "simples") {
     mensal(20, "PGDAS-D + DAS", "declarar a receita do mês no PGDAS-D e pagar o DAS gerado", "alíquota efetiva do anexo sobre a receita do mês; sem receita, declarar zero (multa mínima de R$ 50 se atrasar)", FONTES.pgdas);
     anual(prazos.defis, "DEFIS", `declaração anual do Simples, dados de ${anoAnt}; sem ela o PGDAS-D de março trava`, "sem valor; atraso: multa mínima de R$ 200", FONTES.pgdas);
-    const optIn = ultimoUtil(ano, 0, fer);
+    const optIn = ultimoUtil(ano, 0, op.feriados);
     L.push({ data: optIn, obrigacao: "Opção pelo Simples", oque: "quem abriu ME fora do Simples ou saiu dele só entra de novo até o último dia útil de janeiro", valor: "sem valor", fonte: FONTES.pgdas, tipo: "controle" });
     L.push({ data: new Date(ano, 11, 31), obrigacao: "Conferir o Fator R e a faixa", oque: "folha dos últimos 12 meses ÷ receita dos últimos 12 meses: 28% ou mais fica no Anexo III, menos vai pro V; e ver em que faixa a receita acumulada caiu", valor: "sem valor", fonte: FONTES.pgdas, tipo: "controle" });
     if (ano === 2026) L.push({ data: new Date(2026, 10, 1), obrigacao: "NFS-e padrão nacional", oque: "ME e EPP do Simples que prestam serviço passam a emitir só pelo Emissor Nacional (Resolução CGSN 191/2026)", valor: "sem valor", fonte: FONTES.nfse, tipo: "controle" });
@@ -229,7 +170,7 @@ function linhasDe(ano, enq, op) {
 
   if (enq === "autonomo") {
     for (let m = 0; m < 12; m++) {
-      const d = ultimoUtil(ano, m, fer);
+      const d = ultimoUtil(ano, m, op.feriados);
       const comp = m === 0 ? `dez/${anoAnt}` : `${mesNome(m - 1)}/${ano}`;
       L.push({ data: d, obrigacao: "Carnê-leão (DARF 0190)", oque: `imposto sobre o que recebeu de pessoa física ou do exterior (competência ${comp}); só há imposto acima da faixa isenta`, valor: "tabela progressiva mensal + redutor da Lei 15.270/2025 (até R$ 5.000 não paga)", fonte: FONTES.tabelaIr, tipo: "pagamento" });
     }
@@ -244,7 +185,7 @@ function linhasDe(ano, enq, op) {
   if (enq === "informal") {
     L.push({ data: new Date(ano, 0, 2), obrigacao: "Decidir a formalização", oque: "receita esperada no ano contra o teto do MEI e a lista de atividades permitidas; sem CNPJ, tudo que entrar de pessoa física é carnê-leão", valor: "sem valor", fonte: FONTES.tetoMei, tipo: "controle" });
     for (let m = 0; m < 12; m++) {
-      const d = ultimoUtil(ano, m, fer);
+      const d = ultimoUtil(ano, m, op.feriados);
       L.push({ data: d, obrigacao: "Carnê-leão (DARF 0190)", oque: "quem recebe de pessoa física sem CNPJ apura o imposto mês a mês", valor: "tabela progressiva mensal; até R$ 5.000 por mês não paga (Lei 15.270/2025)", fonte: FONTES.tabelaIr, tipo: "pagamento" });
     }
   }
@@ -255,8 +196,8 @@ function linhasDe(ano, enq, op) {
     } else {
       mensal(20, "FGTS Digital + DARF da DCTFWeb (empregado)", "FGTS do mês pela guia do FGTS Digital e INSS pelo DARF gerado na DCTFWeb (a DCTFWeb se entrega até o dia 15)", "8% de FGTS sobre o salário; INSS patronal só no Anexo IV (nos outros anexos já está dentro do DAS)", FONTES.fgtsDigital);
     }
-    const p1 = anteriorUtil(new Date(ano, 10, 30), fer);
-    const p2 = anteriorUtil(new Date(ano, 11, 20), fer);
+    const p1 = anteriorUtil(new Date(ano, 10, 30), op.feriados);
+    const p2 = anteriorUtil(new Date(ano, 11, 20), op.feriados);
     L.push({ data: p1.data, obrigacao: "13º salário (1ª parcela)", oque: `metade do salário, até 30/11${p1.motivo ? `; 30/11 caiu em ${p1.motivo}, antecipa` : ""}`, valor: "metade do salário, sem desconto", fonte: FONTES.empregadoMei, tipo: "pagamento" });
     L.push({ data: p2.data, obrigacao: "13º salário (2ª parcela)", oque: `o resto, até 20/12${p2.motivo ? `; 20/12 caiu em ${p2.motivo}, antecipa` : ""}`, valor: "metade do salário, com INSS e FGTS", fonte: FONTES.empregadoMei, tipo: "pagamento" });
   }
