@@ -5,6 +5,10 @@
 #              skill fora do catálogo, formato da IA, e fonte jurídica declarada
 #   segredo  — chave, token ou senha com valor escrito em arquivo versionado
 #
+# E os testes (node --test, nativo, sem dependência): atualização que não perde
+# edição do usuário, nas bases Claude Code e Codex, e feriado e vencimento na
+# data certa.
+#
 # Qualquer um sai com código 1 se achar problema, e aí a run falha. O objetivo
 # é simples: uma skill quebrada nunca chega ao clone de quem instala o Contex OS.
 name: verificar
@@ -33,3 +37,5 @@ jobs:
         run: node scripts/verificar.js sistema
       - name: segredo
         run: node scripts/verificar.js segredo .
+      - name: testes
+        run: node --test testes/*.test.js
