@@ -3,7 +3,7 @@
 > O sistema operacional do seu negócio dentro da sua IA de código.
 
 Sua empresa ganha uma memória própria, uma identidade visual aplicada em tudo
-que ela gerar, e 118 skills prontas pra fazer marketing, conteúdo, SEO, ads,
+que ela gerar, e 119 skills prontas pra fazer marketing, conteúdo, SEO, ads,
 oferta, preço, venda, material e operação rodarem com você dirigindo.
 
 E quando o assunto é software, ele não para em escrever código: diz se vale a

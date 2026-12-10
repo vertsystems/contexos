@@ -316,6 +316,7 @@ node scripts/custo-funcionario.js --salario 3000      # quanto custa contratar, 
 node scripts/prazos.js --compra DD/MM/AAAA            # até quando o cliente pode trocar
 node scripts/estoque.js <vendas.csv> --parametros <x> # o que comprar e o que está encalhado
 node scripts/cadastro-clientes.js <base.csv>          # telefone, CPF/CNPJ e dedupe da base
+node scripts/audio.js conferir <arquivo.wav> --duracao 30   # duração exata, volume em LUFS e estouro
 node scripts/verificar.js sistema                     # integridade do próprio Contex OS
 ```
 
