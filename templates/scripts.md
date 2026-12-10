@@ -74,6 +74,7 @@ Conforme você for ativando skills, isso aqui vai sendo populado. Lista do que c
 | `/publicar-video` | **já vem pronto** em `scripts/publicar-video.js` | Valida capítulo em 00:00, mínimo de três e limite de título |
 | `/retencao-de-video` | **já vem pronto** em `scripts/retencao-video.js` | Classifica a curva de retenção e acha o segundo de cada queda |
 | todas as que lidam com data, CPF/CNPJ ou dinheiro | **já vem pronto** em `scripts/br.js` | Módulo compartilhado: feriado, dia útil, CNPJ alfanumérico, E.164 |
+| `/audio` | **já vem pronto** em `scripts/audio.js` | Voz, trilha e efeito pelo Mirli local, com licença conferida; mixagem e volume em LUFS |
 | `/atualizar-sistema` | **já vem pronto** em `scripts/atualizar.js` | Traz a versão nova sem perder skill editada: plano antes, backup do que sobrescreve |
 
 ## Pré-requisitos comuns
