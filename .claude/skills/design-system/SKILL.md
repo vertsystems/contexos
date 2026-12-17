@@ -83,13 +83,15 @@ E aqui está o detalhe que a maioria dos sistemas erra: **tracking e leading nã
 --tracking-titulo:  -0.02em;   --lh-titulo:  1.15;
 /* corpo: neutro e confortável */
 --tracking-corpo:    0;        --lh-corpo:   1.55;
-/* olho em caixa alta: tracking aberto */
+/* rótulo pequeno na página: caixa de frase, perto de zero */
+--tracking-rotulo:   0;        --lh-rotulo:  1.3;
+/* olho e selo em caixa alta (carrossel, selo curto): tracking aberto */
 --tracking-olho:     0.22em;   --lh-olho:    1.2;
 ```
 
-Letra grande parece afastada e pede aproximação; letra pequena em caixa alta pede o contrário. Esse contraste, título apertado, olho aberto, é o que faz a peça parecer desenhada por alguém.
+Letra grande parece afastada e pede aproximação. Esse contraste, título apertado e rótulo discreto, é o que faz a peça parecer desenhada por alguém. O olho em caixa alta espaçada é recurso do carrossel e de selo curto; acima do título de uma página ele é sinal de molde (`templates/design/anti-generico.md`).
 
-Definir 4 pesos, não 2: 400 corpo, 500 destaque no corpo, 600 subtítulo, 700-800 título.
+Definir mais de dois pesos: 400 corpo, 500 destaque e rótulo, 600 subtítulo. No título grande, 400 a 600 com tamanho e tracking costuma parecer mais desenhado que 700-800. E a fonte sai da tabela do `qualidade-visual.md`, fora da lista de reflexo (Inter, Roboto, Montserrat, Poppins…), a menos que seja a da marca.
 
 **Espaçamento.** Grade de 4px: `--sp-1` (4px) até `--sp-16` (64px). Nada de valor arbitrário tipo 13px ou 27px.
 

@@ -37,7 +37,33 @@ Se a leitura for genuinamente ambígua, fazer **uma** pergunta, nunca um questio
 
 ---
 
-## 3. Três ajustes
+## 3. Direção de arte, antes do HTML
+
+Em página (landing, site, página de produto), a leitura vira quatro decisões escritas
+antes da primeira linha de código. É o que impede a página de sair com a cara da
+categoria em vez da cara do negócio.
+
+1. **O tipo de negócio decide o que é permitido.** Lugar físico (padaria, salão, clínica,
+   loja), produto comum e serviço: foto real, tipografia e cor chapada. Brilho, vidro,
+   grão, gradiente e efeito ficam para negócio de tecnologia, e mesmo lá com motivo
+2. **A cor de destaque sai de algo físico do cliente**: a fachada, o uniforme, a
+   embalagem, o piso da loja. Uma frase dizendo de onde ela veio. Se a resposta é "é a
+   cor de padaria", é reflexo (`anti-generico.md`, os quatro looks)
+3. **A página se planeja em telas.** Uma linha por seção: a ideia, a foto que entra, se tem
+   movimento e por quê. Toda seção mostra a coisa real; seção sem foto é preço, FAQ ou
+   formulário. Bloco curto (logos, números, uma citação) entra no fim da seção anterior
+4. **Foto que falta vira lista pro cliente**, não banco de imagem. Fachada de frente, o
+   salão visto da porta, o balcão, mãos trabalhando, o produto em luz de janela. Banco de
+   imagem só em detalhe, nunca no herói, na fachada, no produto ou na equipe
+
+E dois testes que se fazem de novo na entrega: **trocar o nome pelo do concorrente** (a
+página continua servindo? então não é sobre este negócio) e **adivinhar pela categoria**
+(dava pra prever a estética sabendo só o ramo? então foi reflexo). Quem faz página para
+vários negócios do mesmo ramo não repete fonte, cor nem herói da última que fez.
+
+---
+
+## 4. Três ajustes
 
 Depois da leitura, definir três valores. Eles governam layout, movimento e quantidade de informação:
 
@@ -73,7 +99,7 @@ Depois da leitura, definir três valores. Eles governam layout, movimento e quan
 
 ---
 
-## 4. Disciplina anti-default
+## 5. Disciplina anti-default
 
 Não cair nisso por inércia. Só usar se a leitura do briefing pedir de verdade:
 
@@ -81,7 +107,9 @@ Não cair nisso por inércia. Só usar se a leitura do briefing pedir de verdade
 - Herói centralizado sobre fundo escuro com brilho atrás
 - Três cards iguais lado a lado como seção de benefícios
 - Vidro fosco (glassmorphism) em tudo
-- Inter + cinza-900 como escolha automática
+- Inter (ou outra fonte de reflexo da lista do `anti-generico.md`) + cinza-900 como escolha automática
+- Creme + serifa + terracota porque o assunto é "acolhedor"
+- Seção aparecendo conforme a página rola
 - Ícone genérico de biblioteca em cada item de lista
 - Emoji fazendo papel de ícone
 - Sombra em todo elemento
@@ -93,6 +121,12 @@ Cada um desses é a resposta preguiçosa. Alcançar além deles é escolha delib
 ## Como as skills usam
 
 1. Ler os sinais e **declarar a leitura** (uma linha, visível pro usuário)
-2. Definir os três ajustes — declarar só se fugir do padrão
-3. Produzir seguindo `qualidade-visual.md`
-4. Antes de entregar, conferir contra `anti-generico.md`
+2. Em página, escrever a **direção de arte** (seção 3) antes do HTML
+3. Definir os três ajustes — declarar só se fugir do padrão
+4. Produzir seguindo `qualidade-visual.md`
+5. Antes de entregar, conferir contra `anti-generico.md`, por comando
+   (`node scripts/verificar.js generico` e `node scripts/ver-pagina.js`) e olhando as fotos
+
+---
+
+A direção de arte por tipo de negócio, o acento tirado de algo físico, o plano em telas e a lista de fotos vêm do taste-skill (github.com/Leonxlnx/taste-skill, MIT). Os três ajustes vieram das versões anteriores dele. Créditos em `templates/design/creditos.md`.

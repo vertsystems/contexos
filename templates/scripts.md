@@ -16,7 +16,8 @@ Conforme você for ativando skills, isso aqui vai sendo populado. Lista do que c
 | `/relatorio-ads` | (lê CSV exportado das plataformas) | — |
 | `/proposta` | (nenhum — gera HTML direto) | — |
 | `/documento`, `/apresentacao` | **já vem pronto** em `scripts/gerar-pdf.js` | HTML → PDF, achando o navegador e esperando as fontes |
-| todas que geram número | **já vem pronto** em `scripts/verificar.js` | Confere contagem, soma, data, contraste, peso e HTML |
+| todas que geram número | **já vem pronto** em `scripts/verificar.js` | Confere contagem, soma, data, contraste, peso e HTML; `generico` acusa cara de IA no código da página (regras em `scripts/generico.js`) |
+| `/landing`, `/site`, `/revisar-design` | **já vem pronto** em `scripts/ver-pagina.js` | Abre a página no Chrome em 390 e 1440px, fotografa inteira e acusa rolagem lateral, fonte que não carregou e botão abaixo da dobra |
 | `/publicar-tema` | (nenhum — entrega os arquivos pra você postar) | — |
 | `/lancamento` | **já vem pronto** em `scripts/lancamento.js` | Calendário de marcos com dia da semana e feriado, e a conta da meta em três cenários |
 | `/medir` | **já vem pronto** em `scripts/utm.js` | Link com UTM na convenção, lista em lote, leitura de origem por CSV |
