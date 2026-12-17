@@ -7,7 +7,8 @@
  * que viaja sozinha (landing, proposta, deck): eles reprovam CSS externo e só
  * leem o <style> da própria página. Num site de cinco páginas o CSS
  * compartilhado é a regra, não o erro. Este script junta o css/site.css a cada
- * página numa cópia temporária, roda os dois verificadores em cima dela, e
+ * página numa cópia temporária, roda os três verificadores (html, alvo e o
+ * de cara de IA, generico) em cima dela, e
  * acrescenta o que só faz sentido em conjunto: title e description repetidos,
  * menu diferente entre páginas, link interno pra arquivo que não existe,
  * sitemap que esqueceu uma página, formulário sem página de privacidade.
@@ -187,7 +188,7 @@ function verContrasteCSS(css) {
 function rodarVerificar(raizScripts, cmd, arquivo) {
   const r = spawnSync(process.execPath, [path.join(raizScripts, "verificar.js"), cmd, arquivo], { encoding: "utf8" });
   const saida = (r.stdout || "") + (r.stderr || "");
-  const linhas = saida.split("\n").filter((l) => /^\s*[✖✓·]/.test(l));
+  const linhas = saida.split("\n").filter((l) => /^\s*[✖✓·⚠]/.test(l));
   return { linhas, falhou: r.status !== 0 };
 }
 
@@ -198,6 +199,7 @@ function conferir(pasta, opts) {
   pasta = path.resolve(pasta);
   const raizScripts = __dirname;
   const paginas = paginasDe(pasta);
+  const avisosVistos = new Set();
   if (!paginas.length) morrer(`nenhum .html na raiz de ${pasta}`);
 
   console.log(`\nSITE: ${pasta}`);
@@ -390,10 +392,12 @@ function conferir(pasta, opts) {
     }
     const tmp = path.join(tmpDir, nome);
     fs.writeFileSync(tmp, inlined);
-    for (const cmd of ["html", "alvo"]) {
+    for (const cmd of ["html", "alvo", "generico"]) {
       const r = rodarVerificar(raizScripts, cmd, tmp);
       for (const l of r.linhas) {
         if (/^\s*✖/.test(l)) { problemas++; console.log(`  ✖ [${cmd}] ${l.replace(/^\s*✖\s*/, "")}`); }
+        // aviso de cara de IA: o CSS é o mesmo em todas as páginas, então cada aviso sai uma vez só
+        else if (/^\s*⚠/.test(l)) { if (!avisosVistos.has(l.trim())) { avisosVistos.add(l.trim()); console.log(`  ⚠ [${cmd}] ${l.replace(/^\s*⚠\s*/, "")}`); } }
         else if (/^\s*·/.test(l) && !/link\(s\) inline em texto corrido/.test(l)) console.log(`  · [${cmd}] ${l.replace(/^\s*·\s*/, "")}`);
       }
       if (!r.linhas.some((l) => /^\s*✖/.test(l))) ok(`verificar.js ${cmd}: sem problema`);
@@ -529,7 +533,7 @@ const opts = opcoes(resto);
 const AJUDA = `Contex OS — site.js
 
   conferir <pasta> [--dominio <url>]                   confere as páginas, o CSS, o menu, o sitemap e roda
-                                                       verificar.js html e alvo com o CSS embutido
+                                                       verificar.js html, alvo e generico com o CSS embutido
   sitemap  <pasta> --dominio <url> [--limpo] [--corrigir]
                                                        gera sitemap.xml e robots.txt; --corrigir alinha o
                                                        canonical e o og:url de cada página`;
