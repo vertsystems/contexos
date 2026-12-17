@@ -247,7 +247,10 @@ específico —, o conserto é o `/humanizar`, que mede esses sinais em vez de o
 
 Antes de entregar qualquer peça visual, conferir os critérios do
 `/revisar-design`: contraste WCAG AA, hierarquia perceptível, legibilidade
-no celular e aderência ao sistema da marca. Se a peça tem controle, formulário
+no celular e aderência ao sistema da marca. Em página (landing, site,
+produto), isso se roda: `verificar.js generico` acusa a cara de IA que está
+no código, e `ver-pagina.js` fotografa a página renderizada pra ser olhada
+antes de mostrar. Se a peça tem controle, formulário
 ou movimento, valem também `/interface`, `/movimento` e `/acessivel`.
 
 As referências que sustentam esses critérios ficam em `templates/`:
@@ -294,6 +297,8 @@ node scripts/verificar.js csv <arquivo> --meta  # limites do anúncio da Meta
 node scripts/verificar.js datas <arquivo.md>     # dia da semana vs data real
 node scripts/verificar.js tabela <arquivo.md>    # soma das colunas e "12× R$ 97 = R$ 1.164"
 node scripts/verificar.js html <arquivo.html>    # CSS externo, @page, placeholder, link vazio
+node scripts/verificar.js generico <arquivo.html> # cara de IA no código: fonte de reflexo, roxo, revelar ao rolar
+node scripts/ver-pagina.js <arquivo.html>        # a página no celular e no computador: fotos, rolagem lateral, dobra
 node scripts/verificar.js alvo <arquivo.html>    # tamanho de alvo clicável declarado
 node scripts/verificar.js texto <arquivo>        # texto gerado: ritmo, clichê, estrutura de efeito
 node scripts/verificar.js peso <pasta>           # imagem acima de 2 MB

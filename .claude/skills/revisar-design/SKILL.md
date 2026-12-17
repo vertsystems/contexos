@@ -19,6 +19,8 @@ Olhar crítico sobre peça pronta. Não redesenha: aponta o que está errado, co
   - `templates/design/anti-generico.md` — a lista completa de sinais de peça genérica
   - `templates/design/qualidade-visual.md` — tipografia, cor, layout e acabamento
   - `templates/design/usabilidade.md` — quando a peça tem tela de uso: as quatro perguntas de aceite, tela a tela
+  - `templates/design/movimento.md` — quando a peça tem transição
+- **Conferência por comando:** `node scripts/ver-pagina.js` (fotos em 390 e 1440px e o que só existe renderizado) e `node scripts/verificar.js generico` (cara de IA no código)
 - **A peça:** HTML, PNG/print, PDF ou URL
 
 ---
@@ -27,12 +29,18 @@ Olhar crítico sobre peça pronta. Não redesenha: aponta o que está errado, co
 
 ### Passo 1 — Ver a peça de verdade
 
-- **HTML local:** renderizar em dois tamanhos (1440px e 390px) e olhar as duas imagens. Ler o código também — muita coisa se explica lá
-- **URL:** buscar e renderizar igual
+- **HTML local ou URL:** `node scripts/ver-pagina.js <arquivo.html | https://…>`. Ele fotografa a página inteira em 390 e 1440px (a primeira foto de cada tamanho é exatamente a primeira tela), rola a página toda antes pra disparar o que aparece ao rolar, e acusa rolagem lateral, imagem quebrada, fonte que não carregou, texto que nunca aparece e botão abaixo da dobra. Olhar todas as fotos. Ler o código também — muita coisa se explica lá
 - **Print/PDF:** ler a imagem direto
 - **Material que vai ser impresso:** olhar o PDF paginado, não a versão de tela
 
 Nunca auditar só pelo código. Layout quebra na renderização, não no CSS.
+
+**Olhar antes de rodar o detector.** Primeiro as fotos, com o olho de quem desenha: o
+teste do concorrente (troque o nome pelo de um concorrente; a página continua servindo?)
+e o da categoria (dava pra adivinhar a estética sabendo só o ramo?), do `anti-generico.md`.
+Só depois o `verificar.js generico`: ler a lista dele primeiro ancora o olhar no que o
+código consegue ver, e o defeito mais caro é justamente o que ele não vê. Detector limpo é
+piso, não prova: o laudo diz o que foi varrido, nunca "está limpo".
 
 ### Passo 2 — Rodar os sete checks
 
@@ -41,9 +49,10 @@ Calcular a razão de cada par texto/fundo. Reprovado: <4.5:1 em texto normal, <3
 
 **2. Tipografia**
 - Quantos níveis de tamanho existem, e a diferença entre eles é perceptível? (título 42px e subtítulo 38px não são dois níveis)
-- Tracking varia com o tamanho, ou é um valor só para tudo? (título grande pede negativo, olho em caixa alta pede positivo)
+- Tracking varia com o tamanho, ou é um valor só para tudo? (título grande pede negativo; rótulo pequeno fica perto de zero, em caixa de frase)
 - Leading acompanha o tamanho? (título apertado, corpo em 1.5-1.6)
-- Só peso 400 e 700, ou existe 500 e 600 dando hierarquia sutil?
+- Só peso 400 e 700, ou existe 500 e 600 dando hierarquia sutil? Título enorme em 800 por inércia?
+- A fonte é de reflexo (Inter, Roboto, Montserrat, Poppins…) sem ser a da marca?
 - Linha de leitura passa de 75 caracteres? Palavra órfã em título?
 
 **3. Cor e superfície**
@@ -66,7 +75,7 @@ Comparar com os tokens: cor fora da paleta? fonte que não é do sistema? raio d
 Corpo abaixo de 16px, texto sobre foto sem sobreposição suficiente, alvo de toque menor que 44px, e, em peça para Instagram, texto perto da borda que a prévia corta.
 
 **7. Cara de peça genérica**
-Percorrer o `anti-generico.md`. Os que mais aparecem: gradiente roxo-azul, três cards iguais, tudo centralizado, olho numerado (`001 · SERVIÇOS`), ponto-médio como separador universal, bolinha colorida decorativa, travessão como enfeite, título quebrado com `<br>` em itálico, sombra em tudo, raio idêntico em tudo.
+Em HTML, rodar `node scripts/verificar.js generico <arquivo.html>`: ele acusa os sinais que dá pra pegar no código, cada um com o identificador da lista (`[fonte-reflexo]`, `[revelar-ao-rolar]`). Depois percorrer o resto do `anti-generico.md` olhando as fotos: os quatro looks de IA, foto de banco, promessa sem foto, bloco curto virando seção. Os que mais aparecem: gradiente roxo-azul, fonte de reflexo, três cards iguais com ícone em quadradinho, tudo centralizado, olho em caixa alta acima do título, numeração de seção, seção aparecendo ao rolar.
 
 Cada um derruba a percepção de valor: apontar sem meias palavras.
 

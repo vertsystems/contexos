@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página com cara de IA (fixture de teste)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap">
+<style>
+  body { margin: 0; font-family: "Inter", sans-serif; background: #F5EEDC; }
+  .hero { min-height: 100vh; text-align: center; padding: 24px; }
+  h1 { letter-spacing: -0.08em; }
+  h1, h2, p, section { text-align: center; }
+  .titulo { background: linear-gradient(90deg, #7c3aed, #06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .olho { text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; }
+  .card { border: 1px solid rgba(0,0,0,.12); border-radius: 16px; padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,.12); transition: all .3s ease; }
+  .card:hover { transform: translateY(-4px); padding: 28px; }
+  .icone { width: 48px; height: 48px; border-radius: 12px; background: #eef; }
+  .botao { box-shadow: 0 0 30px rgba(124,58,237,.6); animation: pulsar 2s infinite; }
+  .destaque { border-left: 4px solid #e85d04; border-radius: 12px; padding: 16px; }
+  .marca { box-shadow: 6px 6px 0 #111; }
+  .entra { opacity: 0; transform: translateY(40px); }
+  .entra.on { opacity: 1; transform: none; }
+  .pop { transform: scale(0); }
+  .salto { transition-timing-function: cubic-bezier(.68,-0.55,.27,1.55); }
+  @keyframes pulsar { 50% { transform: scale(1.1); } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <p class="olho">Nova era</p>
+  <h1 class="titulo">Transforme seu negócio<br>com <em>inteligência</em></h1>
+  <a class="botao" href="#">Saiba mais</a>
+</section>
+<section>
+  <span>01 · Benefícios</span>
+  <h2>Por que escolher a gente</h2>
+  <div class="grade">
+    <div class="card entra"><div class="icone"><svg width="24" height="24"></svg></div><h3>Rápido</h3><p>Lorem ipsum dolor sit amet.</p></div>
+    <div class="card entra"><div class="icone"><svg width="24" height="24"></svg></div><h3>Seguro</h3><p>Texto do segundo card.</p></div>
+    <div class="card entra"><div class="icone"><svg width="24" height="24"></svg></div><h3>Fácil</h3><p>Texto do terceiro card.</p></div>
+  </div>
+  <span>02 · Prova</span>
+  <p class="destaque">+500 clientes · 98% de satisfação · atendimento 24h</p>
+  <ul><li>🚀 Entrega no mesmo dia</li><li>💡 Suporte dedicado</li></ul>
+  <form><input name="email"><button type="submit" disabled>Enviar</button></form>
+</section>
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("on")));
+  document.querySelectorAll(".entra").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
