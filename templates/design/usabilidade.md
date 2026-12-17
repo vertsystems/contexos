@@ -79,7 +79,7 @@ Antes de escrever a mensagem, pergunte se dá para tornar aquele erro impossíve
 | Em vez de | Faça |
 |---|---|
 | avisar que a data é inválida depois de enviar | oferecer calendário e bloquear o dia que não existe |
-| reprovar o formulário porque falta um campo | manter o botão desabilitado até a condição ser atendida, dizendo o que falta |
+| reprovar o formulário porque falta um campo | dizer ao lado de cada campo o que ele espera, antes de a pessoa errar |
 | aceitar o pedido e avisar que não há estoque | não deixar escolher a quantidade que não existe |
 | explicar que o cupom não vale para esse produto | não exibir o cupom nesse produto |
 | avisar que o arquivo é grande demais | dizer o limite ao lado do botão, antes da escolha |
@@ -89,6 +89,27 @@ o tempo dela à toa, e cria mais uma chance de desistência. O erro evitado não
 
 Quando o erro for inevitável, a mensagem diz a causa **e** o conserto, junto do campo. O mapa
 de mensagens está no `cadastro.md`.
+
+### O botão de enviar fica habilitado
+
+Botão de enviar que nasce desabilitado esconde o motivo: a pessoa não sabe o que falta, e
+o cinza do desabilitado quase não se lê. Ele fica habilitado; ao enviar com falta, o foco
+vai para o primeiro campo com problema e a falta aparece junto dele. Desabilitar só
+**durante** o envio, contra clique duplo. O `verificar.js generico` acusa o botão que já
+nasce desabilitado.
+
+### O formulário não briga com quem preenche
+
+- **Aceitar o formato que a pessoa digita.** Telefone com ou sem parêntese e traço, CEP com
+  hífen, CPF com ponto, nome com acento e apóstrofo: normalizar antes de validar, nunca
+  recusar. `pattern="[A-Za-z]…"` recusa "João"
+- **Colar é permitido.** Bloquear colar em e-mail ou senha só faz a pessoa digitar errado
+- **Validar quando a pessoa sai do campo**, não a cada letra. Campo obrigatório vazio só
+  acusa ao enviar
+- **O erro some assim que o valor fica certo**, e nunca some sozinho com o tempo
+- **Depois do erro, o que foi digitado continua lá.** Formulário que se apaga ao reprovar
+  é desistência na certa
+- **Mais de um erro: um resumo no topo**, com link para cada campo, e o foco nele
 
 ---
 
@@ -226,8 +247,8 @@ sistema. Busca sem resultado é a lista do que falta, escrita pelos próprios us
 **Sintoma:** a pessoa clica no botão maior da tela e recebe um aviso pedindo para selecionar
 o tamanho, a cor ou a unidade, que estavam longe do botão.
 **O que custa:** o clique mais importante da tela vira erro, e parte das pessoas desiste ali.
-**Conserto:** o que é pré-requisito fica junto da ação, ou o botão espera desabilitado
-dizendo o que falta escolher.
+**Conserto:** o que é pré-requisito fica junto da ação, com a escolha que falta visível
+ao lado do botão. O botão continua habilitado e, se clicado antes, leva até a escolha.
 
 ### Cadastro que reúne tudo que a empresa gostaria de saber
 
@@ -283,3 +304,7 @@ O material de origem é de uma época em que a discussão era outra, e parte del
 - **Ferramenta de prototipagem, de mapa de calor e de gravação de sessão** citadas pelo nome. As de 2016 não existem mais, e nenhuma delas é pré-requisito das regras acima
 - **Persona com foto, nome e biografia** — o que decide é a frase de proposição de valor e a lista do que fica de fora, escritas no `templates/software/escopo.md`
 - **Os números de mercado** (percentual de abandono por segundo de espera, ganho de venda ao trocar um botão) — são de 2006 a 2016, medidos em produto que não é o seu. As réguas de velocidade que valem estão em `acessibilidade.md`, e o número que decide sai da medição da sua própria tela
+
+---
+
+As regras de botão de envio e de formulário tolerante vêm do ui-ux-pro-max (github.com/nextlevelbuilder/ui-ux-pro-max-skill, MIT), que as tirou de WCAG 2.2, GOV.UK, Baymard e NN/g. Créditos em `templates/design/creditos.md`.

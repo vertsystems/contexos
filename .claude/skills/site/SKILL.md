@@ -156,16 +156,18 @@ Um arquivo só, `site/css/site.css`, mobile primeiro. Na ordem:
    :root {
      --cor-texto: #1B1A17;       /* 16:1 sobre o fundo */
      --cor-texto-2: #5A5750;     /* 6,6:1, legenda e rodapé */
-     --cor-fundo: #F7F5F1;
+     --cor-fundo: #F6F6F3;       /* off-white neutro; creme só se vier do lugar */
      --cor-cartao: #FFFFFF;
      --cor-primaria: #0B5D4B;    /* 7,2:1 sobre o fundo; texto branco em cima dá 7,8:1 */
      --cor-primaria-texto: #FFFFFF;
-     --fonte: "Inter", system-ui, sans-serif;
+     --fonte: system-ui, sans-serif;   /* trocar pela escolhida no qualidade-visual.md; nunca Inter por reflexo */
      --raio: 8px; --espaco: 1rem; --largura: 68rem;
    }
    ```
 
-   Trocar a `--cor-primaria` pela cor da marca e refazer a conta de contraste
+   Trocar a `--cor-primaria` pela cor da marca e refazer a conta de contraste. A fonte sai da
+   tabela "Escolha de fonte" do `templates/design/qualidade-visual.md`, pelo negócio e fora da
+   lista de reflexo (Inter, Roboto, Montserrat, Poppins…), a menos que seja a fonte da marca
 2. Base: `box-sizing`, `body` com fonte, cor e fundo em token, `img { max-width: 100% }`,
    `:focus-visible` com contorno de 3px, link de pular pro conteúdo
 3. Cabeçalho, menu, botão de contato, `.menu a[aria-current="page"]` marcado
@@ -173,14 +175,17 @@ Um arquivo só, `site/css/site.css`, mobile primeiro. Na ordem:
    declaração, não confia em padding), primário e secundário
 5. Seções: herói, grade de serviços, cartão, prova, faixa de chamada final
 6. Formulário: campo com `label` visível, `min-height: 44px`, erro ao lado do campo
-7. Rodapé e botão flutuante de WhatsApp (56px, canto inferior direito, `aria-label`)
+7. Rodapé e botão flutuante de WhatsApp (56px, canto inferior direito, `aria-label`,
+   `env(safe-area-inset-bottom)` no espaçamento de baixo, e sem pulsar sem parar)
 8. `@media (min-width: 720px)` pra grade em colunas; `@media (pointer: coarse)` subindo alvo
-   pra 44px; `@media (prefers-reduced-motion: reduce)` desligando transição
+   pra 44px; hover que move dentro de `@media (hover: hover) and (pointer: fine)`;
+   `@media (prefers-reduced-motion: reduce)` tirando o deslocamento e mantendo o fade curto
+   (`templates/design/movimento.md`). Nada de seção aparecendo conforme rola
 
 Contraste de cada par cor/fundo, por comando, antes de escrever a segunda página:
 
 ```bash
-node scripts/verificar.js contraste "#1B1A17" "#F7F5F1"   # texto sobre fundo
+node scripts/verificar.js contraste "#1B1A17" "#F6F6F3"   # texto sobre fundo
 node scripts/verificar.js contraste "#FFFFFF" "#0B5D4B"   # texto do botão sobre o botão
 ```
 
@@ -313,12 +318,22 @@ régua, menu diferente entre páginas, página sem `aria-current`, link interno 
 não existe, imagem sem `alt` ou sem tamanho, formulário sem destino ou sem link de
 privacidade, site com formulário e sem `privacidade.html`, contato sem `wa.me`, JSON-LD
 inválido ou `LocalBusiness` sem endereço e horário, sitemap que esqueceu página, `robots.txt`
-sem `Sitemap:`. E roda o `verificar.js html` e o `verificar.js alvo` em cima de uma cópia de
-cada página com o `site.css` embutido, porque os dois sozinhos reprovam CSS externo por
-desenho: foram feitos pra peça que viaja sozinha.
+sem `Sitemap:`. E roda o `verificar.js html`, o `verificar.js alvo` e o `verificar.js
+generico` (cara de IA) em cima de uma cópia de cada página com o `site.css` embutido,
+porque sozinhos eles reprovam CSS externo por desenho: foram feitos pra peça que viaja
+sozinha. Aviso de cara de IA aparece uma vez só, porque o CSS é o mesmo em todas.
 
-Só seguir quando terminar em "Tudo certo. Pode publicar." Depois, abrir no celular de
-verdade, não só no simulador do navegador. Se o usuário quiser laudo separado de
+Só seguir quando terminar em "Tudo certo. Pode publicar." Depois, ver as páginas
+renderizadas, no tamanho do celular e do computador:
+
+```bash
+node scripts/ver-pagina.js site/index.html
+```
+
+Ele acusa rolagem lateral, imagem quebrada, fonte que não carregou e botão abaixo da
+primeira tela, e salva as fotos. Olhar a primeira tela de cada tamanho contra o
+`anti-generico.md` (começando pelo teste do concorrente) antes de mostrar. E abrir no
+celular de verdade, não só no simulador do navegador. Se o usuário quiser laudo separado de
 acessibilidade e velocidade, é o `/acessivel`; de qualidade visual, o `/revisar-design`.
 
 ### Passo 9 — Entregar e explicar a publicação

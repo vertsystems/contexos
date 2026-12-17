@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padaria Exemplo — pão de fermentação natural no Centro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root { --tinta: #1c1f1a; --fundo: #f6f6f3; --apoio: #5b6157; --acento: #2f5d3a; }
+  html { scrollbar-gutter: stable; }
+  body { margin: 0; font-family: "Source Serif 4", Georgia, serif; color: var(--tinta); background: var(--fundo); line-height: 1.55; }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 500; letter-spacing: -0.02em; text-wrap: balance; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.02; margin: 0 0 20px; }
+  p { max-width: 62ch; text-wrap: pretty; }
+  .heroi { min-height: 88svh; padding: 48px 20px 64px; display: grid; align-content: end; }
+  .rotulo { font-size: 15px; color: var(--apoio); margin: 0 0 8px; }
+  .acao { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--acento); color: #fff;
+          border-radius: 10px; text-decoration: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease; }
+  .acao:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) { .acao:hover { transform: translateY(-1px); } }
+  .secao { padding: 72px 20px 88px; }
+  .lista { display: grid; gap: 28px; padding: 0; list-style: none; }
+  .lista li { padding-top: 12px; }
+  .horario { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) {
+    .acao { transition: background-color 160ms ease; }
+    .acao:active, .acao:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<header class="heroi">
+  <p class="rotulo">Rua Sete de Setembro, 100 · Centro</p>
+  <h1>Pão de fermentação natural, assado às 6h</h1>
+  <p>Fornada de manhã e outra às 16h. Encomenda de bolo com dois dias de antecedência.</p>
+  <a class="acao" href="https://wa.me/5511999999999?text=Quero%20encomendar">Encomendar pelo WhatsApp</a>
+</header>
+<section class="secao">
+  <h2>O que sai do forno</h2>
+  <ul class="lista">
+    <li><h3>Pão de campanha</h3><p>Massa de 30 horas, casca grossa. Sai inteiro ou fatiado.</p></li>
+    <li><h3>Broa de milho</h3><p>A receita da casa desde a abertura, com fubá de moinho de pedra.</p></li>
+  </ul>
+  <p class="horario">Segunda a sábado, das 6h às 19h. Domingo, das 7h às 12h.</p>
+</section>
+</body>
+</html>

@@ -12,6 +12,7 @@
  *   node scripts/verificar.js tabela <arquivo.md>
  *   node scripts/verificar.js contraste "#0E1116" "#F7F5F1"
  *   node scripts/verificar.js html <arquivo.html>
+ *   node scripts/verificar.js generico <arquivo.html>
  *   node scripts/verificar.js peso <pasta-ou-arquivo>
  *   node scripts/verificar.js tudo <pasta>
  *   node scripts/verificar.js sistema [pasta]
@@ -388,6 +389,13 @@ const CLICHES = [
   [/\bpr[óo]ximo n[íi]vel\b/gi, '"próximo nível"'],
   [/\btransformar vidas\b/gi, '"transformar vidas"'],
   [/voc[êe] j[áa] se perguntou/gi, '"você já se perguntou"'],
+  // página falando de si, pomposidade e microtexto de estoque (taste-skill, copy-tells; MIT)
+  [/\bnesta se[çc][ãa]o\b|\bconfira abaixo\b|\bveja abaixo\b|\baqui est[ãa]o \d+\b|\ba seguir,? (veja|confira)\b/gi, '"nesta seção / confira abaixo"'],
+  [/\bdesempenha(m)? um papel (fundamental|crucial|essencial|important[ei])\b/gi, '"desempenha um papel fundamental"'],
+  [/\bonde a tradi[çc][ãa]o encontra\b|\bencontra a modernidade\b/gi, '"onde a tradição encontra a modernidade"'],
+  [/\bfeit[oa]s? com (muito )?(carinho|amor)\b/gi, '"feito com carinho"'],
+  [/\bentraremos em contato (em breve|o mais breve)\b/gi, '"entraremos em contato em breve"'],
+  [/\bclique aqui\b/gi, '"clique aqui"'],
   [/\bisso muda tudo\b/gi, '"isso muda tudo"'],
   [/\bno fim das contas, o que importa\b/gi, '"no fim das contas, o que importa"'],
 ];
@@ -571,6 +579,19 @@ function verTexto(arquivo) {
     for (const [n, v] of porTipo) info(`    ${n}: "${v[0]}"`);
     info("    a ideia fica; a frase volta para a forma afirmativa, com sujeito, verbo e cena");
   } else ok("nenhuma estrutura de efeito (contraste, revelação, fragmento, trinca)");
+
+  // ── tiques que só viram vício quando repetem (taste-skill, copy-tells; MIT) ──
+  // Uma vez é frase legítima ("sem juros, sem entrada" é oferta de verdade no varejo).
+  // O que denuncia texto gerado é o molde voltando ao longo da peça.
+  const REPETIDOS = [
+    [new RegExp(`${INI}sem [^,.;!?\\n]{1,30}, sem${FIM}`, "gi"), 2, "sequência \"sem X, sem Y\""],
+    [new RegExp(`, (garantindo|proporcionando|permitindo|possibilitando|assegurando|promovendo|oferecendo|tornando)${FIM}`, "gi"), 2, "rabicho de gerúndio (\", garantindo…\")"],
+    [new RegExp(`${INI}(em vez de|ao invés de|no lugar de)${FIM}`, "gi"), 3, "contraste por \"em vez de\""],
+  ];
+  for (const [re, limite, nome] of REPETIDOS) {
+    const n = (semListas.match(re) || []).length;
+    if (n >= limite) erro(`${nome} ${n}× no texto: uma vez é frase, ${limite} ou mais é molde`);
+  }
 
   // ── advérbio em -mente ──
   const MENTE_MAX = 8;
@@ -852,6 +873,30 @@ function verAlvo(arquivo) {
   if (conferidos && !toque) info("nenhuma regra sobe o alvo para 44px no toque — no celular o piso é 44px");
 }
 
+// ─────────────────────────── GENÉRICO ───────────────────────────
+// Cara de IA que dá pra pegar no código. As regras moram em scripts/generico.js
+// (um dono só); aqui só se imprime. A lista em prosa, com o porquê de cada
+// item, é templates/design/anti-generico.md. O que o código não vê (foto de
+// banco, hierarquia, a página parecer de qualquer concorrente) se confere
+// olhando as fotos do `node scripts/ver-pagina.js`.
+
+function verGenerico(arquivo) {
+  console.log(`\nGENÉRICO: ${arquivo}`);
+  const { analisarHtml, aceitas } = require("./generico.js");
+  const html = fs.readFileSync(arquivo, "utf8");
+  const aceito = aceitas(html);
+  let erros = 0, avisos = 0;
+  for (const a of analisarHtml(html)) {
+    const ex = a.exemplos.length ? ` (${a.exemplos.join("; ")})` : "";
+    if (aceito.has(a.id)) { info(`aceito [${a.id}]: ${aceito.get(a.id) || "sem motivo escrito"}`); continue; }
+    if (a.nivel === "erro") { erro(`${a.msg}${ex} [${a.id}]`); erros++; }
+    else { console.log(`  ⚠ ${a.msg}${ex} [${a.id}]`); avisos++; }
+  }
+  if (!erros && !avisos) ok("nenhum sinal de cara de IA que dê pra pegar no código");
+  else if (!erros) ok(`sem erro; ${avisos} aviso(s) pra decidir. O que for escolha da marca se registra no arquivo: <!-- contexos:generico-ok id: motivo -->`);
+  info("    o código não vê tudo: `node scripts/ver-pagina.js <arquivo>` tira as fotos pra olhar contra o anti-generico.md");
+}
+
 // ─────────────────────────── PESO ───────────────────────────
 
 function verPeso(alvo) {
@@ -883,7 +928,7 @@ function verTudo(pasta) {
       const st = fs.statSync(full);
       if (st.isDirectory()) anda(full, prof + 1);
       else if (/\.csv$/i.test(f)) verCSV(full, /ads|anuncio|google/i.test(f) && !/meta/i.test(full), /meta/i.test(full));
-      else if (/\.html$/i.test(f)) { verHTML(full); verAlvo(full); }
+      else if (/\.html$/i.test(f)) { verHTML(full); verAlvo(full); verGenerico(full); }
       else if (/\.md$/i.test(f)) { verDatas(full); verTabela(full); }
     }
   };
@@ -1499,6 +1544,8 @@ const AJUDA = `Contex OS — verificar.js
   contraste <cor1> <cor2>   razão WCAG
   html <arquivo.html>       CSS externo, var() sem fallback, @page, placeholder, link vazio
   alvo <arquivo.html>       tamanho de alvo clicável declarado (WCAG 2.5.8 + piso do Contex OS)
+  generico <arquivo.html>   cara de IA no código: gradiente roxo, fonte de reflexo, entrada ao rolar,
+                            transition: all, emoji de ícone, cards iguais (lista: anti-generico.md)
   texto <arquivo>           sinais de texto gerado: ritmo, clichê, travessão, formato
   peso <pasta|arquivo>      imagem acima de 2 MB
   tudo <pasta>              roda o que couber em cada arquivo
@@ -1515,6 +1562,7 @@ try {
   else if (cmd === "contraste") verContraste(args[0], args[1]);
   else if (cmd === "html") verHTML(args[0]);
   else if (cmd === "alvo") verAlvo(args[0]);
+  else if (cmd === "generico" || cmd === "genérico") verGenerico(args[0]);
   else if (cmd === "texto") verTexto(args[0]);
   else if (cmd === "peso") verPeso(args[0]);
   else if (cmd === "tudo") verTudo(args[0] || ".");

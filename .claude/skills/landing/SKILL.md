@@ -24,9 +24,11 @@ Uma página com um objetivo. Se ela tenta fazer duas coisas, não faz nenhuma.
 - **Se existirem:** dossiê em `pesquisa/` (dado e citação do público), `seo/` (keyword da página)
 - **Saída:** `site/<nome>/index.html`
 - **Referências de design** (ler antes de produzir):
-  - `templates/design/briefing-visual.md` — declarar a leitura do briefing e definir os três ajustes
+  - `templates/design/briefing-visual.md` — declarar a leitura, escrever a direção de arte e definir os três ajustes
   - `templates/design/qualidade-visual.md` — tipografia, cor, layout, acabamento
+  - `templates/design/movimento.md` — se a página tiver qualquer transição
   - `templates/design/anti-generico.md` — conferir antes de entregar
+- **Conferência:** `scripts/verificar.js` (`html`, `alvo`, `generico`) e `scripts/ver-pagina.js` (a página renderizada no celular e no computador, com as fotos)
 - **Referências de copy:**
   - `templates/copy/metodo.md` — diagnóstico antes de escrever: função, consciência, pilar, motor, barreira
   - `templates/copy/psicologia.md` — atalhos de decisão e o limite ético de cada um
@@ -38,7 +40,7 @@ Uma página com um objetivo. Se ela tenta fazer duas coisas, não faz nenhuma.
 
 ## Workflow
 
-**Antes de tudo: declarar a leitura.** Uma linha, visível pro usuário: *"Estou lendo isso como: [peça] para [público], com linguagem [vibe]."* Depois definir os três ajustes (variação / movimento / densidade) conforme `templates/design/briefing-visual.md`. É o passo que impede a peça de cair no visual padrão de IA, e custa cinco segundos.
+**Antes de tudo: declarar a leitura.** Uma linha, visível pro usuário: *"Estou lendo isso como: [peça] para [público], com linguagem [vibe]."* Depois a **direção de arte**, escrita antes do HTML (`templates/design/briefing-visual.md`, seção 3): o que o tipo de negócio permite, de que objeto do cliente sai a cor de destaque, a página planejada em telas e a lista de fotos que faltam. E os três ajustes (variação / movimento / densidade). É o passo que impede a peça de cair no visual padrão de IA.
 
 ### Passo 1 — Definir o objetivo (uma pergunta que decide tudo)
 
@@ -90,6 +92,12 @@ Arquivo único, CSS inline (ou `<style>` no head), Google Fonts como única depe
 - Link de WhatsApp com mensagem pré-preenchida (`wa.me/55DDDNUMERO?text=...`)
 - Acessibilidade: `alt` em imagem, contraste WCAG AA, foco visível, hierarquia de heading correta (um `h1` só)
 
+**Para não sair com cara de IA** (o porquê de cada um no `anti-generico.md`):
+- Fonte escolhida pelo negócio, fora da lista de reflexo, a menos que seja a da marca
+- Herói em `100svh`; barra fixa de compra ou WhatsApp com `env(safe-area-inset-bottom)`
+- Movimento: uma entrada só, no herói. Nenhuma seção aparece conforme a página rola; hover que move fica dentro de `@media (hover: hover) and (pointer: fine)`; botão de WhatsApp não pulsa sem parar (`templates/design/movimento.md`)
+- Nada de olho em caixa alta acima do título, numeração de seção, três cards iguais com ícone em quadradinho, nem emoji de ícone
+
 **Performance:**
 - Imagem otimizada e com `width`/`height` declarados (evita layout pulando)
 - `font-display: swap`
@@ -98,9 +106,26 @@ Arquivo único, CSS inline (ou `<style>` no head), Google Fonts como única depe
 
 **UTM e medição:** se a página vai receber anúncio, avisar que os links precisam preservar UTM e sugerir onde colar o Analytics/Pixel.
 
-### Passo 5 — Auditar antes de entregar
+### Passo 5 — Conferir antes de entregar
 
-Rodar os checks do `/revisar-design` na própria página (contraste, hierarquia, mobile, cara de template). Corrigir antes de mostrar.
+Três comandos, nessa ordem, e só mostrar quando os três passarem:
+
+```bash
+node scripts/verificar.js html site/<nome>/index.html       # arquivo que viaja sozinho, link vazio
+node scripts/verificar.js generico site/<nome>/index.html   # cara de IA que dá pra pegar no código
+node scripts/ver-pagina.js site/<nome>/index.html           # a página renderizada em 390 e 1440px
+```
+
+O `ver-pagina` acusa rolagem lateral, imagem quebrada, fonte que não carregou, texto que
+nunca aparece e botão abaixo da primeira tela, e salva as fotos. **Olhar as fotos** antes de
+mostrar: a primeira tela do celular e a do computador, e a página inteira, contra o
+`anti-generico.md`, começando pelo teste do concorrente. É aí que aparece o que nenhum
+comando vê: foto de banco, hierarquia fraca, página que serviria a qualquer um.
+
+Aviso do `generico` que for escolha da marca (a fonte do manual, o creme da fachada) fica
+registrado no próprio arquivo, com o motivo: `<!-- contexos:generico-ok fonte-reflexo: … -->`.
+Corrigir e rodar de novo, no máximo três rodadas; o que sobrar depois disso vai pro usuário
+dizendo o que ficou e por quê.
 
 ### Passo 6 — Entregar
 

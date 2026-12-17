@@ -17,9 +17,10 @@ O sistema graduava movimento de 1 a 10 no `briefing-visual.md` e exigia estado d
 interação em tudo que é clicável, sem dizer **quanto tempo** nem **com que curva**.
 Resultado: cada peça animava de um jeito, e "a animação tá estranha" não tinha resposta.
 
-Estranho, quase sempre, é uma destas três coisas: a mesma curva usada na entrada e na
-saída, saída mais longa que a entrada, ou `transition: all` animando o que ninguém
-pediu. As três se consertam com dois valores e três curvas.
+Estranho, quase sempre, é uma destas coisas: curva que começa devagar (ease-in) e atrasa
+o primeiro quadro, saída mais longa que a entrada, `transition: all` animando o que
+ninguém pediu, ou cada seção da página aparecendo conforme rola. Todas se consertam com
+poucos números: uma duração por tipo de interação, ease-out, e uma entrada só no herói.
 
 ## Dependências
 
@@ -46,12 +47,18 @@ O pedido chega de duas formas. Identificar qual antes de tudo:
 
 | Sintoma que ele descreveu | O que procurar | Conserto |
 |---|---|---|
-| "fecha travado", "some devagar" | mesma curva na entrada e na saída | `--ease-sai` na saída, e saída mais curta |
-| "tá lento", "demora" | duração acima de 400ms em elemento pequeno | 200ms para cor/opacidade, 350ms para deslocamento |
+| "fecha travado", "some devagar" | ease-in na saída, ou saída tão longa quanto a entrada | ease-out também na saída, com duração menor (menu 200 → 150ms) |
+| "tá lento", "demora" | interface acima de 300ms | a duração do tipo: clique 120ms, hover 160ms, menu 200ms, modal 250ms |
+| "a página demora pra aparecer", "tem que esperar o texto" | seção aparecendo conforme rola | tirar; uma entrada só, no herói, ao carregar |
+| "o efeito fica preso no celular" | hover que move fora de `(hover: hover)` | levar pra dentro de `@media (hover: hover) and (pointer: fine)` |
 | "pisca", "pula" | `transition: all` | listar as propriedades animadas |
 | "engasga", "trava o dedo" | animação de `width`, `height`, `top`, `left`, `box-shadow` | `transform` e `opacity` |
 | "aparece do nada" | `scale(0)` ou opacidade sem deslocamento | mínimo `0.92` + `translateY(12px)` |
-| "dá enjoo" | movimento em excesso, sem `prefers-reduced-motion` | reduzir e escrever o bloco |
+| "dá enjoo" | movimento em excesso, sem `prefers-reduced-motion`, ou o que pulsa sem parar | reduzir, escrever o bloco (tira o deslocamento e mantém o fade) e parar o que repete sozinho |
+
+O `node scripts/verificar.js generico <arquivo.html>` acusa quase todos esses de uma vez:
+`transition: all`, `scale(0)`, revelar ao rolar, hover fora da consulta de mouse, quique,
+animação infinita e o bloco de redução ausente ou que zera tudo.
 
 **Passo A3.** Aplicar as correções e mostrar o antes/depois. Se a peça está no ar,
 valem as regras de redesign do `anti-generico.md`: nada de mudar rótulo, URL ou campo
@@ -68,15 +75,18 @@ O padrão do Contex OS é **movimento 3**. Peça estática (carrossel, proposta,
 impresso) é **movimento 0**, e isso é resposta certa, não falta de capricho.
 
 **Passo B2: Escrever `identidade/movimento.css`.** Os tokens do
-`templates/design/movimento.md`: duas durações, três curvas, duas escalas, e o bloco
-`prefers-reduced-motion`. Mais que isso é ruído: se o arquivo tiver sete durações,
-elas foram digitadas, não escolhidas.
+`templates/design/movimento.md`: as durações por tipo, as curvas, as duas escalas, a
+variável `--mover` e o bloco `prefers-reduced-motion` que tira o deslocamento e mantém o
+fade. Mais que isso é ruído: se o arquivo tiver sete durações, elas foram digitadas, não
+escolhidas.
 
 Junto, as receitas prontas que as outras skills consomem: botão, card, menu, modal,
-toast e entrada ao rolar.
+toast e a entrada do herói. Quando o pedido for "quero que apareça conforme rola", a
+resposta é a entrada do herói e, no máximo, um ou dois momentos onde o movimento explica
+algo; seção por seção não (`movimento.md` diz por quê).
 
 **Passo B3: Escrever `identidade/movimento.html`.** Amostra navegável com cada
-transição isolada e o número visível ao lado ("menu abrindo · 350ms · entra"). É o
+transição isolada e o número visível ao lado ("menu abrindo · 200ms · ease-out"). É o
 arquivo que responde "a animação tá estranha" com evidência, e serve para o usuário
 escolher olhando.
 
@@ -87,15 +97,16 @@ ver os dois estados sem mexer no sistema operacional.
 
 ```bash
 node scripts/verificar.js html identidade/movimento.html
+node scripts/verificar.js generico identidade/movimento.html
 ```
 
-E conferir à mão: existe bloco `prefers-reduced-motion`? nenhum `transition: all`?
-nenhuma animação de propriedade cara?
+E conferir à mão: nenhuma animação de propriedade cara (`width`, `height`, `top`,
+`box-shadow`)?
 
 **Passo B5: Entregar.**
 
 ```
-✓ identidade/movimento.css   — 2 durações, 3 curvas, redução de movimento respeitada
+✓ identidade/movimento.css   — durações por tipo, curvas, redução de movimento que mantém o fade
 ✓ identidade/movimento.html  — amostra com o número de cada transição
 
 Daqui pra frente /landing, /produto e /interface usam esses tokens em vez de
@@ -106,13 +117,16 @@ inventar duração na hora.
 
 ## Regras
 
-- **Duas durações e três curvas.** 200ms para aparecer/sumir/cor, 350ms para deslocar/abrir. Curva com direção: fica, entra, sai
-- **Saída sempre mais curta que a entrada.** Entrada informa, saída só confirma
+- **Antes da curva, a frequência.** O que a pessoa vê toda hora não anima, ou só troca de cor. Ação de teclado nunca anima
+- **Uma duração por tipo de interação**, todas abaixo de 300ms em interface: clique 120ms, hover 160ms, menu 200ms, modal 250ms. Só a entrada do herói passa disso (500–700ms, uma vez)
+- **Ease-out para entrar e para sair.** Ease-in atrasa o primeiro quadro. Saída mais curta que a entrada: entrada informa, saída só confirma
 - **`transition: all` é proibido** — vai para o `anti-generico.md` junto com o gradiente roxo-azul
 - **Só `transform` e `opacity`.** O resto obriga o navegador a recalcular a página a cada quadro
-- **Todo arquivo com movimento tem `prefers-reduced-motion`.** Não é opcional: para parte das pessoas, movimento em tela causa enjoo real
+- **Todo arquivo com movimento tem `prefers-reduced-motion`**, e o bloco tira o deslocamento sem zerar tudo: o fade curto continua. Não é opcional: para parte das pessoas, movimento em tela causa enjoo real
 - **Nunca esconder conteúdo por CSS esperando JavaScript.** Se o script falhar, o texto some para sempre. A classe que liga a animação é que entra por script
-- Entrada ao rolar acontece **uma vez**; reanimar a cada rolagem transforma a página num carrossel involuntário
-- Escala de hover `1.04`, active `0.97`, nunca `scale(0)`
+- **Nenhuma seção aparece conforme a página rola.** Uma entrada só, no herói, e no máximo um ou dois momentos que expliquem algo, uma vez cada
+- **Hover que move só com mouse**, dentro de `@media (hover: hover) and (pointer: fine)`; o retorno do toque vem do `:active`
+- Escala de hover `1.02` (até `1.04` em capa pequena), active `0.97`, nunca `scale(0)`. Menu cresce de onde foi chamado (`transform-origin`)
+- **Nada pulsa sem parar**, a não ser spinner de carregamento
 - **INP ≤ 200ms manda.** Animação que segura a resposta ao clique é defeito de desempenho, não escolha estética
 - Se a peça é impressa ou estática, a resposta é movimento 0 — e dizer isso em vez de animar por educação

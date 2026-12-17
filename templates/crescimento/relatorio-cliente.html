@@ -55,7 +55,7 @@
   .marca-texto { font-weight: 700; letter-spacing: -0.01em; }
   .logo-cliente.marca-texto { font-size: 20pt; color: var(--cor-cliente); }
   .logo-agencia.marca-texto { font-size: 11pt; color: var(--cor-agencia); }
-  .olho { font-size: 8.5pt; letter-spacing: .18em; text-transform: uppercase; color: var(--texto-suave); margin: 22px 0 4px; }
+  .olho { font-size: 10pt; font-weight: 500; color: var(--texto-suave); margin: 22px 0 4px; }
   h1 { font-size: 26pt; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 6px; }
   .sub { color: var(--texto-suave); margin: 0; }
 
@@ -125,7 +125,8 @@
     </div>
     <p class="olho">Relatório mensal</p>
     <h1>{{cliente}} em {{mes_extenso}}</h1>
-    <p class="sub">Preparado por {{agencia}} · gerado em {{gerado_em}} · {{resumo_medicao}}</p>
+    <p class="sub">Preparado por {{agencia}} · gerado em {{gerado_em}}</p>
+    <p class="sub">{{resumo_medicao}}</p>
   </header>
 
   <section class="cinco">
