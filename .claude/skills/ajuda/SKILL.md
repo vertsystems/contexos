@@ -9,7 +9,7 @@ description: >
 
 # /ajuda — Qual skill usar agora
 
-O Contex OS tem 118 skills. Ninguém decora isso, e ninguém precisa: o usuário fala o que quer em português e a skill certa roda sozinha. Essa aqui responde a outra pergunta: **o que faz sentido fazer agora.**
+O Contex OS tem 119 skills. Ninguém decora isso, e ninguém precisa: o usuário fala o que quer em português e a skill certa roda sozinha. Essa aqui responde a outra pergunta: **o que faz sentido fazer agora.**
 
 Ao recomendar, falar pelo resultado, não pelo comando: "eu monto o banco de pautas" em vez de "roda /ideias". O nome da skill entra entre parênteses, no máximo, nunca como exigência.
 
@@ -111,6 +111,9 @@ peça com tipografia, que funciona bem.
 
 **"Quero fazer vídeo mas não sei o que falar"**
 `/video`: roteiro cena a cena pra Reels/Shorts, com o gancho dos 3 primeiros segundos
+
+**"Preciso de um spot, um jingle ou uma voz, e não tenho programa de áudio"**
+`/audio`: locução, trilha e efeito gerados no computador dele com o Mirli (grátis), mixados no volume certo
 
 **"O cliente aceitou, como formalizo?"**
 `/contrato`: escopo, o que NÃO está incluso, prazo, pagamento e cancelamento. Sai da `/proposta` aceita

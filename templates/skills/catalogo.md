@@ -3,7 +3,7 @@
 <!-- ia:inicio -->
 Skills de terceiros e nativas que valem conhecer. Use como referência ao criar skills novas com `/mapear-rotinas`, ou instale as que fizerem sentido pro seu negócio.
 
-> **Nada nesta página vem instalado com o Contex OS.** As 118 skills do Contex OS
+> **Nada nesta página vem instalado com o Contex OS.** As 119 skills do Contex OS
 > ficam na pasta de skills do projeto — a lista completa está no fim deste arquivo.
 > O que está aqui embaixo é catálogo externo: umas já vêm no Claude Code,
 > outras você instala por fora.
@@ -174,6 +174,7 @@ Antes de criar skill, conferir se um desses já cobre:
 | Depois do fechou: expectativa, depoimento, cliente parado, orçamento sem resposta | `/pos-venda` |
 | Atendimento e mensagem de WhatsApp | `/whatsapp` |
 | Roteiro de Reels, TikTok e Shorts | `/video` |
+| Locução, spot, jingle, trilha e efeito sonoro, sem estúdio | `/audio` |
 | Contrato de prestação de serviço | `/contrato` |
 | Quem são os concorrentes e onde está a brecha | `/concorrente` |
 | Pasta e contexto pra cliente/projeto novo | `/novo-projeto` |
