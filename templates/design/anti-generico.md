@@ -140,6 +140,19 @@ O porquê e o padrão certo de cada item estão no `movimento.md`.
 - **Estado vazio com ilustração e nada mais.** "Nenhum resultado" com um desenho bonito e sem o botão que cria o primeiro item é a tela onde o usuário novo trava
 - **Botão de enviar que nasce desabilitado.** Esconde o que falta preencher; fica habilitado e diz o que falta ao enviar `[envio-desabilitado]`
 
+### 3D (three.js)
+
+A peça 3D entra pra mostrar um objeto real que a pessoa quer olhar; as regras completas estão em
+`3d.md`, e o `node scripts/tres.js conferir` mede o que daqui depende de página renderizada.
+
+- **3D de enfeite**: forma flutuante, bolha distorcida, partículas, esfera de vidro, logo girando. É o 3D que denuncia página gerada `[3d-enfeite]`
+- **Mais de uma peça 3D na página.** Cada uma é um contexto WebGL a mais na memória do celular `[3d-mais-de-uma]`
+- **Texto dentro do WebGL**: não se seleciona, não se traduz e o leitor de tela não lê. Título e rótulo em HTML `[3d-texto]`
+- **three.js sem versão exata** (latest, faixa ou nenhuma): muda debaixo da página `[3d-versao-solta]`; de CDN sem hash de integridade `[3d-sem-integridade]`
+- **Laço de desenho que não para** fora da tela e com a aba escondida `[3d-sem-pausa]`, e que ignora quem pediu menos movimento `[3d-sem-reduced-motion]`
+- **Densidade de pixel sem teto**: `setPixelRatio(devicePixelRatio)` desenha nove vezes os pixels num celular de densidade 3 `[3d-dpr-solto]`
+- **Sem imagem de reserva** pra quando falta WebGL, o CDN não responde ou o movimento está reduzido `[3d-sem-reserva]`; reserva sem `alt` que diga o que é o objeto `[3d-sem-descricao]`
+
 ---
 
 ## O que a IA costuma esquecer

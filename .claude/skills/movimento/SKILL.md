@@ -30,6 +30,9 @@ poucos números: uma duração por tipo de interação, ease-out, e uma entrada 
   - `templates/design/movimento.md` — durações, curvas, escala, o que animar
   - `templates/design/briefing-visual.md` — o ajuste de movimento (1 a 10) e como inferir
   - `templates/design/desempenho.md` — só a parte do INP, que impõe o limite
+  - `templates/design/gestos.md` — quando algo se arrasta: gaveta, carrossel, cartão que se descarta, em JS puro
+  - `templates/design/app-nativo.md` — quando a peça é aplicativo instalado (React Native/Expo ou SwiftUI)
+  - `templates/design/3d.md` — quando a peça tem 3D (giro com a rolagem, pausa, movimento reduzido)
 - **Saída:** `identidade/movimento.css` e `identidade/movimento.html` — ou correções aplicadas na peça auditada
 
 ---

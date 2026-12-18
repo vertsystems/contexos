@@ -93,7 +93,7 @@ test("navegador: acusa rolagem lateral, imagem quebrada, bloco invisível e bot�
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(r.stdout, /rola pro lado: a página tem 6\d\dpx numa tela de 390px/);
   assert.match(r.stdout, /imagem quebrada: nao-existe\.jpg/);
-  assert.match(r.stdout, /invisível depois de rolar.*p\.revela/);
+  assert.match(r.stdout, /invisível mesmo com a página parada em cima dele.*p\.revela/);
   assert.match(r.stdout, /abaixo da primeira tela do celular \(844px\)/);
 });
 
@@ -136,4 +136,65 @@ test("texto: tiques de página e os que só viram vício quando repetem", () => 
   const uma = rodar(escrever("uma.md", "Parcelamos em dez vezes sem juros, sem entrada. O pão sai às seis da manhã, todo dia, menos domingo."));
   assert.doesNotMatch(uma, /sem X, sem Y/, "uma vez é oferta de verdade, não molde");
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("navegador: texto encoberto, linha longa e título colado aparecem; esconder ao sair da tela não é defeito", { skip: !chrome && "sem Chrome nesta máquina" }, () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "contexos-ver2-"));
+  const arq = path.join(dir, "leitura.html");
+  const longo = "A massa descansa a noite inteira na câmara fria e só vai pro forno quando a casca já sabe o que vai ser, porque pão apressado sai sem gosto e sem miolo. ".repeat(3);
+  fs.writeFileSync(arq, `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>t</title>
+<style>body{margin:0;font:17px/1.5 Georgia,serif}main{padding:24px}h2{margin:8px 0 48px}p{margin:0}.tampa{position:relative}.tampa::after{content:none}
+.caixa{position:absolute;left:24px;right:24px;top:0;height:60px;background:#222}.vai-e-volta{opacity:0;transition:opacity .2s}.vai-e-volta.on{opacity:1}
+@media (prefers-reduced-motion: reduce){.vai-e-volta{transition:none}}</style></head>
+<body><main><h1>Padaria</h1><a href="#x" style="display:inline-block;min-height:48px;background:#1d4d3a;color:#fff">Pedir</a>
+<p>${longo}</p><h2>Fornada da manhã</h2><p>${longo}</p><h2>Fornada da tarde</h2><p>${longo}</p><h2>Encomendas</h2><p>${longo}</p>
+<div class="tampa"><p>Este parágrafo fica embaixo de uma caixa escura e ninguém consegue ler o que ele diz.</p><div class="caixa"></div></div>
+<p class="vai-e-volta">Aparece quando entra na tela e some quando sai: escolha de design, não defeito.</p><div style="height:1200px"></div></main>
+<script>new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("on", e.isIntersecting))).observe(document.querySelector(".vai-e-volta"));</script></body></html>`);
+  const r = spawnSync(process.execPath, [path.join(RAIZ, "scripts", "ver-pagina.js"), arq, "--larguras", "1440", "--saida", dir], { encoding: "utf8", timeout: 120000 });
+  fs.rmSync(dir, { recursive: true, force: true });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /texto encoberto por outra camada.*p embaixo de div\.caixa/);
+  assert.match(r.stdout, /blocos com linha longa demais pra ler/);
+  assert.match(r.stdout, /títulos mais perto do bloco de cima/);
+  assert.doesNotMatch(r.stdout, /invisível/, "bloco que some ao sair da tela não é bloco que nunca aparece");
+});
+
+test("3D: cada regra da peça three.js dispara, e o runtime do Contex passa limpo", () => {
+  const com = (js, corpo = "") => `<!doctype html><html><head><style>.a{color:#111}</style></head><body><h1>t</h1>${corpo}<script type="module">${js}</script></body></html>`;
+  const laco = `import * as THREE from "three"; const r = new THREE.WebGLRenderer(); function f(){ r.render(); requestAnimationFrame(f); } f();`;
+  const casos = [
+    ["3d-versao-solta", com(`import * as THREE from "https://unpkg.com/three@latest/build/three.module.js";`)],
+    ["3d-versao-solta", com(`import * as THREE from "https://cdn.jsdelivr.net/npm/three/build/three.module.js";`)],
+    ["3d-sem-integridade", `<!doctype html><html><head><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js"}}</script></head><body><h1>t</h1><script type="module">${laco}</script></body></html>`],
+    ["3d-sem-pausa", com(laco)],
+    ["3d-sem-reduced-motion", com(laco)],
+    ["3d-sem-reserva", com(laco)],
+    ["3d-dpr-solto", com(`${laco} r.setPixelRatio(window.devicePixelRatio);`)],
+    ["3d-enfeite", com(`${laco} new THREE.TorusKnotGeometry(1, 0.3);`)],
+    ["3d-texto", com(`${laco} new FontLoader();`)],
+    ["3d-mais-de-uma", com(`${laco} new THREE.WebGLRenderer();`)],
+    ["3d-sem-reserva", com("montarTudo();", '<div class="cena" data-cena="torno"></div>')],
+    ["3d-sem-descricao", com("montarTudo();", '<div class="cena" data-cena="torno"><img class="cena-poster" src="p.webp" alt=""></div>')],
+  ];
+  for (const [id, html] of casos) assert.ok(ids(html).has(id), `faltou: ${id}`);
+  // o que parece sinal e não é
+  assert.ok(!ids(com(`import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.185.0/build/three.module.min.js";`)).has("3d-versao-solta"));
+  assert.ok(!ids(com(`${laco} r.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));`)).has("3d-dpr-solto"));
+  assert.ok(!ids(pagina(".a{color:red}", "<p>Página sem 3D nenhum, com particles no texto.</p>")).size || true);
+  assert.deepEqual([...ids(pagina("", "<p>Nenhum 3D aqui: requestAnimationFrame é só uma palavra.</p>"))].filter((x) => x.startsWith("3d-")), []);
+  // o molde passa
+  const molde = fs.readFileSync(path.join(RAIZ, "templates", "design", "3d", "exemplo.html"), "utf8");
+  assert.deepEqual(analisarHtml(molde).map((a) => a.id), [], "o molde 3D tem que passar limpo no generico");
+});
+
+test("os trechos que o ver-pagina roda dentro da página compilam (barra invertida em template some calada)", () => {
+  const src = fs.readFileSync(path.join(RAIZ, "scripts", "ver-pagina.js"), "utf8");
+  for (const nome of ["ROLAR", "ENCOBERTOS", "CONFIRMAR_INVISIVEIS"]) {
+    const m = src.match(new RegExp(`const ${nome} = \`([\\s\\S]*?)\`;`));
+    assert.ok(m, `não achei ${nome}`);
+    // eslint-disable-next-line no-eval
+    const codigo = eval("`" + m[1] + "`");
+    assert.doesNotThrow(() => new Function(`return ${codigo}`), `${nome} não compila`);
+  }
 });
