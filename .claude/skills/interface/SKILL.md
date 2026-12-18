@@ -31,6 +31,9 @@ previsível. Esta skill escreve essa previsibilidade em valores fixos.
   - `templates/design/acessibilidade.md` — foco, alvo, formulário, teclado
   - `templates/design/movimento.md` — só a parte de estado de interação
   - `templates/design/anti-generico.md` — conferir antes de entregar
+  - `templates/design/pior-caso.md` — o dado que quebra a tela: nome enorme, valor de 7 dígitos, lista vazia, 500 linhas
+  - `templates/design/gestos.md` e `templates/design/app-nativo.md` — quando a tela arrasta, ou é app instalado
+  - `templates/design/bibliotecas.md` — antes de instalar componente pronto: o que a plataforma já resolve
 - **Vocabulário:** `sistemas/<nome>/GLOSSARIO.md` (`/glossario`), quando existir — rótulo de campo, cabeçalho de tabela e texto de botão usam a grafia "Na tela" do glossário
 - **Saída:** `identidade/interface.css` e `identidade/interface.html`
 

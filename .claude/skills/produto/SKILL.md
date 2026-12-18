@@ -30,6 +30,9 @@ tem de deixar a comparação fácil sem transformar a decisão em pesquisa.
   - `templates/design/qualidade-visual.md` — tipografia, cor, layout
   - `templates/design/acessibilidade.md` — alvo, foco, formulário
   - `templates/design/anti-generico.md` — conferir antes de entregar
+  - `templates/design/pior-caso.md` — catálogo e cardápio com dado real: nome longo, preço grande, item sem foto, 500 itens
+  - `templates/design/gestos.md` — galeria que se arrasta, em JS puro
+  - `templates/design/3d.md` — quando o produto ganha giro em 3D (o `/cena-3d` monta)
 - **Saída:** `site/<nome>/index.html`
 
 ---

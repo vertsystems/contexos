@@ -20,6 +20,8 @@ Olhar crítico sobre peça pronta. Não redesenha: aponta o que está errado, co
   - `templates/design/qualidade-visual.md` — tipografia, cor, layout e acabamento
   - `templates/design/usabilidade.md` — quando a peça tem tela de uso: as quatro perguntas de aceite, tela a tela
   - `templates/design/movimento.md` — quando a peça tem transição
+  - `templates/design/pior-caso.md` — quando a peça mostra dado: o nome longo, a lista vazia, os 500 itens
+  - `templates/design/3d.md` — quando a peça tem 3D
 - **Conferência por comando:** `node scripts/ver-pagina.js` (fotos em 390 e 1440px e o que só existe renderizado) e `node scripts/verificar.js generico` (cara de IA no código)
 - **A peça:** HTML, PNG/print, PDF ou URL
 
@@ -29,7 +31,7 @@ Olhar crítico sobre peça pronta. Não redesenha: aponta o que está errado, co
 
 ### Passo 1 — Ver a peça de verdade
 
-- **HTML local ou URL:** `node scripts/ver-pagina.js <arquivo.html | https://…>`. Ele fotografa a página inteira em 390 e 1440px (a primeira foto de cada tamanho é exatamente a primeira tela), rola a página toda antes pra disparar o que aparece ao rolar, e acusa rolagem lateral, imagem quebrada, fonte que não carregou, texto que nunca aparece e botão abaixo da dobra. Olhar todas as fotos. Ler o código também — muita coisa se explica lá
+- **HTML local ou URL:** `node scripts/ver-pagina.js <arquivo.html | https://…>`. Ele fotografa a página inteira em 390 e 1440px (a primeira foto de cada tamanho é exatamente a primeira tela), rola a página toda antes pra disparar o que aparece ao rolar, e acusa rolagem lateral, imagem quebrada, fonte que não carregou, texto que nunca aparece, texto encoberto por outra camada, linha longa demais, título colado no bloco de cima e botão abaixo da dobra. Com peça 3D, também `node scripts/tres.js conferir <arquivo.html>`. Olhar todas as fotos. Ler o código também — muita coisa se explica lá
 - **Print/PDF:** ler a imagem direto
 - **Material que vai ser impresso:** olhar o PDF paginado, não a versão de tela
 
@@ -81,6 +83,47 @@ Cada um derruba a percepção de valor: apontar sem meias palavras.
 
 **Bônus, quando a peça é uma página web:** as Web Interface Guidelines públicas da Vercel são uma boa lista complementar de checagem de interface. Se houver acesso à internet e a peça for interface de verdade (não carrossel nem PDF), vale buscar e conferir. Nunca depender disso: os sete checks acima rodam sozinhos.
 
+### Passo 2b — Nota de usabilidade (tela de uso, página de venda, fluxo)
+
+Peça que alguém usa, e não só olha (página, formulário, sistema, fluxo de compra), ganha nota nas
+dez heurísticas de Nielsen, de 0 a 4 cada. Carrossel, cartaz e PDF pulam este passo.
+
+| # | Heurística | O que olhar |
+|---|---|---|
+| 1 | Situação visível | toda ação responde (enviou, salvou, carregando); onde a pessoa está no menu |
+| 2 | Fala da pessoa | palavras do cliente, não do sistema; ordem do mundo real |
+| 3 | Controle e saída | voltar, cancelar, desfazer; nenhuma tela sem saída |
+| 4 | Consistência | o mesmo botão faz a mesma coisa e tem o mesmo nome em toda tela |
+| 5 | Prevenção de erro | campo que já orienta o formato, confirmação antes do irreversível |
+| 6 | Reconhecer em vez de lembrar | opção à vista; nada que exija lembrar o que estava na tela anterior |
+| 7 | Atalho pra quem volta | quem usa todo dia faz em menos passos (`n/a` em página de venda) |
+| 8 | Só o necessário | cada elemento disputa atenção; o que não ajuda a decidir sai |
+| 9 | Erro que se entende | o que deu errado, em português, e como consertar, junto do campo |
+| 10 | Ajuda | a dúvida previsível respondida onde ela aparece (`n/a` se não cabe) |
+
+Escala de cada uma: **0** nada funciona, **1** quase nunca, **2** metade, com buraco grande,
+**3** bom, com falha pequena, **4** excelente de verdade (4 não é "dá pro gasto"). A maioria das
+peças reais fica entre 20 e 32. Heurística que não se aplica vira `n/a` com o motivo, e o total sai
+sobre o máximo que sobrou (24/32, nunca "/40" sobre conjunto parcial).
+
+| Total | Leitura |
+|---|---|
+| 90% ou mais | excelente: só polimento |
+| 70 a 89% | bom: base sólida, consertar os pontos fracos |
+| 50 a 69% | aceitável: precisa de conserto antes de a pessoa ficar satisfeita |
+| 30 a 49% | fraco: a experiência principal está quebrada |
+| abaixo de 30% | crítico: refazer |
+
+Cada defeito vira um achado com severidade, que é a faixa do Passo 3: **P0** impede a tarefa e
+**P1** atrapalha muito (vão pra "Quebra"; se alguém ligaria pro suporte por causa disso, é no
+mínimo P1), **P2** incomoda e tem contorno ("Incomoda"), **P3** é polimento ("Detalhe"). Pra cada
+heurística abaixo de 4, dizer quais achados dão o próximo ponto ("consertar 2 e 5 leva a 3").
+
+Antes de dar a nota, passar a peça por cinco pessoas: a **apressada** (quer fazer em três toques),
+a **de primeira vez** (não sabe o jargão), a **que depende de acessibilidade** (teclado, leitor de
+tela, zoom de 200%), a **que testa o limite** (nome enorme, campo vazio, 500 itens: `pior-caso.md`)
+e a **distraída no celular** (uma mão, sinal ruim, interrompida no meio).
+
 ### Passo 3 — Devolver priorizado
 
 ```
@@ -96,11 +139,13 @@ Cada um derruba a percepção de valor: apontar sem meias palavras.
    → zigue-zague de 2 colunas, ou lista com hierarquia
 
 ## Detalhe (polimento)
-6. Tracking igual em todos os tamanhos → -0.03em no título, +0.2em no olho
+6. Tracking igual em todos os tamanhos → -0.02em no título, 0 no corpo
 7. Sombra preta em 6 elementos — tingir com o matiz do fundo e manter só nos cards
 ```
 
-No máximo 10 itens. Se houver mais, cortar os detalhes e dizer que cortou.
+No máximo 10 itens. Se houver mais, cortar os detalhes e dizer que cortou. Com a nota do Passo 2b,
+ela vem antes da lista, numa linha (`Usabilidade: 27/36, aceitável; 7 e 10 n/a`), e cada item da
+lista leva a severidade (`P1`).
 
 Quando fizer sentido, seguir a **ordem de conserto** do `anti-generico.md`: fonte primeiro, paleta depois, layout na sequência. É o que dá mais ganho visível com menos risco.
 

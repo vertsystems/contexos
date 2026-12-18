@@ -21,6 +21,7 @@ Essa skill cuida do verbal e do estratégico. O visual é do `/design-system`.
 - **Contexto:** `_memoria/empresa.md`
 - **Cliente real:** `_memoria/publico.md` (`/publico`) — posicionamento se constrói contra a dor dele, não no vácuo
 - **Oferta:** `_memoria/oferta.md` (`/oferta`)
+- **Voz:** `templates/copy/registros.md` — os doze registros de voz; o da marca sai daqui e vai pra `preferencias.md`
 - **Saídas:** `identidade/marca.md` + atualização de `_memoria/preferencias.md` (voz) e do resumo de posicionamento em `_memoria/empresa.md`
 
 ---

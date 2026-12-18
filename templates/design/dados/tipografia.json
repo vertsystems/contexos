@@ -1,0 +1,1483 @@
+{
+ "fonte": "ui-ux-pro-max-skill (github.com/nextlevelbuilder/ui-ux-pro-max-skill), MIT, Copyright (c) 2024 Next Level Builder. Traduzido e adaptado pelo Contex OS; créditos em templates/design/creditos.md",
+ "itens": [
+  {
+   "id": "classic-elegant",
+   "categoria": "Serif + Sans",
+   "titulo": "Playfair Display",
+   "texto": "Inter",
+   "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap",
+   "nome": "Clássico elegante",
+   "clima": [
+    "elegante",
+    "luxo",
+    "sofisticado",
+    "atemporal",
+    "premium",
+    "editorial"
+   ],
+   "bom_para": "Marcas de luxo, moda, spa, beleza, editorial, revistas, e-commerce de alto padrão",
+   "notas": "Alto contraste entre o título elegante e o texto limpo. Ideal para luxo/premium.",
+   "nome_en": "Classic Elegant"
+  },
+  {
+   "id": "modern-professional",
+   "categoria": "Sans + Sans",
+   "titulo": "Poppins",
+   "texto": "Open Sans",
+   "url": "https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap",
+   "nome": "Moderno profissional",
+   "clima": [
+    "moderno",
+    "profissional",
+    "limpo",
+    "corporativo",
+    "amigável",
+    "acolhedor"
+   ],
+   "bom_para": "SaaS, sites corporativos, apps de negócios, startups, serviços profissionais",
+   "notas": "Poppins, geométrica, nos títulos; Open Sans, humanista, para a leitura.",
+   "nome_en": "Modern Professional"
+  },
+  {
+   "id": "tech-startup",
+   "categoria": "Sans + Sans",
+   "titulo": "Space Grotesk",
+   "texto": "DM Sans",
+   "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+   "nome": "Startup de tecnologia",
+   "clima": [
+    "tecnologia",
+    "startup",
+    "moderno",
+    "inovador",
+    "ousado",
+    "futurista"
+   ],
+   "bom_para": "Empresas de tecnologia, startups, SaaS, ferramentas para desenvolvedores, produtos de IA",
+   "notas": "Space Grotesk tem personalidade própria; DM Sans é muito legível.",
+   "nome_en": "Tech Startup"
+  },
+  {
+   "id": "editorial-classic",
+   "categoria": "Serif + Serif",
+   "titulo": "Cormorant Garamond",
+   "texto": "Libre Baskerville",
+   "url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap",
+   "nome": "Editorial clássico",
+   "clima": [
+    "editorial",
+    "clássico",
+    "literário",
+    "tradicional",
+    "refinado",
+    "livresco"
+   ],
+   "bom_para": "Editoras, blogs, sites de notícias, revistas literárias, capas de livro",
+   "notas": "Par só de serifadas, para um ar editorial tradicional.",
+   "nome_en": "Editorial Classic"
+  },
+  {
+   "id": "minimal-swiss",
+   "categoria": "Sans + Sans",
+   "titulo": "Inter",
+   "texto": "Inter",
+   "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
+   "nome": "Suíço minimalista",
+   "clima": [
+    "minimalista",
+    "limpo",
+    "suíço",
+    "funcional",
+    "neutro",
+    "profissional"
+   ],
+   "bom_para": "Painéis de dados, painéis administrativos, documentação, sistemas corporativos, design systems",
+   "notas": "Uma família só, variando o peso. Simplicidade máxima.",
+   "nome_en": "Minimal Swiss"
+  },
+  {
+   "id": "playful-creative",
+   "categoria": "Display + Sans",
+   "titulo": "Fredoka",
+   "texto": "Nunito",
+   "url": "https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap",
+   "nome": "Lúdico criativo",
+   "clima": [
+    "lúdico",
+    "amigável",
+    "divertido",
+    "criativo",
+    "caloroso",
+    "acolhedor"
+   ],
+   "bom_para": "Apps infantis, educação, games, ferramentas criativas, entretenimento",
+   "notas": "Fontes arredondadas e amigáveis, ideais para interfaces lúdicas.",
+   "nome_en": "Playful Creative"
+  },
+  {
+   "id": "bold-statement",
+   "categoria": "Display + Sans",
+   "titulo": "Bebas Neue",
+   "texto": "Source Sans 3",
+   "url": "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@300;400;500;600;700&display=swap",
+   "nome": "Impacto ousado",
+   "clima": [
+    "ousado",
+    "impactante",
+    "forte",
+    "dramático",
+    "moderno",
+    "manchetes"
+   ],
+   "bom_para": "Sites de marketing, portfólios, agências, páginas de evento, esportes",
+   "notas": "Bebas Neue só para títulos grandes. Fonte de display toda em caixa-alta.",
+   "nome_en": "Bold Statement"
+  },
+  {
+   "id": "wellness-calm",
+   "categoria": "Serif + Sans",
+   "titulo": "Lora",
+   "texto": "Raleway",
+   "url": "https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap",
+   "nome": "Bem-estar sereno",
+   "clima": [
+    "calmo",
+    "bem-estar",
+    "saúde",
+    "relaxante",
+    "natural",
+    "orgânico"
+   ],
+   "bom_para": "Apps de saúde, bem-estar, spa, meditação, yoga, marcas orgânicas",
+   "notas": "As curvas orgânicas da Lora com a simplicidade elegante da Raleway.",
+   "nome_en": "Wellness Calm"
+  },
+  {
+   "id": "developer-mono",
+   "categoria": "Mono + Sans",
+   "titulo": "JetBrains Mono",
+   "texto": "IBM Plex Sans",
+   "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+   "nome": "Mono para desenvolvedores",
+   "clima": [
+    "código",
+    "desenvolvedor",
+    "técnico",
+    "preciso",
+    "funcional",
+    "hacker"
+   ],
+   "bom_para": "Ferramentas para desenvolvedores, documentação, editores de código, blogs de tecnologia, apps de linha de comando",
+   "notas": "JetBrains para código, IBM Plex para a interface. Pensado para desenvolvedores.",
+   "nome_en": "Developer Mono"
+  },
+  {
+   "id": "retro-vintage",
+   "categoria": "Display + Serif",
+   "titulo": "Abril Fatface",
+   "texto": "Merriweather",
+   "url": "https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Merriweather:wght@300;400;700&display=swap",
+   "nome": "Retrô vintage",
+   "clima": [
+    "retrô",
+    "vintage",
+    "nostálgico",
+    "dramático",
+    "decorativo",
+    "ousado"
+   ],
+   "bom_para": "Marcas vintage, cervejarias, restaurantes, portfólios criativos, pôsteres",
+   "notas": "Abril Fatface só para títulos de destaque. Ar vintage de alto impacto.",
+   "nome_en": "Retro Vintage"
+  },
+  {
+   "id": "geometric-modern",
+   "categoria": "Sans + Sans",
+   "titulo": "Outfit",
+   "texto": "Work Sans",
+   "url": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&display=swap",
+   "nome": "Geométrico moderno",
+   "clima": [
+    "geométrico",
+    "moderno",
+    "limpo",
+    "equilibrado",
+    "contemporâneo",
+    "versátil"
+   ],
+   "bom_para": "Uso geral, portfólios, agências, marcas modernas, landing pages",
+   "notas": "As duas são geométricas, mas a Outfit tem mais personalidade nos títulos.",
+   "nome_en": "Geometric Modern"
+  },
+  {
+   "id": "luxury-serif",
+   "categoria": "Serif + Sans",
+   "titulo": "Cormorant",
+   "texto": "Montserrat",
+   "url": "https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap",
+   "nome": "Serifa de luxo",
+   "clima": [
+    "luxo",
+    "alto padrão",
+    "moda",
+    "elegante",
+    "refinado",
+    "premium"
+   ],
+   "bom_para": "Marcas de moda, e-commerce de luxo, joalheria, serviços de alto padrão",
+   "notas": "A elegância da Cormorant com a precisão geométrica da Montserrat.",
+   "nome_en": "Luxury Serif"
+  },
+  {
+   "id": "friendly-saas",
+   "categoria": "Sans + Sans",
+   "titulo": "Plus Jakarta Sans",
+   "texto": "Plus Jakarta Sans",
+   "url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap",
+   "nome": "SaaS amigável",
+   "clima": [
+    "amigável",
+    "moderno",
+    "saas",
+    "limpo",
+    "acolhedor",
+    "profissional"
+   ],
+   "bom_para": "Produtos SaaS, web apps, painéis, B2B, ferramentas de produtividade",
+   "notas": "Uma fonte só, versátil. Alternativa moderna à Inter.",
+   "nome_en": "Friendly SaaS"
+  },
+  {
+   "id": "news-editorial",
+   "categoria": "Serif + Sans",
+   "titulo": "Newsreader",
+   "texto": "Roboto",
+   "url": "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap",
+   "nome": "Editorial de notícias",
+   "clima": [
+    "notícias",
+    "editorial",
+    "jornalismo",
+    "confiável",
+    "legível",
+    "informativo"
+   ],
+   "bom_para": "Sites de notícias, blogs, revistas, jornalismo, sites com muito conteúdo",
+   "notas": "Newsreader foi desenhada para leitura longa. Roboto para a interface.",
+   "nome_en": "News Editorial"
+  },
+  {
+   "id": "handwritten-charm",
+   "categoria": "Script + Sans",
+   "titulo": "Caveat",
+   "texto": "Quicksand",
+   "url": "https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap",
+   "nome": "Charme manuscrito",
+   "clima": [
+    "manuscrito",
+    "pessoal",
+    "amigável",
+    "casual",
+    "caloroso",
+    "charmoso"
+   ],
+   "bom_para": "Blogs pessoais, convites, portfólios criativos, marcas de estilo de vida",
+   "notas": "Use a Caveat com moderação, em detalhes. Quicksand no texto.",
+   "nome_en": "Handwritten Charm"
+  },
+  {
+   "id": "corporate-trust",
+   "categoria": "Sans + Sans",
+   "titulo": "Lexend",
+   "texto": "Source Sans 3",
+   "url": "https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap",
+   "nome": "Confiança corporativa",
+   "clima": [
+    "corporativo",
+    "confiável",
+    "acessível",
+    "legível",
+    "profissional",
+    "limpo"
+   ],
+   "bom_para": "Grandes empresas, governo, saúde, finanças, projetos focados em acessibilidade",
+   "notas": "Lexend foi desenhada para a legibilidade. Ótima acessibilidade.",
+   "nome_en": "Corporate Trust"
+  },
+  {
+   "id": "brutalist-raw",
+   "categoria": "Mono + Mono",
+   "titulo": "Space Mono",
+   "texto": "Space Mono",
+   "url": "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap",
+   "nome": "Brutalista cru",
+   "clima": [
+    "brutalista",
+    "cru",
+    "técnico",
+    "monoespaçado",
+    "minimalista",
+    "austero"
+   ],
+   "bom_para": "Designs brutalistas, portfólios de desenvolvedores, projetos experimentais, arte e tecnologia",
+   "notas": "Tudo em mono, para a estética brutalista crua. Poucos pesos.",
+   "nome_en": "Brutalist Raw"
+  },
+  {
+   "id": "fashion-forward",
+   "categoria": "Sans + Sans",
+   "titulo": "Syne",
+   "texto": "Manrope",
+   "url": "https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700&display=swap",
+   "nome": "Moda de vanguarda",
+   "clima": [
+    "moda",
+    "vanguarda",
+    "criativo",
+    "ousado",
+    "artístico",
+    "provocador"
+   ],
+   "bom_para": "Marcas de moda, agências criativas, galerias de arte, estúdios de design",
+   "notas": "A personalidade única da Syne nos títulos. Manrope para a leitura.",
+   "nome_en": "Fashion Forward"
+  },
+  {
+   "id": "soft-rounded",
+   "categoria": "Sans + Sans",
+   "titulo": "Varela Round",
+   "texto": "Nunito Sans",
+   "url": "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600;700&family=Varela+Round&display=swap",
+   "nome": "Suave arredondado",
+   "clima": [
+    "suave",
+    "arredondado",
+    "amigável",
+    "acolhedor",
+    "caloroso",
+    "delicado"
+   ],
+   "bom_para": "Produtos infantis, apps para pets, marcas amigáveis, bem-estar, interfaces suaves (soft UI)",
+   "notas": "As duas são arredondadas e amigáveis. Ideais para interfaces suaves.",
+   "nome_en": "Soft Rounded"
+  },
+  {
+   "id": "premium-sans-dm-sans",
+   "categoria": "Sans + Sans",
+   "titulo": "DM Sans",
+   "texto": "DM Sans",
+   "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap",
+   "nome": "Sans premium (DM Sans)",
+   "clima": [
+    "premium",
+    "moderno",
+    "limpo",
+    "sofisticado",
+    "versátil",
+    "equilibrado"
+   ],
+   "bom_para": "Marcas premium, agências modernas, SaaS, portfólios, startups",
+   "notas": "Uma família do Google Fonts, fácil de importar, com pesos equilibrados para layouts premium sem serifa.",
+   "nome_en": "Premium Sans (DM Sans)"
+  },
+  {
+   "id": "vietnamese-friendly",
+   "categoria": "Sans + Sans",
+   "titulo": "Be Vietnam Pro",
+   "texto": "Noto Sans",
+   "url": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;600;700&display=swap",
+   "nome": "Bom para vietnamita",
+   "clima": [
+    "vietnamita",
+    "internacional",
+    "legível",
+    "limpo",
+    "multilíngue",
+    "acessível"
+   ],
+   "bom_para": "Sites em vietnamita, apps multilíngues, produtos internacionais",
+   "notas": "Be Vietnam Pro tem ótimo suporte ao vietnamita. Noto como reserva.",
+   "nome_en": "Vietnamese Friendly"
+  },
+  {
+   "id": "japanese-elegant",
+   "categoria": "Serif + Sans",
+   "titulo": "Noto Serif JP",
+   "texto": "Noto Sans JP",
+   "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap",
+   "nome": "Japonês elegante",
+   "clima": [
+    "japonês",
+    "elegante",
+    "tradicional",
+    "moderno",
+    "multilíngue",
+    "legível"
+   ],
+   "bom_para": "Sites em japonês, restaurantes japoneses, sites culturais, anime/mangá",
+   "notas": "As fontes Noto têm ótimo suporte ao japonês. Ar tradicional e moderno ao mesmo tempo.",
+   "nome_en": "Japanese Elegant"
+  },
+  {
+   "id": "korean-modern",
+   "categoria": "Sans + Sans",
+   "titulo": "Noto Sans KR",
+   "texto": "Noto Sans KR",
+   "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap",
+   "nome": "Coreano moderno",
+   "clima": [
+    "coreano",
+    "moderno",
+    "limpo",
+    "profissional",
+    "multilíngue",
+    "legível"
+   ],
+   "bom_para": "Sites em coreano, K-beauty, K-pop, empresas coreanas, multilíngue",
+   "notas": "Tipografia coreana limpa. Uma fonte só, variando o peso.",
+   "nome_en": "Korean Modern"
+  },
+  {
+   "id": "chinese-traditional",
+   "categoria": "Serif + Sans",
+   "titulo": "Noto Serif TC",
+   "texto": "Noto Sans TC",
+   "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap",
+   "nome": "Chinês tradicional",
+   "clima": [
+    "chinês",
+    "tradicional",
+    "elegante",
+    "cultural",
+    "multilíngue",
+    "legível"
+   ],
+   "bom_para": "Sites em chinês tradicional, conteúdo cultural, mercados de Taiwan/Hong Kong",
+   "notas": "Suporte aos caracteres do chinês tradicional. Par elegante.",
+   "nome_en": "Chinese Traditional"
+  },
+  {
+   "id": "chinese-simplified",
+   "categoria": "Sans + Sans",
+   "titulo": "Noto Sans SC",
+   "texto": "Noto Sans SC",
+   "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap",
+   "nome": "Chinês simplificado",
+   "clima": [
+    "chinês",
+    "simplificado",
+    "moderno",
+    "profissional",
+    "multilíngue",
+    "legível"
+   ],
+   "bom_para": "Sites em chinês simplificado, mercado da China continental, apps de negócios",
+   "notas": "Suporte ao chinês simplificado. Visual limpo e moderno.",
+   "nome_en": "Chinese Simplified"
+  },
+  {
+   "id": "arabic-elegant",
+   "categoria": "Serif + Sans",
+   "titulo": "Noto Naskh Arabic",
+   "texto": "Noto Sans Arabic",
+   "url": "https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;700&display=swap",
+   "nome": "Árabe elegante",
+   "clima": [
+    "árabe",
+    "elegante",
+    "tradicional",
+    "cultural",
+    "RTL",
+    "legível"
+   ],
+   "bom_para": "Sites em árabe, mercado do Oriente Médio, conteúdo islâmico, sites bilíngues",
+   "notas": "Suporte a RTL (da direita para a esquerda). Naskh para o árabe tradicional, Sans para o moderno.",
+   "nome_en": "Arabic Elegant"
+  },
+  {
+   "id": "thai-modern",
+   "categoria": "Sans + Sans",
+   "titulo": "Noto Sans Thai",
+   "texto": "Noto Sans Thai",
+   "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;700&display=swap",
+   "nome": "Tailandês moderno",
+   "clima": [
+    "tailandês",
+    "moderno",
+    "legível",
+    "limpo",
+    "multilíngue",
+    "acessível"
+   ],
+   "bom_para": "Sites em tailandês, Sudeste Asiático, turismo, restaurantes tailandeses",
+   "notas": "Tipografia tailandesa limpa. Ótima legibilidade.",
+   "nome_en": "Thai Modern"
+  },
+  {
+   "id": "hebrew-modern",
+   "categoria": "Sans + Sans",
+   "titulo": "Noto Sans Hebrew",
+   "texto": "Noto Sans Hebrew",
+   "url": "https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;700&display=swap",
+   "nome": "Hebraico moderno",
+   "clima": [
+    "hebraico",
+    "moderno",
+    "RTL",
+    "limpo",
+    "profissional",
+    "legível"
+   ],
+   "bom_para": "Sites em hebraico, mercado israelense, conteúdo judaico, sites bilíngues",
+   "notas": "Suporte a RTL. Tipografia hebraica limpa e moderna.",
+   "nome_en": "Hebrew Modern"
+  },
+  {
+   "id": "legal-professional",
+   "categoria": "Serif + Sans",
+   "titulo": "EB Garamond",
+   "texto": "Lato",
+   "url": "https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap",
+   "nome": "Jurídico profissional",
+   "clima": [
+    "jurídico",
+    "profissional",
+    "tradicional",
+    "confiável",
+    "formal",
+    "com autoridade"
+   ],
+   "bom_para": "Escritórios de advocacia, serviços jurídicos, contratos, documentos formais, governo",
+   "notas": "EB Garamond transmite autoridade. Lato para um texto limpo.",
+   "nome_en": "Legal Professional"
+  },
+  {
+   "id": "medical-clean",
+   "categoria": "Sans + Sans",
+   "titulo": "Figtree",
+   "texto": "Noto Sans",
+   "url": "https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;700&display=swap",
+   "nome": "Médico limpo",
+   "clima": [
+    "médico",
+    "limpo",
+    "acessível",
+    "profissional",
+    "saúde",
+    "confiável"
+   ],
+   "bom_para": "Saúde, clínicas médicas, farmacêuticas, apps de saúde, acessibilidade",
+   "notas": "Fontes limpas e acessíveis para contextos médicos.",
+   "nome_en": "Medical Clean"
+  },
+  {
+   "id": "financial-trust",
+   "categoria": "Sans + Sans",
+   "titulo": "IBM Plex Sans",
+   "texto": "IBM Plex Sans",
+   "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap",
+   "nome": "Confiança financeira",
+   "clima": [
+    "financeiro",
+    "confiável",
+    "profissional",
+    "corporativo",
+    "bancário",
+    "sério"
+   ],
+   "bom_para": "Bancos, finanças, seguros, investimentos, fintechs, grandes empresas",
+   "notas": "IBM Plex transmite confiança e profissionalismo. Excelente para dados.",
+   "nome_en": "Financial Trust"
+  },
+  {
+   "id": "real-estate-luxury",
+   "categoria": "Serif + Sans",
+   "titulo": "Cinzel",
+   "texto": "Josefin Sans",
+   "url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Josefin+Sans:wght@300;400;500;600;700&display=swap",
+   "nome": "Imóveis de luxo",
+   "clima": [
+    "imobiliário",
+    "luxo",
+    "elegante",
+    "sofisticado",
+    "imóvel",
+    "premium"
+   ],
+   "bom_para": "Imobiliárias, imóveis de luxo, arquitetura, design de interiores",
+   "notas": "A elegância da Cinzel nos títulos. Josefin para um texto moderno.",
+   "nome_en": "Real Estate Luxury"
+  },
+  {
+   "id": "restaurant-menu",
+   "categoria": "Serif + Sans",
+   "titulo": "Playfair Display SC",
+   "texto": "Karla",
+   "url": "https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&family=Playfair+Display+SC:wght@400;700&display=swap",
+   "nome": "Cardápio de restaurante",
+   "clima": [
+    "restaurante",
+    "cardápio",
+    "culinária",
+    "elegante",
+    "gastronômico",
+    "hospitalidade"
+   ],
+   "bom_para": "Restaurantes, cafés, blogs de comida, culinária, hotelaria",
+   "notas": "Playfair em versalete para os títulos do cardápio. Karla para as descrições.",
+   "nome_en": "Restaurant Menu"
+  },
+  {
+   "id": "art-deco",
+   "categoria": "Display + Sans",
+   "titulo": "Poiret One",
+   "texto": "Didact Gothic",
+   "url": "https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Poiret+One&display=swap",
+   "nome": "Art déco",
+   "clima": [
+    "art déco",
+    "vintage",
+    "anos 1920",
+    "elegante",
+    "decorativo",
+    "gatsby"
+   ],
+   "bom_para": "Eventos vintage, temas art déco, hotéis de luxo, coquetéis clássicos",
+   "notas": "Poiret One só para títulos art déco. Didact no texto.",
+   "nome_en": "Art Deco"
+  },
+  {
+   "id": "magazine-style",
+   "categoria": "Serif + Sans",
+   "titulo": "Libre Bodoni",
+   "texto": "Public Sans",
+   "url": "https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;500;600;700&family=Public+Sans:wght@300;400;500;600;700&display=swap",
+   "nome": "Estilo revista",
+   "clima": [
+    "revista",
+    "editorial",
+    "publicação",
+    "refinado",
+    "jornalismo",
+    "impresso"
+   ],
+   "bom_para": "Revistas, publicações online, conteúdo editorial, jornalismo",
+   "notas": "A elegância editorial da Bodoni. Public Sans para uma interface limpa.",
+   "nome_en": "Magazine Style"
+  },
+  {
+   "id": "crypto-web3",
+   "categoria": "Sans + Sans",
+   "titulo": "Orbitron",
+   "texto": "Exo 2",
+   "url": "https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap",
+   "nome": "Cripto/Web3",
+   "clima": [
+    "cripto",
+    "web3",
+    "futurista",
+    "tecnologia",
+    "blockchain",
+    "digital"
+   ],
+   "bom_para": "Plataformas cripto, NFT, blockchain, web3, tecnologia futurista",
+   "notas": "Orbitron para títulos futuristas. Exo 2 para um texto legível.",
+   "nome_en": "Crypto/Web3"
+  },
+  {
+   "id": "gaming-bold",
+   "categoria": "Display + Sans",
+   "titulo": "Russo One",
+   "texto": "Chakra Petch",
+   "url": "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Russo+One&display=swap",
+   "nome": "Games com impacto",
+   "clima": [
+    "games",
+    "ousado",
+    "ação",
+    "esports",
+    "competitivo",
+    "enérgico"
+   ],
+   "bom_para": "Games, esports, jogos de ação, esportes competitivos, entretenimento",
+   "notas": "Russo One para impacto. Chakra Petch para um texto com cara de tecnologia.",
+   "nome_en": "Gaming Bold"
+  },
+  {
+   "id": "indie-craft",
+   "categoria": "Display + Sans",
+   "titulo": "Amatic SC",
+   "texto": "Cabin",
+   "url": "https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Cabin:wght@400;500;600;700&display=swap",
+   "nome": "Indie/Artesanal",
+   "clima": [
+    "indie",
+    "artesanal",
+    "feito à mão",
+    "artesão",
+    "orgânico",
+    "criativo"
+   ],
+   "bom_para": "Marcas artesanais, produtos independentes, artesãos, feitos à mão, produtos orgânicos",
+   "notas": "Amatic para o ar manuscrito. Cabin para um texto legível.",
+   "nome_en": "Indie/Craft"
+  },
+  {
+   "id": "startup-bold-outfit-rubik",
+   "categoria": "Sans + Sans",
+   "titulo": "Outfit",
+   "texto": "Rubik",
+   "url": "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Rubik:wght@300;400;500;600;700&display=swap",
+   "nome": "Startup ousada (Outfit + Rubik)",
+   "clima": [
+    "startup",
+    "ousado",
+    "moderno",
+    "inovador",
+    "confiante",
+    "dinâmico"
+   ],
+   "bom_para": "Startups, pitch decks, lançamentos de produto, marcas ousadas",
+   "notas": "Par do Google Fonts fácil de importar: Outfit para títulos de display e Rubik para o texto.",
+   "nome_en": "Startup Bold (Outfit + Rubik)"
+  },
+  {
+   "id": "e-commerce-clean",
+   "categoria": "Sans + Sans",
+   "titulo": "Rubik",
+   "texto": "Nunito Sans",
+   "url": "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700&display=swap",
+   "nome": "E-commerce limpo",
+   "clima": [
+    "ecommerce",
+    "limpo",
+    "compras",
+    "produto",
+    "varejo",
+    "conversão"
+   ],
+   "bom_para": "E-commerce, lojas online, páginas de produto, varejo, compras",
+   "notas": "Fontes limpas e legíveis, ideais para descrições de produto.",
+   "nome_en": "E-commerce Clean"
+  },
+  {
+   "id": "academic-research",
+   "categoria": "Serif + Sans",
+   "titulo": "Crimson Pro",
+   "texto": "Atkinson Hyperlegible",
+   "url": "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Crimson+Pro:wght@400;500;600;700&display=swap",
+   "nome": "Acadêmico/Pesquisa",
+   "clima": [
+    "acadêmico",
+    "pesquisa",
+    "erudito",
+    "acessível",
+    "legível",
+    "educacional"
+   ],
+   "bom_para": "Universidades, artigos científicos, periódicos acadêmicos, educação",
+   "notas": "Crimson para títulos acadêmicos. Atkinson para acessibilidade.",
+   "nome_en": "Academic/Research"
+  },
+  {
+   "id": "dashboard-data",
+   "categoria": "Mono + Sans",
+   "titulo": "Fira Code",
+   "texto": "Fira Sans",
+   "url": "https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap",
+   "nome": "Painel de dados",
+   "clima": [
+    "painel",
+    "dados",
+    "análise",
+    "código",
+    "técnico",
+    "preciso"
+   ],
+   "bom_para": "Painéis, analytics, visualização de dados, painéis administrativos",
+   "notas": "Coesão da família Fira. Code para dados, Sans para rótulos.",
+   "nome_en": "Dashboard Data"
+  },
+  {
+   "id": "music-entertainment",
+   "categoria": "Display + Sans",
+   "titulo": "Righteous",
+   "texto": "Poppins",
+   "url": "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Righteous&display=swap",
+   "nome": "Música/Entretenimento",
+   "clima": [
+    "música",
+    "entretenimento",
+    "divertido",
+    "enérgico",
+    "ousado",
+    "palco"
+   ],
+   "bom_para": "Plataformas de música, entretenimento, eventos, festivais, artistas",
+   "notas": "Righteous para títulos ousados de entretenimento. Poppins no texto.",
+   "nome_en": "Music/Entertainment"
+  },
+  {
+   "id": "minimalist-portfolio",
+   "categoria": "Sans + Sans",
+   "titulo": "Archivo",
+   "texto": "Space Grotesk",
+   "url": "https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap",
+   "nome": "Portfólio minimalista",
+   "clima": [
+    "minimalista",
+    "portfólio",
+    "designer",
+    "criativo",
+    "limpo",
+    "artístico"
+   ],
+   "bom_para": "Portfólios de design, profissionais criativos, marcas minimalistas",
+   "notas": "Space Grotesk para títulos marcantes. Archivo para um texto limpo.",
+   "nome_en": "Minimalist Portfolio"
+  },
+  {
+   "id": "kids-education",
+   "categoria": "Display + Sans",
+   "titulo": "Baloo 2",
+   "texto": "Comic Neue",
+   "url": "https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&family=Comic+Neue:wght@300;400;700&display=swap",
+   "nome": "Infantil/Educação",
+   "clima": [
+    "crianças",
+    "educação",
+    "lúdico",
+    "amigável",
+    "colorido",
+    "aprendizado"
+   ],
+   "bom_para": "Apps infantis, jogos educativos, conteúdo para crianças",
+   "notas": "Fontes divertidas e lúdicas para crianças. Comic Neue é um estilo de quadrinhos legível.",
+   "nome_en": "Kids/Education"
+  },
+  {
+   "id": "wedding-romance",
+   "categoria": "Script + Serif",
+   "titulo": "Great Vibes",
+   "texto": "Cormorant Infant",
+   "url": "https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@300;400;500;600;700&family=Great+Vibes&display=swap",
+   "nome": "Casamento/Romance",
+   "clima": [
+    "casamento",
+    "romance",
+    "elegante",
+    "caligráfico",
+    "convite",
+    "feminino"
+   ],
+   "bom_para": "Sites de casamento, convites, marcas românticas, noivas",
+   "notas": "Great Vibes para detalhes elegantes. Cormorant para um texto legível.",
+   "nome_en": "Wedding/Romance"
+  },
+  {
+   "id": "science-tech",
+   "categoria": "Sans + Sans",
+   "titulo": "Exo",
+   "texto": "Roboto Mono",
+   "url": "https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500;700&display=swap",
+   "nome": "Ciência/Tecnologia",
+   "clima": [
+    "ciência",
+    "tecnologia",
+    "pesquisa",
+    "dados",
+    "futurista",
+    "preciso"
+   ],
+   "bom_para": "Ciência, pesquisa, documentação técnica, sites com muitos dados",
+   "notas": "Exo para um ar de tecnologia moderna. Roboto Mono para código/dados.",
+   "nome_en": "Science/Tech"
+  },
+  {
+   "id": "accessibility-first",
+   "categoria": "Sans + Sans",
+   "titulo": "Atkinson Hyperlegible",
+   "texto": "Atkinson Hyperlegible",
+   "url": "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap",
+   "nome": "Acessibilidade em primeiro lugar",
+   "clima": [
+    "acessível",
+    "legível",
+    "inclusivo",
+    "WCAG",
+    "amigável para dislexia",
+    "claro"
+   ],
+   "bom_para": "Sites em que a acessibilidade é crítica, governo, saúde, design inclusivo",
+   "notas": "Desenhadas para a máxima legibilidade. Excelentes para acessibilidade.",
+   "nome_en": "Accessibility First"
+  },
+  {
+   "id": "sports-fitness",
+   "categoria": "Sans + Sans",
+   "titulo": "Barlow Condensed",
+   "texto": "Barlow",
+   "url": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@300;400;500;600;700&display=swap",
+   "nome": "Esporte/Fitness",
+   "clima": [
+    "esporte",
+    "fitness",
+    "atlético",
+    "enérgico",
+    "condensado",
+    "ação"
+   ],
+   "bom_para": "Esportes, fitness, academias, marcas esportivas, competições",
+   "notas": "Condensada para títulos de impacto. Barlow regular no texto.",
+   "nome_en": "Sports/Fitness"
+  },
+  {
+   "id": "luxury-minimalist",
+   "categoria": "Serif + Sans",
+   "titulo": "Bodoni Moda",
+   "texto": "Jost",
+   "url": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap",
+   "nome": "Luxo minimalista",
+   "clima": [
+    "luxo",
+    "minimalista",
+    "alto padrão",
+    "sofisticado",
+    "refinado",
+    "premium"
+   ],
+   "bom_para": "Marcas de luxo minimalistas, moda de alto padrão, produtos premium",
+   "notas": "A elegância de alto contraste da Bodoni. Jost para um texto geométrico.",
+   "nome_en": "Luxury Minimalist"
+  },
+  {
+   "id": "tech-hud-mono",
+   "categoria": "Mono + Mono",
+   "titulo": "Share Tech Mono",
+   "texto": "Fira Code",
+   "url": "https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap",
+   "nome": "Tech/HUD mono",
+   "clima": [
+    "tecnologia",
+    "futurista",
+    "hud",
+    "ficção científica",
+    "dados",
+    "monoespaçado",
+    "preciso"
+   ],
+   "bom_para": "Interfaces de ficção científica, ferramentas para desenvolvedores, cibersegurança, painéis",
+   "notas": "Share Tech Mono tem aquele visual clássico de ficção científica.",
+   "nome_en": "Tech/HUD Mono"
+  },
+  {
+   "id": "pixel-retro",
+   "categoria": "Display + Sans",
+   "titulo": "Press Start 2P",
+   "texto": "VT323",
+   "url": "https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap",
+   "nome": "Pixel retrô",
+   "clima": [
+    "pixel",
+    "retrô",
+    "games",
+    "8 bits",
+    "nostálgico",
+    "fliperama"
+   ],
+   "bom_para": "Jogos em pixel art, sites retrô, portfólios criativos",
+   "notas": "Press Start 2P é muito larga/grande. VT323 funciona melhor no texto.",
+   "nome_en": "Pixel Retro"
+  },
+  {
+   "id": "neubrutalist-bold",
+   "categoria": "Display + Sans",
+   "titulo": "Lexend Mega",
+   "texto": "Public Sans",
+   "url": "https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@100..900&family=Public+Sans:wght@100..900&display=swap",
+   "nome": "Neobrutalista ousado",
+   "clima": [
+    "ousado",
+    "neobrutalista",
+    "barulhento",
+    "forte",
+    "geométrico",
+    "excêntrico"
+   ],
+   "bom_para": "Designs neobrutalistas, marcas para a Geração Z, marketing ousado",
+   "notas": "Lexend Mega tem personalidade marcante e peso variável.",
+   "nome_en": "Neubrutalist Bold"
+  },
+  {
+   "id": "academic-archival",
+   "categoria": "Serif + Serif",
+   "titulo": "EB Garamond",
+   "texto": "Crimson Text",
+   "url": "https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=EB+Garamond:wght@400;500;600;700;800&display=swap",
+   "nome": "Acadêmico/Arquivo",
+   "clima": [
+    "acadêmico",
+    "à moda antiga",
+    "universidade",
+    "pesquisa",
+    "sério",
+    "tradicional"
+   ],
+   "bom_para": "Sites de universidades, arquivos, artigos científicos, história",
+   "notas": "Estética acadêmica clássica. Muito legível.",
+   "nome_en": "Academic/Archival"
+  },
+  {
+   "id": "spatial-clear",
+   "categoria": "Sans + Sans",
+   "titulo": "Inter",
+   "texto": "Inter",
+   "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap",
+   "nome": "Espacial nítido",
+   "clima": [
+    "espacial",
+    "legível",
+    "vidro",
+    "sistema",
+    "limpo",
+    "neutro"
+   ],
+   "bom_para": "Computação espacial, AR/VR, interfaces em glassmorphism",
+   "notas": "Otimizado para leitura sobre fundos dinâmicos.",
+   "nome_en": "Spatial Clear"
+  },
+  {
+   "id": "kinetic-motion",
+   "categoria": "Display + Mono",
+   "titulo": "Syncopate",
+   "texto": "Space Mono",
+   "url": "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syncopate:wght@400;700&display=swap",
+   "nome": "Movimento cinético",
+   "clima": [
+    "cinético",
+    "movimento",
+    "futurista",
+    "velocidade",
+    "largo",
+    "tecnologia"
+   ],
+   "bom_para": "Festivais de música, setor automotivo, marcas de alta energia",
+   "notas": "A postura larga da Syncopate combina bem com efeitos de movimento.",
+   "nome_en": "Kinetic Motion"
+  },
+  {
+   "id": "gen-z-brutal",
+   "categoria": "Display + Sans",
+   "titulo": "Anton",
+   "texto": "Epilogue",
+   "url": "https://fonts.googleapis.com/css2?family=Anton&family=Epilogue:wght@400;500;600;700&display=swap",
+   "nome": "Brutal Geração Z",
+   "clima": [
+    "brutal",
+    "barulhento",
+    "gritado",
+    "meme",
+    "internet",
+    "ousado"
+   ],
+   "bom_para": "Marketing para a Geração Z, streetwear, campanhas virais",
+   "notas": "Anton é impactante e condensada. Boa para adesivos/selos.",
+   "nome_en": "Gen Z Brutal"
+  },
+  {
+   "id": "bauhaus-geometric",
+   "categoria": "Geometric Sans + Single Weight",
+   "titulo": "Outfit",
+   "texto": "Outfit",
+   "url": "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&display=swap",
+   "nome": "Bauhaus geométrico",
+   "clima": [
+    "bauhaus",
+    "geométrico",
+    "construtivista",
+    "ousado",
+    "caixa-alta",
+    "arquitetônico",
+    "mecânico",
+    "pôster",
+    "tátil"
+   ],
+   "bom_para": "Apps mobile Bauhaus, editorial mobile ousado, apps de marca com foco em design, plataformas de arte/cultura",
+   "notas": "Sistema de uma família só: Outfit 900 em caixa-alta com tracking-tighter nos destaques; Outfit 700 em caixa-alta para botões/navegação; Outfit 500 no texto. Escala agressiva: títulos text-4xl–text-5xl no mobile.",
+   "nome_en": "Bauhaus Geometric"
+  },
+  {
+   "id": "minimalist-monochrome-editorial",
+   "categoria": "Serif + Serif + Mono (Triple Stack)",
+   "titulo": "Playfair Display",
+   "texto": "Source Serif 4",
+   "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300",
+   "nome": "Editorial monocromático minimalista",
+   "clima": [
+    "monocromático",
+    "editorial",
+    "austero",
+    "tipográfico",
+    "manifesto de bolso",
+    "luxo",
+    "alto contraste",
+    "brutalista mobile"
+   ],
+   "bom_para": "Apps mobile de moda de luxo, publicações editoriais, exposições digitais, apps de portfólio, estética de leitor digital em alto contraste",
+   "notas": "Três fontes: Playfair Display 900 tracking-tighter leading-[0.9] nos destaques (text-5xl–text-6xl quebra as palavras como elemento gráfico). Source Serif 4 300–600 para a legibilidade do texto. JetBrains Mono 400–500 em caixa-alta tracking-widest para tags/datas/rótulos. NADA de sem serifa de interface: 100% serifa/mono.",
+   "nome_en": "Minimalist Monochrome Editorial"
+  },
+  {
+   "id": "modern-dark-cinema-inter-system",
+   "categoria": "Sans + Mono",
+   "titulo": "Inter",
+   "texto": "Inter",
+   "url": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
+   "nome": "Cinema escuro moderno (sistema Inter)",
+   "clima": [
+    "escuro",
+    "cinematográfico",
+    "técnico",
+    "precisão",
+    "limpo",
+    "premium",
+    "desenvolvedor",
+    "profissional",
+    "utilitário de alto padrão"
+   ],
+   "bom_para": "Ferramentas para desenvolvedores, fintech/trading, painéis de IA, plataformas de streaming, apps de produtividade de alto padrão",
+   "notas": "Sistema de precisão com uma família só: Inter 700 (tracking -1.5) para Display 48pt; Inter 600 (tracking -0.5) para H1 32pt / H2 24pt; Inter 400 no texto 16pt; Inter 500 em caixa-alta com tracking +1.2 para rótulos/mono. Texto em degradê via mask-view + react-native-linear-gradient (#FFFFFF → rgba(255,255,255,0.7)) nos títulos principais.",
+   "nome_en": "Modern Dark Cinema (Inter System)"
+  },
+  {
+   "id": "saas-mobile-boutique-calistoga-inter",
+   "categoria": "Display Serif + Sans + Mono",
+   "titulo": "Calistoga",
+   "texto": "Inter",
+   "url": "https://fonts.googleapis.com/css2?family=Calistoga:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+   "nome": "SaaS mobile boutique (Calistoga + Inter)",
+   "clima": [
+    "saas",
+    "boutique",
+    "elétrico",
+    "caloroso",
+    "editorial",
+    "ousado",
+    "premium",
+    "fintech",
+    "negócios",
+    "duas fontes",
+    "calor humano"
+   ],
+   "bom_para": "SaaS B2B mobile, apps de fintech, painéis de analytics, ferramentas de marketing, plataformas de operações",
+   "notas": "Três fontes: Calistoga (traz calor humano) nos destaques 36–42pt leading-1.1; Inter 400–600 no texto/interface 16–18pt; JetBrains Mono 12pt em caixa-alta tracking-[1.5] para rótulos de dados e selos de seção. Escala: destaque 36–42pt, H2 de seção 28–32pt, texto 16–18pt, rótulo 12pt. Evite Calistoga itálica, exceto em chamadas editoriais.",
+   "nome_en": "SaaS Mobile Boutique (Calistoga + Inter)"
+  },
+  {
+   "id": "terminal-cli-monospace",
+   "categoria": "Mono + Mono (Single Family)",
+   "titulo": "JetBrains Mono",
+   "texto": "JetBrains Mono",
+   "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;1,400",
+   "nome": "Terminal CLI monoespaçado",
+   "clima": [
+    "terminal",
+    "cli",
+    "hacker",
+    "monoespaçado",
+    "matrix",
+    "desenvolvedor",
+    "retrofuturista",
+    "linha de comando",
+    "precisão",
+    "OLED"
+   ],
+   "bom_para": "Ferramentas para desenvolvedores, apps Web3/blockchain, estética hacker, jogos de ficção científica, ARG, ferramentas de segurança, portfólios de cultura geek",
+   "notas": "Sistema monoespaçado único: use SÓ JetBrains Mono (ou SpaceMono-Regular como reserva do sistema). Tamanhos rígidos: só 12pt / 14pt / 16pt, nada no meio. Peso: 400 normal (negrito estraga o caráter mono). Altura de linha: 1.2x o tamanho da fonte, para densidade de informação. Espaçamento entre letras: normal (o monoespaçado já se espaça sozinho). Todos os rótulos da interface em caixa-alta. Bordas em ASCII e barras de progresso feitas de texto.",
+   "nome_en": "Terminal CLI Monospace"
+  },
+  {
+   "id": "kinetic-brutalism-space-grotesk",
+   "categoria": "Geometric Sans (Single Dominant)",
+   "titulo": "Space Grotesk",
+   "texto": "Space Grotesk",
+   "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap",
+   "nome": "Brutalismo cinético (Space Grotesk)",
+   "clima": [
+    "cinético",
+    "brutalista",
+    "agressivo",
+    "caixa-alta",
+    "superdimensionado",
+    "display",
+    "movimento",
+    "rua",
+    "ousado",
+    "alta energia",
+    "fanzine"
+   ],
+   "bom_para": "Apps de música/cultura, plataformas esportivas, app mobile carro-chefe de marca, painéis de desempenho, lançamentos de produto underground",
+   "notas": "Sistema dominado por uma família: Space Grotesk 700 no display, com 400–600 disponíveis para o texto e a hierarquia de apoio. Escala: destaque 60–120pt (windowWidth/375*size), seção 40–50pt, títulos de card 28–32pt, texto 18–20pt, rótulos 12pt. TODO display/botão/navegação: CAIXA-ALTA, letterSpacing -1 (grande) / +2 (rótulos), lineHeight 0.9–1.1x. Use uma sem serifa do sistema como reserva. A escala da fonte deve usar o helper PixelRatio para o tamanho responsivo.",
+   "nome_en": "Kinetic Brutalism (Space Grotesk)"
+  },
+  {
+   "id": "flat-design-mobile-system-bold",
+   "categoria": "Sans + Sans",
+   "titulo": "Inter",
+   "texto": "Inter",
+   "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap",
+   "nome": "Flat design mobile (sistema em negrito)",
+   "clima": [
+    "flat",
+    "limpo",
+    "sistema",
+    "ousado",
+    "geométrico",
+    "multiplataforma",
+    "ícone",
+    "pôster",
+    "minimalista",
+    "funcional",
+    "responsivo"
+   ],
+   "bom_para": "Apps multiplataforma, painéis, interface de sistema, telas de primeiro uso, páginas de marketing, apps informativos, interfaces com muitos ícones",
+   "notas": "Estratégia que parte do sistema: Inter como principal, caindo para SF/Roboto do sistema no iOS/Android. Escala: títulos fontWeight 800 letterSpacing -0.5; subtítulos fontWeight 600 fontSize 18; texto fontWeight 400 lineHeight 24; rótulos fontWeight 700 em caixa-alta letterSpacing 1. Os pesos grossos carregam toda a hierarquia, já que não há sombras. Use contraste de tamanho agressivo (regra do pôster: texto 16pt vs título 40pt+). Evite itálico.",
+   "nome_en": "Flat Design Mobile (System Bold)"
+  },
+  {
+   "id": "material-you-md3-roboto-system",
+   "categoria": "Sans (System Default)",
+   "titulo": "Roboto",
+   "texto": "Roboto",
+   "url": "https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400",
+   "nome": "Material You MD3 (sistema Roboto)",
+   "clima": [
+    "material design 3",
+    "md3",
+    "android",
+    "google",
+    "tonal",
+    "amigável",
+    "arredondado",
+    "acessível",
+    "adaptativo"
+   ],
+   "bom_para": "Apps Android, ferramentas multiplataforma, software de produtividade, painéis B2B com muitos dados, mobile corporativo",
+   "notas": "Escala tipográfica do MD3: Display Large 56px/400/64px. Headline Large 32px/500/40px. Title Large 22px/500/28px. Body Large 16px/400/24px. Label Medium 12px/500/16px. Botões e rótulos: letterSpacing 0.1px. Use a Roboto do sistema no Android; carregue do Google Fonts no iOS para manter a paridade. Nunca use pesos personalizados fora da faixa 300–700.",
+   "nome_en": "Material You MD3 (Roboto System)"
+  },
+  {
+   "id": "neo-brutalism-mobile-space-grotesk-bold",
+   "categoria": "Geometric Sans (Bold-Only)",
+   "titulo": "Space Grotesk",
+   "texto": "Space Grotesk",
+   "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap",
+   "nome": "Neobrutalismo mobile (Space Grotesk Bold)",
+   "clima": [
+    "neobrutalismo",
+    "pop art",
+    "barulhento",
+    "ousado",
+    "pesado",
+    "adesivos",
+    "mecânico",
+    "alto contraste",
+    "creme",
+    "geração z"
+   ],
+   "bom_para": "Ferramentas criativas, marketing para a Geração Z, e-commerce para a cultura jovem, portfólios de conteúdo, apps em estilo colagem",
+   "notas": "Sistema de peso único com a Space Grotesk 700 (Bold) carregada. Display: 48–64px. Título: 24–32px. Texto: 18–20px, para uma densidade brutalista proposital. Rótulos: 14px EM CAIXA-ALTA letterSpacing 2. Todos os botões e a navegação: caixa-alta. Use uma sem serifa em negrito do sistema como reserva. Sem itálico nem pesos finos.",
+   "nome_en": "Neo Brutalism Mobile (Space Grotesk Bold)"
+  },
+  {
+   "id": "bold-typography-mobile-inter-poster",
+   "categoria": "Sans + Serif (Display) + Mono",
+   "titulo": "Inter",
+   "texto": "Playfair Display",
+   "url": "https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital@1",
+   "nome": "Tipografia ousada mobile (Inter pôster)",
+   "clima": [
+    "tipografia ousada",
+    "editorial",
+    "pôster",
+    "quase preto",
+    "vermelhão",
+    "luxo",
+    "tipo como protagonista",
+    "manifesto",
+    "alto contraste"
+   ],
+   "bom_para": "Apps carro-chefe de marcas criativas, plataformas de leitura, apps de evento, páginas relâmpago, experiências mobile de luxo",
+   "notas": "Três fontes: Inter 600–800 para interface e display (letterSpacing -1.5px nos destaques, -0.5px nos subtítulos). Playfair Display Italic só em citações em destaque. JetBrains Mono para rótulos e números. Escala sugerida: rótulos 12px, texto 16px, subtítulo 22px, seção 32px, H2 40px, H1 56px, frase de destaque 72px. Use lineHeight 1.1 nos títulos e 1.6 no texto. Mantenha os links de texto visivelmente identificáveis; não troque a semântica de botão por sublinhados estilizados.",
+   "nome_en": "Bold Typography Mobile (Inter Poster)"
+  },
+  {
+   "id": "academia-mobile-cormorant-crimson-cinzel",
+   "categoria": "Serif + Book Serif + Engraved (Triple Stack)",
+   "titulo": "Cormorant Garamond",
+   "texto": "Crimson Pro",
+   "url": "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400",
+   "nome": "Academia mobile (Cormorant + Crimson + Cinzel)",
+   "clima": [
+    "academia",
+    "biblioteca",
+    "mogno",
+    "pergaminho",
+    "latão",
+    "erudito",
+    "prestígio",
+    "antigo",
+    "vitoriano",
+    "couro"
+   ],
+   "bom_para": "Apps de gestão do conhecimento, ferramentas de leitura acadêmica, portfólios de marca pessoal, jogos de RPG, plataformas de comunidades culturais",
+   "notas": "Três fontes: Cormorant Garamond Medium em todos os títulos (32–40px, entrelinha justa). Crimson Pro Regular no texto de leitura (16–18px, lineHeight 24–26px). Cinzel SemiBold para rótulos EM CAIXA-ALTA, sobretítulos e prefixos de seção (10–12px, letterSpacing 2–3px). Capitulares: primeira letra 60px em Cinzel na cor latão #C9A962. Prefixo de seção: VOLUME I/II/III em Cinzel 10px. NENHUMA sem serifa em lugar nenhum.",
+   "nome_en": "Academia Mobile (Cormorant + Crimson + Cinzel)"
+  },
+  {
+   "id": "cyberpunk-mobile-orbitron-jetbrains-mono",
+   "categoria": "Tech Display + Mono",
+   "titulo": "Orbitron",
+   "texto": "JetBrains Mono",
+   "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@700;900&display=swap",
+   "nome": "Cyberpunk mobile (Orbitron + JetBrains Mono)",
+   "clima": [
+    "cyberpunk",
+    "neon",
+    "glitch",
+    "hud",
+    "ficção científica",
+    "escuro",
+    "verde matrix",
+    "magenta",
+    "chanfrado",
+    "tático"
+   ],
+   "bom_para": "Apps companheiros de games, fintech/cripto, visualização de dados, apps de marca escuros, jogos narrativos cyberpunk",
+   "notas": "Duas fontes: Orbitron 700–900 no H1 (42px em caixa-alta letterSpacing 4, fontWeight 900). JetBrains Mono 400–500 em todo texto/dado (14px letterSpacing 1). Rótulos: 10px em caixa-alta opacity 0.7. Escala de títulos agressiva: H1 42px, H2 28px, seção 20px. Texto 14px, só monoespaçado. SEM misturar sem serifa. Reserva: fonte monoespaçada do sistema. A Orbitron precisa ser carregada: use NativeWind ou o hook useFonts.",
+   "nome_en": "Cyberpunk Mobile (Orbitron + JetBrains Mono)"
+  },
+  {
+   "id": "web3-bitcoin-defi-space-grotesk-inter-mono",
+   "categoria": "Geometric Sans + Sans + Mono (Triple)",
+   "titulo": "Space Grotesk",
+   "texto": "Inter",
+   "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap",
+   "nome": "Web3 Bitcoin DeFi (Space Grotesk + Inter + Mono)",
+   "clima": [
+    "web3",
+    "bitcoin",
+    "defi",
+    "ouro digital",
+    "fintech",
+    "cripto",
+    "sem intermediários",
+    "luminescente",
+    "precisão",
+    "escuro"
+   ],
+   "bom_para": "Protocolos e carteiras DeFi, plataformas de NFT, apps sociais de metaverso, landing pages de marcas de alta tecnologia",
+   "notas": "Três fontes: Space Grotesk 600–700 nos títulos (caráter geométrico e técnico). Inter 400–600 em todo texto e interface (alta legibilidade). JetBrains Mono Medium em todos os dados/números/preços/hashes (precisão técnica). Botões: Inter Bold em caixa-alta letterSpacing 1.5. Saldos usam texto em degradê com MaskedView (laranja→dourado). Escala de títulos: H1 36–42px, H2 24–28px, texto 16–18px, rótulos mono 12–14px.",
+   "nome_en": "Web3 Bitcoin DeFi (Space Grotesk + Inter + Mono)"
+  },
+  {
+   "id": "claymorphism-mobile-nunito-dm-sans",
+   "categoria": "Display Rounded + Geometric Sans",
+   "titulo": "Nunito",
+   "texto": "DM Sans",
+   "url": "https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Nunito:ital,wght@0,700;0,800;0,900;1,700",
+   "nome": "Claymorphism mobile (Nunito + DM Sans)",
+   "clima": [
+    "claymorphism",
+    "argila",
+    "arredondado",
+    "lúdico",
+    "doce",
+    "borbulhante",
+    "suave",
+    "3d",
+    "crianças",
+    "educação",
+    "tátil",
+    "elástico",
+    "nunito",
+    "dm sans"
+   ],
+   "bom_para": "Apps de educação infantil, redes sociais para adolescentes, apps com mascote de marca, ferramentas criativas, gamificação em fintech",
+   "notas": "Duas fontes: Nunito Black (900) ou ExtraBold (800) em TODOS os títulos — os terminais arredondados são obrigatórios. DM Sans Medium (500) no texto, limpa e geométrica. Escala: destaque 48px lineHeight 52 letterSpacing -1. Título de seção 32px lineHeight 38. Título de card 22px lineHeight 28. Texto 16px lineHeight 24. Nunca use Nunito no texto (decorativa demais em tamanhos pequenos). Nunca use pesos abaixo de 700 em título. includeFontPadding: false em todos os componentes Text com Nunito, para centralizar na vertical em botões arredondados.",
+   "nome_en": "Claymorphism Mobile (Nunito + DM Sans)"
+  },
+  {
+   "id": "enterprise-saas-mobile-plus-jakarta-sans",
+   "categoria": "Geometric Sans (Single Family)",
+   "titulo": "Plus Jakarta Sans",
+   "texto": "Plus Jakarta Sans",
+   "url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400",
+   "nome": "SaaS corporativo mobile (Plus Jakarta Sans)",
+   "clima": [
+    "corporativo",
+    "saas",
+    "b2b",
+    "profissional",
+    "índigo",
+    "moderno",
+    "acolhedor",
+    "legível",
+    "ios dynamic type",
+    "escala de fonte do android"
+   ],
+   "bom_para": "Apps SaaS B2B, ferramentas de produtividade, apps mobile de governo e finanças, painéis administrativos, primeiro uso em sistemas corporativos",
+   "notas": "Sistema de uma família: Plus Jakarta Sans equilibra autoridade profissional e proximidade no mobile. Escala de pesos: ExtraBold 800 para títulos de tela/destaque (altura de linha 1.1–1.2). Bold 700 para títulos de seção. SemiBold 600 para títulos de card e botões. Regular 400 no texto (altura de linha 1.4–1.5). Precisa suportar o Dynamic Type do iOS e a escala de fonte do Android — nunca fixe tamanhos em pixel sem respeitar a escala de fonte do sistema. Texto de botão: caixa-alta, letterSpacing 0.5. Legenda: 12px Regular. Texto esmaecido: Slate 500 #64748B.",
+   "nome_en": "Enterprise SaaS Mobile (Plus Jakarta Sans)"
+  },
+  {
+   "id": "sketch-hand-drawn-mobile-kalam-patrick-hand",
+   "categoria": "Handwritten + Handwritten (Dual)",
+   "titulo": "Kalam",
+   "texto": "Patrick Hand",
+   "url": "https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap",
+   "nome": "Esboço à mão mobile (Kalam + Patrick Hand)",
+   "clima": [
+    "esboço",
+    "desenhado à mão",
+    "letra de mão",
+    "humano",
+    "imperfeito",
+    "orgânico",
+    "papel",
+    "kalam",
+    "patrick hand",
+    "educação",
+    "diário",
+    "criativo"
+   ],
+   "bom_para": "Apps de diário, ferramentas de protótipo, apps de livro ilustrado infantil, plataformas criativas, apps de quebra-cabeça gamificados",
+   "notas": "Duas fontes manuscritas: Kalam Bold (700) em todos os títulos — muito peso visual, estética de caneta hidrográfica, transmite uma bagunça intencional. Patrick Hand Regular em todo o texto — muito legível em tamanhos mobile e ainda claramente humana. Escala: título 28–36px, com lineHeight ajustado para as descendentes. Texto 16–18px lineHeight 1.5. Rótulos 14px. Varie um pouco o tamanho entre elementos vizinhos para um ar espontâneo. Evite alignment: 'center' em texto longo — alinhado à esquerda lê-se com mais naturalidade. As duas fontes precisam ser carregadas com useFonts no Expo. Nunca use essas fontes em valores financeiros ou textos jurídicos.",
+   "nome_en": "Sketch Hand-Drawn Mobile (Kalam + Patrick Hand)"
+  },
+  {
+   "id": "neumorphism-mobile-plus-jakarta-sans-system",
+   "categoria": "Geometric Sans (System Fallback)",
+   "titulo": "Plus Jakarta Sans",
+   "texto": "Plus Jakarta Sans",
+   "url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;1,400",
+   "nome": "Neumorphism mobile (Plus Jakarta Sans + sistema)",
+   "clima": [
+    "neumorphism",
+    "soft ui",
+    "monocromático",
+    "cinza frio",
+    "minimalista",
+    "físico",
+    "profundidade",
+    "cerâmica",
+    "fonte do sistema",
+    "utilitário"
+   ],
+   "bom_para": "Controles de casa inteligente, ferramentas minimalistas, painéis estéticos, monitores de saúde, páginas de vitrine de marca",
+   "notas": "Uma família só, ou a do sistema como reserva: Plus Jakarta Sans Bold/Medium combina muito bem com a superfície monocromática #E0E5EC — geometria sutil, sem competir com o efeito de profundidade. Título: 24–32px Bold (700), letterSpacing -0.5 para um ar moderno e premium. Texto: 16px Medium (500), lineHeight 1.4. Legenda: 12px Regular (400). Use texto principal #3D4852 (contraste 7.5:1 sobre #E0E5EC) em todo texto primário. Use texto esmaecido #6B7280 (contraste 4.6:1) no texto secundário. Cor de destaque #6C63FF só em rótulos ativos ou indicadores de foco. Nunca use itálico nem pesos finos — eles perdem legibilidade sobre o fundo em relevo. A fonte do sistema (SF Pro / Roboto) é uma reserva aceitável em implementações sensíveis a desempenho.",
+   "nome_en": "Neumorphism Mobile (Plus Jakarta Sans + System)"
+  }
+ ]
+}

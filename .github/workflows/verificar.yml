@@ -7,8 +7,9 @@
 #
 # E os testes (node --test, nativo, sem dependência): atualização que não perde
 # edição do usuário, nas bases Claude Code e Codex, feriado e vencimento na
-# data certa, e o detector de cara de IA e a checagem no navegador (Chrome do
-# runner, com --no-sandbox só no CI).
+# data certa, o detector de cara de IA e a checagem no navegador (Chrome do
+# runner, com --no-sandbox só no CI), a peça 3D (hash do three.js contra o
+# jsDelivr e o molde passando no `tres.js conferir`) e a busca por ramo.
 #
 # Qualquer um sai com código 1 se achar problema, e aí a run falha. O objetivo
 # é simples: uma skill quebrada nunca chega ao clone de quem instala o Contex OS.

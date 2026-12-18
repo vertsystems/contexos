@@ -17,7 +17,9 @@ Conforme você for ativando skills, isso aqui vai sendo populado. Lista do que c
 | `/proposta` | (nenhum — gera HTML direto) | — |
 | `/documento`, `/apresentacao` | **já vem pronto** em `scripts/gerar-pdf.js` | HTML → PDF, achando o navegador e esperando as fontes |
 | todas que geram número | **já vem pronto** em `scripts/verificar.js` | Confere contagem, soma, data, contraste, peso e HTML; `generico` acusa cara de IA no código da página (regras em `scripts/generico.js`) |
-| `/landing`, `/site`, `/revisar-design` | **já vem pronto** em `scripts/ver-pagina.js` | Abre a página no Chrome em 390 e 1440px, fotografa inteira e acusa rolagem lateral, fonte que não carregou e botão abaixo da dobra |
+| `/landing`, `/site`, `/revisar-design` | **já vem pronto** em `scripts/ver-pagina.js` | Abre a página no Chrome em 390 e 1440px, fotografa inteira e acusa rolagem lateral, fonte que não carregou, texto encoberto, linha longa, título colado e botão abaixo da dobra |
+| `/cena-3d`, `/landing`, `/produto` | **já vem pronto** em `scripts/tres.js` | Peça 3D com three.js: embute com versão fixa e hash, fotografa a imagem de reserva e confere no Chrome (sobe, pausa fora da tela, orçamento, sem WebGL, movimento reduzido) |
+| `/landing`, `/site`, `/design-system` | **já vem pronto** em `scripts/direcao.js` | Ponto de partida por ramo (194 ramos): o que precisa ter e evitar, paleta, fontes e ordem de seções, filtrados pelo anti-genérico |
 | `/publicar-tema` | (nenhum — entrega os arquivos pra você postar) | — |
 | `/lancamento` | **já vem pronto** em `scripts/lancamento.js` | Calendário de marcos com dia da semana e feriado, e a conta da meta em três cenários |
 | `/medir` | **já vem pronto** em `scripts/utm.js` | Link com UTM na convenção, lista em lote, leitura de origem por CSV |

@@ -28,6 +28,10 @@ Uma página com um objetivo. Se ela tenta fazer duas coisas, não faz nenhuma.
   - `templates/design/qualidade-visual.md` — tipografia, cor, layout, acabamento
   - `templates/design/movimento.md` — se a página tiver qualquer transição
   - `templates/design/anti-generico.md` — conferir antes de entregar
+  - `templates/design/secoes.md` — que seções entram, em que ordem, e o que cada uma precisa do cliente
+  - `templates/design/pior-caso.md` — o dado real que quebra a página (nome longo, preço grande, lista vazia)
+  - `templates/design/3d.md` — só se a direção de arte pedir o produto em 3D (aí é o `/cena-3d`)
+- **Ponto de partida por ramo:** `node scripts/direcao.js "<o negócio>"` — o que o ramo precisa ter e evitar, paleta e fontes já filtradas pelo anti-genérico. É ponto de partida: a marca vence
 - **Conferência:** `scripts/verificar.js` (`html`, `alvo`, `generico`) e `scripts/ver-pagina.js` (a página renderizada no celular e no computador, com as fotos)
 - **Referências de copy:**
   - `templates/copy/metodo.md` — diagnóstico antes de escrever: função, consciência, pilar, motor, barreira
@@ -35,6 +39,7 @@ Uma página com um objetivo. Se ela tenta fazer duas coisas, não faz nenhuma.
   - `templates/copy/ganchos.md` — os quatro tempos (gancho, exposição, virada, solução), onde o gancho começa e a régua de qualidade
   - `templates/copy/formatos.md` — seção 9: nível de leitura, tamanho pela consciência, mensagem casada com o anúncio
   - `templates/copy/edicao.md` — lista negra de clichê, gordura e regras de estilo
+  - `templates/copy/registros.md` — o registro de voz (como o texto soa), escolhido pela marca e pelo comprador
 
 ---
 
@@ -117,7 +122,9 @@ node scripts/ver-pagina.js site/<nome>/index.html           # a página renderiz
 ```
 
 O `ver-pagina` acusa rolagem lateral, imagem quebrada, fonte que não carregou, texto que
-nunca aparece e botão abaixo da primeira tela, e salva as fotos. **Olhar as fotos** antes de
+nunca aparece, texto encoberto por outra camada, linha longa demais, título colado no bloco de
+cima e botão abaixo da primeira tela, e salva as fotos. Página com peça 3D roda também
+`node scripts/tres.js conferir`. **Olhar as fotos** antes de
 mostrar: a primeira tela do celular e a do computador, e a página inteira, contra o
 `anti-generico.md`, começando pelo teste do concorrente. É aí que aparece o que nenhum
 comando vê: foto de banco, hierarquia fraca, página que serviria a qualquer um.

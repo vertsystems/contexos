@@ -32,7 +32,8 @@ página e sitemap, e não com cinco cópias da mesma coisa.
 - **Palavras-chave:** `seo/`, se o `/seo` já rodou. Decide se "serviços" é uma página ou uma por serviço
 - **Prova:** `biblioteca.md` (fotos reais, depoimentos com nome, números com fonte)
 - **Molde:** `templates/design/site-institucional.md`, a arquitetura por perfil, o que cada página precisa ter, o schema de cada tipo e o checklist de publicação
-- **Referências de design:** `templates/design/briefing-visual.md`, `templates/design/qualidade-visual.md`, `templates/design/anti-generico.md`, `templates/design/acessibilidade.md`, `templates/design/desempenho.md`
+- **Referências de design:** `templates/design/briefing-visual.md`, `templates/design/qualidade-visual.md`, `templates/design/anti-generico.md`, `templates/design/acessibilidade.md`, `templates/design/desempenho.md`, `templates/design/secoes.md` (que seção entra em cada página e em que ordem), `templates/design/pior-caso.md`, e `templates/design/3d.md` quando a direção de arte pedir o produto em 3D (`/cena-3d`)
+- **Voz e ponto de partida:** `templates/copy/registros.md` (o registro de voz da marca) e `node scripts/direcao.js "<o negócio>"` (o que o ramo precisa ter e evitar, paleta e fontes já filtradas; a marca vence)
 - **Referências de copy:** `templates/copy/psicologia.md`, `templates/copy/edicao.md`, `templates/copy/humanizacao.md`
 - **Scripts:** `scripts/site.js` (conferir o conjunto, gerar sitemap e robots) e `scripts/verificar.js` (contraste, texto, peso)
 - **Saída:** `site/index.html`, `site/sobre.html`, `site/servicos.html` (ou `site/<servico>.html`, uma por serviço), `site/casos.html` quando houver, `site/contato.html`, `site/privacidade.html`, `site/404.html`, `site/css/site.css`, `site/sitemap.xml`, `site/robots.txt`, e `site/como-publicar.md`

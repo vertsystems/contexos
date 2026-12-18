@@ -254,10 +254,11 @@ antes de mostrar. Se a peça tem controle, formulário
 ou movimento, valem também `/interface`, `/movimento` e `/acessivel`.
 
 As referências que sustentam esses critérios ficam em `templates/`:
-`design/` (leitura do briefing, anti-genérico, qualidade visual, interface,
-usabilidade, movimento, acessibilidade, desempenho, e-mail em HTML, página de produto) e
-`copy/` (método, formatos por canal, psicologia da decisão, ganchos, edição, humanização e
-os termos do mercado com o que deles se sustenta). Skill visual ou de texto consulta
+`design/` (leitura do briefing, anti-genérico, qualidade visual, seções, interface,
+usabilidade, pior caso, movimento, gestos, app nativo, 3D, acessibilidade, desempenho,
+e-mail em HTML, página de produto, e os dados por ramo em `design/dados/`) e `copy/`
+(método, formatos por canal, psicologia da decisão, ganchos, registros de voz, edição,
+humanização e os termos do mercado com o que deles se sustenta). Skill visual ou de texto consulta
 de lá em vez de improvisar, e é lá que se calibra o padrão do sistema.
 
 Quatro pastas mais novas seguem a mesma lógica. Em `templates/crescimento/`
@@ -299,6 +300,8 @@ node scripts/verificar.js tabela <arquivo.md>    # soma das colunas e "12× R$ 9
 node scripts/verificar.js html <arquivo.html>    # CSS externo, @page, placeholder, link vazio
 node scripts/verificar.js generico <arquivo.html> # cara de IA no código: fonte de reflexo, roxo, revelar ao rolar
 node scripts/ver-pagina.js <arquivo.html>        # a página no celular e no computador: fotos, rolagem lateral, dobra
+node scripts/tres.js conferir <arquivo.html>     # peça 3D: sobe, pausa fora da tela, orçamento, sem WebGL
+node scripts/direcao.js "<o negócio>"            # ponto de partida por ramo: o que ter e evitar, paleta e fontes filtradas
 node scripts/verificar.js alvo <arquivo.html>    # tamanho de alvo clicável declarado
 node scripts/verificar.js texto <arquivo>        # texto gerado: ritmo, clichê, estrutura de efeito
 node scripts/verificar.js peso <pasta>           # imagem acima de 2 MB

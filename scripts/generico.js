@@ -413,6 +413,55 @@ function analisarHtml(html) {
   if (/<(button|input)\b[^>]*type\s*=\s*["']?submit["']?[^>]*\sdisabled\b/i.test(html))
     achar("envio-desabilitado", "aviso", "botão de enviar já nasce desabilitado: esconde o que falta preencher. Deixar habilitado e dizer o que falta ao enviar");
 
+  achados.push(...analisar3d(html, nos));
+  return achados;
+}
+
+/**
+ * Peça 3D (three.js). Só olha página que usa 3D. Quem usa o runtime do Contex
+ * (templates/design/3d/cena.js, posto pelo `tres.js embutir`) já tem pausa, densidade e
+ * movimento reduzido resolvidos; aí sobra conferir versão, imagem de reserva e quantidade.
+ * Regras em templates/design/3d.md; vêm do kit three.js do taste-skill (MIT).
+ */
+function analisar3d(html, nos) {
+  const achados = [];
+  const achar = (id, nivel, msg, exemplos = []) => achados.push({ id, nivel, msg, exemplos: exemplos.slice(0, 4) });
+  const js = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join("\n");
+  const fontes = [...html.matchAll(/<script\b([^>]*)>/gi)].map((m) => m[1]).join("\n");
+  const hosts = nos.filter((no) => "data-cena" in no.attrs);
+  const usa3d = hosts.length > 0 || /from\s*["']three["']|import\(\s*["']three["']|\bTHREE\.|three(@[\w.^~-]+)?\/build\/three|WebGLRenderer/.test(js + fontes);
+  if (!usa3d) return achados;
+  const runtime = /config\.pecas\[|montarTudo\s*\(/.test(js) || /cena\.js["']/.test(js);
+
+  const urls = [...(js + fontes).matchAll(/(?:https?:)?\/\/(?:unpkg\.com|cdn\.jsdelivr\.net\/npm|esm\.sh|cdn\.skypack\.dev|ga\.jspm\.io\/npm:)\/?three(@[^/"'\s]*)?(?=[/"'\s])/g)];
+  const soltas = urls.filter((m) => !/^@\d+\.\d+\.\d+$/.test(m[1] || "")).map((m) => m[0]);
+  if (soltas.length) achar("3d-versao-solta", "erro", "three.js sem versão exata (latest, faixa ou nenhuma): a biblioteca muda debaixo da página e quebra sem aviso. Fixar three@0.185.0 (`node scripts/tres.js embutir`)", [...new Set(soltas)]);
+  const mapa = (html.match(/<script\b[^>]*type\s*=\s*["']?importmap["']?[^>]*>([\s\S]*?)<\/script>/i) || [])[1] || "";
+  const scriptCdn = /<script\b[^>]*src\s*=\s*["']https?:\/\/[^"']*three[^"']*["'][^>]*>/i.exec(html);
+  if ((/https?:\/\/[^"']*three/.test(mapa) && !/"integrity"\s*:/.test(mapa)) || (scriptCdn && !/\bintegrity\s*=/.test(scriptCdn[0])))
+    achar("3d-sem-integridade", "aviso", "three.js de CDN sem hash de integridade: se o arquivo for trocado no caminho, a página roda o que vier. O `tres.js embutir` põe o hash no mapa");
+
+  if (!runtime) {
+    const temLaco = /requestAnimationFrame|setAnimationLoop/.test(js);
+    const io = /IntersectionObserver/.test(js), aba = /visibilitychange|document\.hidden/.test(js);
+    if (temLaco && !io && !aba) achar("3d-sem-pausa", "erro", "laço de desenho sem pausa: continua desenhando fora da tela e com a aba escondida, e esquenta o celular. IntersectionObserver + visibilitychange (ou o runtime do Contex)");
+    else if (temLaco && (!io || !aba)) achar("3d-sem-pausa", "aviso", `laço de desenho pausa só ${io ? "fora da tela" : "com a aba escondida"}: falta ${io ? "visibilitychange" : "IntersectionObserver"}`);
+    if (temLaco && !/prefers-reduced-motion/.test(js)) achar("3d-sem-reduced-motion", "erro", "cena 3D em movimento sem olhar prefers-reduced-motion: quem pediu menos movimento leva o giro na cara. Mostrar a imagem parada");
+    if (!/poster|reserva|fallback|webglcontextlost/i.test(html)) achar("3d-sem-reserva", "aviso", "sem imagem de reserva pro 3D: sem WebGL, sem conexão com o CDN ou com movimento reduzido a área fica vazia");
+  }
+  if (/setPixelRatio\(\s*(?:window\.)?devicePixelRatio\s*\)/.test(js)) achar("3d-dpr-solto", "aviso", "setPixelRatio(devicePixelRatio) sem teto: num celular de densidade 3 desenha nove vezes os pixels. Math.min(devicePixelRatio, 1.5)");
+
+  for (const h of hosts) {
+    const imgs = [...todos(h)].filter((n) => n.tag === "img" && n.classes.includes("cena-poster"));
+    if (!imgs.length) achar("3d-sem-reserva", "aviso", `peça 3D "${h.attrs["data-cena"]}" sem <img class="cena-poster">: sem WebGL ou com movimento reduzido a área fica vazia. \`node scripts/tres.js poster\` faz a imagem`);
+    else if (!imgs.some((i) => (i.attrs.alt || "").trim())) achar("3d-sem-descricao", "aviso", `a imagem de reserva da peça "${h.attrs["data-cena"]}" está sem alt: o canvas é mudo pra leitor de tela, o alt é o que diz o que é o objeto`);
+  }
+
+  const enfeites = [...js.matchAll(/TorusKnotGeometry|IcosahedronGeometry|new\s+(?:THREE\.)?Points\b|PointsMaterial|MeshDistortMaterial|\bparticles?\b/gi)].map((m) => m[0]);
+  if (enfeites.length) achar("3d-enfeite", "aviso", "3D de enfeite (forma flutuante, partículas, bolha distorcida): é o 3D de IA. A peça mostra o produto real, o lugar ou o aparelho por dentro, ou não entra", [...new Set(enfeites)]);
+  if (/TextGeometry|FontLoader|troika-three-text/.test(js)) achar("3d-texto", "aviso", "texto dentro do WebGL: não se seleciona, não se traduz, leitor de tela não lê e borra no celular. Título e rótulo ficam em HTML por cima do canvas");
+  const renderers = (js.match(/new\s+(?:THREE\.)?WebGLRenderer\b/g) || []).length;
+  if (hosts.length > 1 || (!runtime && renderers > 1)) achar("3d-mais-de-uma", "aviso", `${Math.max(hosts.length, renderers)} peças 3D na página: uma por página. Cada uma é um contexto WebGL a mais na memória do celular`);
   return achados;
 }
 
@@ -424,4 +473,4 @@ function aceitas(html) {
   return out;
 }
 
-module.exports = { analisarHtml, aceitas, blocosCSS, coresDe, hsl, FONTES_REFLEXO };
+module.exports = { analisarHtml, aceitas, blocosCSS, coresDe, hsl, FONTES_REFLEXO, ROXOS_IA };
