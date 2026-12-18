@@ -254,6 +254,10 @@ async function conferir(arq) {
       if (/jsdelivr|fetch|import|Failed/i.test(r.erro || "")) console.log("    sem conexão o three.js do jsDelivr não chega; com --local, rodar o `tres.js baixar` na pasta");
     } else {
       ok(`subiu e desenhou (${r.quadros} quadro(s))`);
+      // aquecimento: os primeiros quadros compilam shader e o governador se acerta; a medida é do
+      // regime normal, depois de 3 s rodando (o mesmo critério do teste do kit do taste-skill)
+      await t.avaliar(`new Promise((ok) => { const h = document.querySelector("[data-cena]"); const topo = h.getBoundingClientRect().top + scrollY; const t0 = performance.now();
+        (function mexe() { const agora = performance.now(); if (agora - t0 > 3000) return ok(true); scrollTo(0, Math.max(0, topo - innerHeight / 2) + Math.sin((agora - t0) / 500) * innerHeight * 0.3); setTimeout(mexe, 60); })(); })`, 30000);
       const m = await t.avaliar(`new Promise((ok) => {
         const rec = window.__contexos3d[0], host = document.querySelector("[data-cena]");
         const q0 = rec.quadros, t0 = performance.now(); let antes = t0, pior = 0;
