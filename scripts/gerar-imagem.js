@@ -16,7 +16,8 @@
  *   OPENAI_API_KEY=sk-...        → platform.openai.com/api-keys
  *   GEMINI_API_KEY=...           → aistudio.google.com/apikey
  *
- * O script procura o .env na pasta atual e até 3 níveis acima.
+ * O script procura o .env na pasta atual e até 3 níveis acima, e depois o cofre
+ * ~/.contexos/.env (chave fora da pasta sincronizada; ver scripts/env.js).
  * Node 18 ou mais novo. Sem dependência nenhuma pra instalar.
  */
 
@@ -50,27 +51,8 @@ function morrer(msg, dica) {
   process.exit(1);
 }
 
-/** Lê variáveis do .env (pasta atual e até 3 acima), sem depender de flag do Node. */
-function lerEnv() {
-  const achadas = {};
-  let dir = process.cwd();
-  for (let i = 0; i <= 3; i++) {
-    const env = path.join(dir, ".env");
-    if (fs.existsSync(env)) {
-      for (const linha of fs.readFileSync(env, "utf8").split("\n")) {
-        const m = linha.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
-        if (m) {
-          const valor = m[2].trim().replace(/^["']|["']$/g, "");
-          if (valor && !achadas[m[1]]) achadas[m[1]] = valor;
-        }
-      }
-    }
-    const pai = path.dirname(dir);
-    if (pai === dir) break;
-    dir = pai;
-  }
-  return achadas;
-}
+/** As chaves: o .env do workspace (pasta atual e até 3 acima) e o cofre ~/.contexos/.env. Detalhes em scripts/env.js. */
+const lerEnv = () => require("./env.js").lerEnv().vars;
 
 function lerArgs(argv) {
   const posicionais = [];

@@ -51,7 +51,9 @@ const { execFileSync, spawnSync } = require("child_process");
 const ia = require("./ia.js");
 
 const SKILLS_PUB = ia.barra(ia.IAS.claude.skills);   // o produto sai sempre no formato do Claude Code
-const PUBLICADO = [SKILLS_PUB, "templates", "scripts", ".env.example", "LICENSE", "README.md"];
+const PUBLICADO = [SKILLS_PUB, "templates", "scripts", ".env.example", "LICENSE", "README.md", ".claude/settings.json"];
+// Permissões e ganchos são do Claude Code: numa base Codex seriam sobra da outra IA (o ia.js apaga .claude/ ao converter).
+const SO_DO_CLAUDE = [".claude/settings.json"];
 const VERSAO = ".contexos-versao";
 const ORIGEM_PADRAO = "contexos/main";
 
@@ -177,6 +179,8 @@ function planejar(raiz, origemArg) {
       refFonte = ref ? "clone" : null;
     }
   }
+
+  if (base.id !== ia.IAS.claude.id) arqs = arqs.filter((a) => !SO_DO_CLAUDE.includes(a.rel));
 
   const pendentes = [];
   for (const a of arqs) {

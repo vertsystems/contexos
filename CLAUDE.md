@@ -115,6 +115,10 @@ usuário (o conserto é rodar `/design-system` pra sincronizar).
 Não é necessário listar o que foi lido nem confirmar a leitura. Apenas
 usar o contexto naturalmente.
 
+Se o início da sessão trouxer uma pausa do `/pausar` ou rotina vencida (o
+gancho de início põe isso no contexto, conferido por comando), mencionar em uma
+linha no primeiro retorno, sem atropelar o que o usuário pediu.
+
 ---
 
 ## Fluxo de trabalho
@@ -221,8 +225,11 @@ Quando o usuário pedir skill nova:
 ## Segredos e dados sensíveis
 
 - Chaves de API, tokens e senhas ficam **só** no `.env` da raiz, que é
-  ignorado pelo git. Nunca escrever chave dentro de skill, script,
-  markdown ou mensagem de commit
+  ignorado pelo git, ou no cofre `~/.contexos/.env`, fora da pasta. Nunca
+  escrever chave dentro de skill, script, markdown ou mensagem de commit
+- Pasta do negócio no Google Drive, Dropbox, OneDrive ou iCloud leva o `.env`
+  junto pra nuvem: o `node scripts/conectar.js status` acusa, e o
+  `conectar.js cofre --tudo` leva as chaves pro cofre. Todo script lê os dois
 - Antes de qualquer `git add`/commit, conferir que nenhum arquivo com
   segredo entrou no stage. Se aparecer `.env`, chave `.pem`, `token`,
   `credentials.json` ou similar, **parar** e avisar o usuário
@@ -230,6 +237,10 @@ Quando o usuário pedir skill nova:
   varre todo arquivo versionado, o hook `.githooks/pre-commit` barra o commit com
   segredo (ligar uma vez por clone com `git config core.hooksPath .githooks`), e o
   CI repete os dois checks em todo push e pull request
+- No Claude Code, o `.claude/settings.json` fecha antes ainda: o assistente não
+  lê nem edita o `.env` e o cofre, um gancho barra chave escrita em qualquer
+  outro arquivo e outro barra `cat .env` no terminal. O que roda sem pedir
+  licença e o que continua pedindo está em `templates/operacao/permissoes.md`
 - Dados de cliente (lista de contatos, planilha de vendas, CPF/CNPJ de
   terceiro) não vão pra prompt de ferramenta externa sem o usuário
   autorizar explicitamente
@@ -268,7 +279,7 @@ parceria, evento, medição, experimento, curso), sustentando o `/lancamento`, o
 `/medir`, o `/teste-ab` e o `/curso`. Dinheiro adiante e obrigações moram em
 `templates/financeiro/`, base do `/projecao` e do `/obrigacoes`. Já
 `templates/operacao/` cuida do uso do próprio sistema, com decisão, reunião,
-planilha, Word, conexões e rotinas, e sustenta o `/decidir`, o `/reuniao`, o
+planilha, Word, conexões, permissões e rotinas, e sustenta o `/decidir`, o `/reuniao`, o
 `/planilha`, o `/word`, o `/conectar` e o `/rotina`. E `templates/juridico/` guarda o que tem
 lei brasileira em cima (troca e devolução pelo CDC, autorização de imagem, acordo de sócios,
 revisão de contrato, publicidade de profissão regulada), sempre com artigo, fonte oficial e data
@@ -300,6 +311,7 @@ node scripts/verificar.js tabela <arquivo.md>    # soma das colunas e "12× R$ 9
 node scripts/verificar.js html <arquivo.html>    # CSS externo, @page, placeholder, link vazio
 node scripts/verificar.js generico <arquivo.html> # cara de IA no código: fonte de reflexo, roxo, revelar ao rolar
 node scripts/ver-pagina.js <arquivo.html>        # a página no celular e no computador: fotos, rolagem lateral, dobra
+node scripts/gerar-png.js <carrossel.html>       # um PNG por slide no tamanho exato: texto estourando, fonte, foto ausente
 node scripts/tres.js conferir <arquivo.html>     # peça 3D: sobe, pausa fora da tela, orçamento, sem WebGL
 node scripts/direcao.js "<o negócio>"            # ponto de partida por ramo: o que ter e evitar, paleta e fontes filtradas
 node scripts/verificar.js alvo <arquivo.html>    # tamanho de alvo clicável declarado
@@ -318,6 +330,7 @@ node scripts/obrigacoes.js <ano> <mei|simples|autonomo>        # calendário fis
 node scripts/site.js conferir site/                   # site de várias páginas: menu, meta, sitemap
 node scripts/rotinas.js vencidas                      # rotina agendada que passou da hora
 node scripts/conectar.js testar <ferramenta>          # prova que a chave do .env funciona
+node scripts/conectar.js cofre --tudo                 # leva as chaves pra fora da pasta sincronizada
 node scripts/regua.js <parcelas.csv>                  # multa e juro certos, régua em dia útil
 node scripts/conciliar.js <extrato.ofx> --registros <x> # o que o banco tem e você não lançou
 node scripts/custo-funcionario.js --salario 3000      # quanto custa contratar, por regime
@@ -359,4 +372,14 @@ bruto, nunca ajustar o número pra bater.
   pasta nova "pra organizar melhor" sem o usuário pedir
 - Ação irreversível (publicar, enviar, apagar, `git push --force`) exige
   confirmação explícita na mesma conversa
+- "Pronto", "funcionou", "corrigido" e "passou" só com a prova rodada nesta
+  conversa: o comando de conferência, o teste, a foto da página. Sem a prova,
+  dizer o que foi feito e o que falta conferir. Vale pra tudo, não só pra número
+- Resposta no chat é curta: sem repetir a pergunta, sem anunciar o que vai
+  fazer antes de fazer, sem resumo do que acabou de aparecer na tela. O
+  tamanho vai pra peça, não pra conversa em volta dela. Se o usuário pedir
+  "modo curto" (ou "responde curto", "economiza"), o chat vira telegráfico até
+  ele pedir o contrário: frase mínima, só o resultado e a próxima ação, ainda
+  em português correto. A peça entregue (post, proposta, página) nunca encurta
+  por causa disso
 - Escrever em português do Brasil, no tom de `_memoria/preferencias.md`

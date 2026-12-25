@@ -952,6 +952,7 @@ const NAO_SAO_SKILLS = new Set([
   "prazo", "endereco", "pagamento",               // atalhos de resposta rápida do WhatsApp Business
   "schwartz-copy", "ogilvy-copy", "yt-transcript",// skills de terceiros: catalogadas, não instaladas
   "nome-da-skill", "comando", "skill", "nome",    // exemplo genérico em texto
+  "status",                                       // comando do próprio Claude Code, citado no permissoes.md
 ]);
 
 function mdsDe(raiz) {
@@ -1166,6 +1167,42 @@ function verSistema(raiz = ".") {
       erro(`script com Páscoa ou tabela de feriado própria (o dono é o scripts/br.js: usar \`require("./br.js")\`): ${copias.join(", ")}`);
     else ok("Páscoa e feriado só no scripts/br.js, sem cópia em outro script");
   }
+
+  // ── 7. permissões e ganchos do Claude Code ────────────────────
+  // O .claude/settings.json liga os ganchos (scripts/ganchos.js) e as regras de
+  // permissão. JSON quebrado desliga tudo calado, e gancho que aponta pra script
+  // que não existe vira erro em toda edição de arquivo.
+  const cfg = path.join(raiz, ".claude", "settings.json");
+  if (base.id === "claude" && fs.existsSync(cfg)) {
+    let json = null;
+    try { json = JSON.parse(fs.readFileSync(cfg, "utf8")); }
+    catch (e) { erro(`.claude/settings.json não é JSON válido (${e.message}): permissões e ganchos desligados`); }
+    if (json) {
+      const textos = [
+        ...Object.values(json.hooks || {}).flat().flatMap((h) => (h.hooks || []).map((x) => x.command || "")),
+        ...((json.permissions || {}).allow || []),
+      ];
+      const faltam = [...new Set(textos.flatMap((t) => [...String(t).matchAll(/scripts\/([A-Za-z0-9._-]+\.js)/g)].map((m) => m[1])))]
+        .filter((s) => !fs.existsSync(path.join(raiz, "scripts", s)));
+      if (faltam.length) erro(`.claude/settings.json chama script que não existe: ${faltam.join(", ")}`);
+      else ok(`.claude/settings.json válido: ${Object.keys(json.hooks || {}).length} evento(s) com gancho, ${((json.permissions || {}).allow || []).length} comando(s) liberado(s), ${((json.permissions || {}).deny || []).length} bloqueio(s)`);
+    }
+  }
+
+  // ── 8. o que toda sessão carrega ──────────────────────────────
+  // Nome e descrição de cada skill entram no contexto de toda conversa. O Claude
+  // Code reserva 1% da janela pra essa lista (skillListingBudgetFraction) e, quando
+  // passa, tira a descrição das skills menos usadas; o Codex reserva 2% e encurta.
+  // Sem descrição, a skill só dispara pelo nome. Número medido, não estimado.
+  let chars = 0;
+  for (const n of pastas) {
+    const f = path.join(dirSkills, n, "SKILL.md");
+    if (!fs.existsSync(f)) continue;
+    const fm = (fs.readFileSync(f, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/) || [])[1] || "";
+    const d = (fm.match(/(?:^|\n)description:[ \t]*>?-?[ \t]*\r?\n?([\s\S]*?)(?=\r?\n[A-Za-z_]+:|$)/) || [])[1] || "";
+    chars += n.length + d.replace(/\s+/g, " ").trim().length;
+  }
+  info(`lista de skills que entra em toda sessão: ${pastas.length} nomes e descrições, ${chars.toLocaleString("pt-BR")} caracteres`);
 }
 
 // ─────────────────────────── SEGREDO ───────────────────────────
@@ -1187,37 +1224,10 @@ function verSistema(raiz = ".") {
 
 const { execFileSync } = require("child_process");
 
-// Formas de chave: o valor se reconhece pelo formato, sem depender de como a
-// variável foi batizada. Cada linha aqui é um prefixo publicado pelo próprio
-// fornecedor, não um palpite.
-const FORMAS_DE_CHAVE = [
-  { re: /\bsk-[A-Za-z0-9_-]{20,}/g, nome: "chave da OpenAI (sk-…)" },
-  { re: /\bAKIA[0-9A-Z]{16}\b/g, nome: "chave de acesso da AWS (AKIA…)" },
-  { re: /\bAIza[0-9A-Za-z_-]{35}\b/g, nome: "chave do Google (AIza…)" },
-  { re: /\bgh[pousr]_[A-Za-z0-9]{20,}/g, nome: "token do GitHub (ghp_…)" },
-  { re: /\bxox[baprs]-[A-Za-z0-9-]{10,}/g, nome: "token do Slack (xox…)" },
-  { re: /-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----/g, nome: "chave privada em texto puro" },
-  { re: /\b[a-z][a-z0-9+.-]*:\/\/[^\s:/@"'`]+:([^\s:/@"'`]+)@/g, nome: "string de conexão com senha embutida", valor: 1 },
-];
-
-const PALAVRA_DE_SEGREDO =
-  "senha|password|passwd|pwd|secret|token|api[_-]?key|apikey|access[_-]?key|secret[_-]?key|client[_-]?secret|private[_-]?key";
-
-// Nome de variável seguido de `=` ou `:`. O nome tem que TERMINAR na palavra:
-// sem isso, `--token-espaco: 8px` e `design-tokens:` viram alarme, e "redesenha"
-// acusa por causa do "senha" no fim da palavra.
-const RE_ATRIBUICAO = /([A-Za-z0-9_$.\-[\]]{2,60})["']?\s*[:=]\s*([^\n]*)/g;
-const RE_TERMINA_EM_SEGREDO = new RegExp(`(?:^|[^A-Za-zÀ-ÿ])(?:${PALAVRA_DE_SEGREDO})$`, "i");
-
-// Valores que aparecem nos textos do próprio Contex OS como exemplo de
-// preenchimento. Cada um está aqui porque é o texto do molde, não um valor de
-// verdade. A lista é curta de propósito: crescer aqui é esconder segredo. Se a
-// sua senha de produção é literalmente "senha", o problema não é este check.
-const VALORES_DE_EXEMPLO = new Set([
-  "senha", "password", "sua-senha", "sua-chave", "seu-token",
-  "cole-a-chave-aqui", "sk-cole-a-chave-aqui", "abc123",
-  "changeme", "troque-isso", "xxx", "xxxxx",
-]);
+// As formas de segredo (prefixo publicado pelo fornecedor, nome de variável que
+// termina em senha/token/key com valor escrito) moram em scripts/segredo.js: o
+// gancho do Claude Code que barra chave escrita fora do .env usa a mesma regra.
+const { segredosNoTexto } = require("./segredo.js");
 
 // Arquivo que nunca deveria estar versionado. Nome fecha a pergunta sozinho.
 const ARQUIVOS_QUE_NAO_SE_VERSIONA = [
@@ -1229,33 +1239,6 @@ const ARQUIVOS_QUE_NAO_SE_VERSIONA = [
   { re: /\.(dump|bak|sqlite|sqlite3|mdb)$|\.sql\.(gz|zip|bz2|xz)$/i, nome: "dump de banco" },
 ];
 
-/** O texto é um valor escrito ali, ou é referência a outro lugar? Uma coisa vaza, a outra não. */
-function valorEscrito(v) {
-  let s = String(v).trim().replace(/^[`"']+|[`"']+$/g, "").trim();
-  if (!s) return null;                                   // valor vazio: o .env.example é assim
-  if (/\.\.\.|…/.test(s)) return null;                  // "sk-..." é a chave cortada do exemplo, não a chave
-  if (/\$\{|\$[A-Za-z_]|process\.env|os\.environ|getenv|ENV\[|\{\{/.test(s)) return null;   // referência
-  if (/^<.*>$/.test(s) || /^\[.*\]$/.test(s)) return null;                                  // marcador de preencher
-  s = s.replace(/[,;.)\]}]+$/, "").trim();
-  if (!s || VALORES_DE_EXEMPLO.has(s.toLowerCase())) return null;
-  return s;
-}
-
-/** O valor da atribuição está escrito na linha? */
-function literalDe(nome, resto) {
-  const t = resto.trim();
-  const entreAspas = t.match(/^(["'`])((?:\\.|(?!\1)[^\\])*)\1/);
-  if (entreAspas) return valorEscrito(entreAspas[2]);
-  // Sem aspas, só conta em nome de variável de ambiente (MAIÚSCULA_COM_UNDERLINE)
-  // e valor de um pedaço só. É o que separa `POSTGRES_PASSWORD: senha` de uma
-  // frase em português que por acaso tem "senha:" no meio.
-  if (!/^[A-Z][A-Z0-9_]*$/.test(nome)) return null;
-  const um = t.match(/^([^\s#]+)\s*(?:#.*)?$/);
-  return um ? valorEscrito(um[1]) : null;
-}
-
-/** Corta o valor na saída: terminal vira log, e log com chave inteira é o vazamento seguinte. */
-const trecho = (s) => (s.length <= 8 ? s : s.slice(0, 6) + "…");
 
 function verSegredo(raiz = ".") {
   console.log(`\nSEGREDO: ${path.resolve(raiz)}`);
@@ -1306,41 +1289,10 @@ function verSegredo(raiz = ".") {
     if (buf.subarray(0, 8000).includes(0)) { pulados++; continue; }   // binário
     lidos++;
 
-    const linhas = buf.toString("utf8").split(/\r?\n/);
-    const silenciada = (i) =>
-      /contexos:segredo-ok/.test(linhas[i] || "") || /contexos:segredo-ok/.test(linhas[i - 1] || "");
-
-    linhas.forEach((linha, i) => {
-      if (linha.length > 2000 || silenciada(i)) return;
-
-      let jaContou = false;
-      for (const { re, nome, valor } of FORMAS_DE_CHAVE) {
-        re.lastIndex = 0;
-        let m;
-        while ((m = re.exec(linha))) {
-          const bruto = valor ? valorEscrito(m[valor]) : m[0];
-          if (bruto === null) continue;
-          achados++;
-          jaContou = true;
-          erro(`${rel}:${i + 1}: ${nome} — "${trecho(bruto)}"`);
-        }
-      }
-      // A mesma chave já foi contada pela forma dela: contar de novo pelo nome da
-      // variável dobraria o número sem dobrar o problema.
-      if (jaContou) return;
-
-      RE_ATRIBUICAO.lastIndex = 0;
-      let a;
-      while ((a = RE_ATRIBUICAO.exec(linha))) {
-        const nome = a[1].replace(/^["'`]+/, "");
-        if (nome.startsWith("--")) continue;                    // variável de CSS
-        if (!RE_TERMINA_EM_SEGREDO.test(nome)) continue;
-        const v = literalDe(nome, a[2]);
-        if (v === null) continue;
-        achados++;
-        erro(`${rel}:${i + 1}: ${nome} recebe um valor escrito no arquivo — "${trecho(v)}"`);
-      }
-    });
+    for (const s of segredosNoTexto(buf.toString("utf8"))) {
+      achados++;
+      erro(`${rel}:${s.linha}: ${s.nome} — "${s.trecho}"`);
+    }
   }
 
   info(`${lidos} arquivos versionados lidos${pulados ? `, ${pulados} pulados (binário ou acima de 4 MB)` : ""}`);

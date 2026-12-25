@@ -44,7 +44,7 @@ A fonte chega de quatro jeitos, e cada um tem um caminho:
 |---|---|
 | Arquivo de áudio ou vídeo (mp3, m4a, wav, mp4, webm) em `dados/` | Passo 2, com aviso antes de transcrever |
 | Transcrição pronta (do Meet, Zoom, Teams, ou colada) | Salvar em `dados/<slug>-transcricao.txt` e ir ao Passo 3 |
-| Link de vídeo (YouTube) | Passo 2, via `yt-dlp` |
+| Link de vídeo (YouTube) | Passo 2, via `yt-dlp`: a legenda do vídeo vem primeiro, sem chave e sem custo |
 | Anotação solta, bullet, foto de caderno | Passo 3, com a marca "feita de anotação" na ata |
 
 Foto de caderno ou de quadro: ler a imagem, transcrever os itens em texto e mostrar ao
@@ -99,6 +99,12 @@ situações em que ele para e a skill responde:
   exportar em partes. Repassar a sugestão e esperar
 - **Link sem `yt-dlp`:** o script diz como instalar e como pegar a legenda no próprio
   YouTube. Repassar
+- **Link com legenda:** a transcrição sai da legenda do vídeo, sem chave e sem mandar nada pra
+  provedor nenhum. A do canal vence; a automática só vale no idioma do vídeo. Se ela vier ruim
+  (nome próprio torto, sem pontuação), `--audio` transcreve o áudio pela chave
+- **YouTube pedindo login ("confirme que você não é um robô"):** o script explica as duas saídas,
+  o botão "Mostrar transcrição" do vídeo ou `--navegador chrome`, que usa o login que já está no
+  navegador da pessoa. Perguntar antes de usar o `--navegador`: ele lê o cookie do navegador dela
 
 Pra conferir o plano antes de gastar crédito, `--simular` mostra provedor, tamanho e
 partes sem enviar nada.

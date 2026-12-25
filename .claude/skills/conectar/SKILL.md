@@ -62,6 +62,8 @@ trabalho da skill, e a tabela do molde faz a tradução:
 | "faz backup", "salva no GitHub" | GitHub | é o `/salvar`; mandar pra lá |
 | "o sistema precisa de banco" | Supabase | o `/backend` constrói em cima; o `/evoluir` mede |
 | "sobe a sequência pra minha lista" | Mailchimp ou Brevo | a série do `/sequencia` e o `/email` na ferramenta de envio |
+| "consulta o banco daqui", "quantos cadastros essa semana" | Supabase (conector MCP, só leitura) | o `/backend`, o `/evoluir` e o `/blindar` leem o banco sem copiar do painel |
+| "entra no site e testa o formulário", "pega os preços do concorrente" | Playwright (conector MCP) | o assistente usa um navegador de verdade no `/concorrente`, `/conversao` e `/testar` |
 
 Se o pedido não está na tabela (Canva, Google Calendar, n8n, Telegram), ler
 `templates/ferramentas/catalogo.md` e seguir o mesmo roteiro, marcando o passo a passo como
@@ -73,10 +75,16 @@ Antes de perguntar qualquer coisa, rodar:
 node scripts/conectar.js status
 ```
 
-Ele diz o que já está definido no `.env` (sem mostrar valor), se o `.gitignore` cobre o
-arquivo, e acusa aspas, espaço em volta do `=` e `export` na frente. Se a ferramenta já
+Ele diz o que já está definido no `.env` e no cofre (sem mostrar valor), se o `.gitignore`
+cobre o arquivo, e acusa aspas, espaço em volta do `=` e `export` na frente. Se a ferramenta já
 está definida, pular direto pro Passo 5 (o teste). Muita "conexão nova" é chave antiga que
 ninguém testou.
+
+Se o status acusar que a pasta é sincronizada (Google Drive, Dropbox, OneDrive, iCloud), dizer
+uma vez, em uma frase, que o `.env` sobe pra nuvem junto com a pasta, e oferecer o cofre: ele
+cola a chave no `.env` como sempre (Passo 4) e, depois do teste, o assistente roda
+`node scripts/conectar.js cofre --tudo`, que leva as chaves pra `~/.contexos/.env`, fora da
+pasta. Detalhes em "O cofre", no molde.
 
 ### Passo 2 — Dizer o que ela habilita e o que custa, antes de qualquer clique
 
@@ -132,14 +140,19 @@ partir do modelo (`cp .env.example .env`) e diz em que linha ele deve colar. Fer
 está no modelo (Notion, Vercel, Supabase, as de e-mail) ganha a linha no fim do arquivo; o nome
 da variável é o da tabela do molde, e o `lista` do script imprime todos. No Windows, o Bloco de
 Notas costuma salvar como `.env.txt` sem avisar; o `status` acusa quando encontra um. Se ele
-colou a chave no chat mesmo assim: gravar no `.env` **sem repetir o valor na resposta**, avisar
+colou a chave no chat mesmo assim: gravar no `.env` pelo terminal (`printf` com `>>`), **sem
+repetir o valor na resposta**, avisar
 em uma linha que o chat guarda histórico, e recomendar gerar outra chave no fornecedor quando
-puder. Sem sermão; uma vez basta.
+puder. Sem sermão; uma vez basta. No Claude Code, o assistente não lê nem edita o `.env` e o
+cofre pelas ferramentas de arquivo, e um `cat .env` é barrado pelo gancho (`.claude/settings.json`):
+é de propósito. O que ele precisa saber vem do `conectar.js status`, sem valor.
 
 Conector MCP (Notion, Gmail) tem um passo a mais: o comando `claude mcp add ...`. O do Notion lê
 a chave do `.env` pelo próprio shell, como está no molde, pra ela não passar pelo chat. O do
 Gmail não tem chave; tem uma autorização no navegador, e o arquivo de credencial do Google fica
-na pasta do usuário, fora do workspace.
+na pasta do usuário, fora do workspace. O do Supabase e o do Playwright também não têm chave
+(login no navegador, e nada, respectivamente); os dois comandos, com o modo só leitura do Supabase
+e o navegador limpo do Playwright, estão em `templates/ferramentas/catalogo.md`.
 
 ### Passo 5 — Provar que funcionou
 
@@ -228,7 +241,7 @@ registrar em `_memoria/empresa.md`, no campo "Ferramentas", como o `CLAUDE.md` d
 
 - **Nunca pedir a chave no chat.** A linha do `.env` é ditada; quem cola é o usuário. Chave no chat vai pro histórico, pro print e pro log. A única exceção é ele colar sem ser pedido, e aí a chave vai pro `.env` sem ser repetida na resposta
 - **Nunca ecoar a chave.** Nem inteira, nem "os últimos quatro dígitos", nem em mensagem de erro. Pra saber se ele pegou a chave certa, perguntar com que letras começa. O `conectar.js` já corta o valor de qualquer resposta da API antes de imprimir
-- **Chave só no `.env` da raiz.** Nunca em `CLAUDE.md`, `conexoes.md`, `_memoria/`, skill, molde ou commit. A marcação de "conectada" leva o nome da variável e a data. Depois de toda conexão, rodar `node scripts/verificar.js segredo`
+- **Chave só no `.env` da raiz ou no cofre `~/.contexos/.env`.** Nunca em `CLAUDE.md`, `conexoes.md`, `_memoria/`, skill, molde ou commit. A marcação de "conectada" leva o nome da variável e a data. Depois de toda conexão, rodar `node scripts/verificar.js segredo`
 - **Segredo em screenshot é vazamento.** Se ele mandar print do painel com a chave visível, avisar em uma linha, não transcrever a chave, e recomendar gerar outra. Print de tela de erro sem chave é bem-vindo: ajuda a diagnosticar
 - **Conexão sem teste não é conexão.** Só marcar no `CLAUDE.md` depois do `testar <ferramenta>` passar. Chave colada e não testada é o que faz o `/carrossel` quebrar na semana seguinte
 - **Uma ferramenta por vez, uma tela por vez.** Três painéis abertos e seis passos de uma vez é o jeito de perder o usuário leigo. Esperar o "cheguei" antes do próximo passo

@@ -68,6 +68,7 @@ test("base Claude Code: edição em skill que o produto não mudou fica com o us
   commit(cli, "salvar");
 
   escrever(prod, ".claude/skills/seo/SKILL.md", "---\nname: seo\n---\nseo v2\n");
+  escrever(prod, ".claude/settings.json", "{ \"hooks\": {} }\n");
   commit(prod, "v2: seo novo");
   buscar(cli);
 
@@ -81,6 +82,7 @@ test("base Claude Code: edição em skill que o produto não mudou fica com o us
   assert.equal(ap.codigo, 0, ap.saida);
   assert.match(ler(cli, ".claude/skills/carrossel/SKILL.md"), /EDIÇÃO DO CLIENTE/);
   assert.match(ler(cli, ".claude/skills/seo/SKILL.md"), /seo v2/);
+  assert.ok(existe(cli, ".claude/settings.json"), "permissões e ganchos chegam numa base Claude Code");
   assert.ok(ler(cli, ".contexos-versao").includes(git(prod, "rev-parse", "HEAD").trim()));
   assert.ok(!existe(cli, "_backup"), "nada foi sobrescrito, então não há backup");
 });
@@ -153,6 +155,7 @@ test("base Codex: a versão nova chega convertida, sem passar por .claude/, e a 
   escrever(prod, ".claude/skills/carrossel/SKILL.md", "---\nname: carrossel\n---\ncarrossel v2\n");
   escrever(prod, ".claude/skills/seo/SKILL.md", "---\nname: seo\n---\nseo v2, lê .claude/skills/marca e o CLAUDE.md\n");
   escrever(prod, ".claude/skills/oferta/SKILL.md", "---\nname: oferta\n---\noferta v2\n");
+  escrever(prod, ".claude/settings.json", "{ \"hooks\": {} }\n");   // é do Claude Code: não pode chegar aqui
   commit(prod, "v2");
   buscar(cli);
 

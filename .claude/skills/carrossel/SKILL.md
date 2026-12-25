@@ -2,7 +2,8 @@
 name: carrossel
 description: >
   Cria carrosséis e posts visuais pra Instagram, TikTok, LinkedIn com a identidade visual da marca.
-  Gera HTML estilizado + renderiza em PNG 1080x1350 via Playwright, com legenda pronta no final.
+  Gera HTML estilizado + renderiza em PNG 1080x1350 com o Chrome da máquina, sem instalar nada, e confere
+  cada slide (tamanho, texto estourando, fonte que não carregou), com legenda pronta no final.
   Suporta carrossel texto puro, carrossel com foto de IA (OpenAI ou Gemini, com a conta do próprio
   usuário) e post único.
   Entrega os arquivos prontos (PNGs numerados, legenda e um como-postar.md) pro usuário
@@ -32,7 +33,7 @@ Skill central de criação de conteúdo visual. Pega um tema → entrega HTMLs e
   - ângulo definido pelo `/angulos` — evita o carrossel sair com a estrutura de sempre
   - `biblioteca.md` — depoimento, número ou foto já catalogados e autorizados
 - **Contato/@ da marca:** `_memoria/empresa.md` (bloco "Contato e canais") — usado no rodapé dos slides e no CTA final
-- **Playwright:** pra renderizar HTML em PNG (`npx playwright screenshot` ou via `render.js`)
+- **Render:** `scripts/gerar-png.js` — um PNG por `.slide`, no tamanho exato, com o Chrome que já está na máquina (sem `npm install`, sem download de navegador)
 - **Foto por IA (opcional):** script pronto em `scripts/gerar-imagem.js`, que funciona com **OpenAI ou Gemini** — o usuário conecta a conta que preferir. Guia de configuração em `templates/imagem-ia.md`. Sem instalação e sem biblioteca, só Node 18+
 - **Outputs vão em:** `conteudo/<tipo>-<tema>-<YYYY-MM-DD>/`
 - **Referências de design** (ler antes de produzir):
@@ -323,19 +324,15 @@ Mostrar a foto pro usuário antes de usar no carrossel.
    </div>
    ```
 
-2. Criar `render.js` na mesma pasta — script Node com Playwright que abre o HTML e tira screenshot de cada `.slide` em **1080x1350 com `deviceScaleFactor: 1`**.
+2. Renderizar com o script que já vem, da raiz do workspace:
 
-   Não usar 2x. O Instagram redimensiona tudo pra 1080 de largura na hora do upload, então 2160px não melhora nada e cria dois problemas: arquivo de 4-6 MB (perto do limite de 8 MB da API da Meta) e transferência lenta pro celular. Se o PNG passar de 2 MB, algo está errado: quase sempre é escala 2x ou imagem de fundo não otimizada.
+   ```bash
+   node scripts/gerar-png.js conteudo/<pasta>/carrossel.html --saida conteudo/<pasta>/instagram
+   ```
 
-   **Playwright fica instalado uma vez só, em `scripts/`** (nunca uma cópia por pasta de conteúdo). Na primeira vez:
-   ```bash
-   cd scripts && npm install playwright && npx playwright install chromium
-   ```
-   E pra renderizar, apontar o `NODE_PATH` pra lá:
-   ```bash
-   NODE_PATH="../../scripts/node_modules" node render.js
-   ```
-   (ajustar o número de `../` conforme a profundidade da pasta do conteúdo)
+   Sai um `slide-01.png` … `slide-NN.png` por `.slide`, em **1080x1350 e escala 1**, e o script confere cada um antes de dizer "Tudo certo": slide fora do tamanho, texto saindo do slide ou cortado pela caixa, foto de fundo com caminho errado, fonte da marca que não carregou (erro); texto a menos de 60px da borda e PNG acima de 2 MB (aviso). Só seguir com "Tudo certo." Versão 9:16 (TikTok, Stories): o HTML com `.slide` de 1080x1920 e `--tamanho 1080x1920 --saida conteudo/<pasta>/tiktok`. Post único: `--seletor body`. Número gigante ou forma decorativa que vaza do slide de propósito leva `aria-hidden="true"`, e a conferência deixa ele em paz.
+
+   Não usar 2x. O Instagram redimensiona tudo pra 1080 de largura na hora do upload, então 2160px não melhora nada e cria dois problemas: arquivo de 4-6 MB (perto do limite de 8 MB da API da Meta) e transferência lenta pro celular.
 
 3. Mostrar slide 1, 2 e o CTA final renderizados. Se aprovado, mostrar os intermediários.
 
@@ -345,7 +342,7 @@ Mostrar a foto pro usuário antes de usar no carrossel.
    node scripts/verificar.js peso conteudo/<pasta>/instagram
    ```
 
-   PNG acima de 2 MB é sinal de escala 2x no `render.js`: o Instagram recomprime pra 1080 de largura de qualquer jeito, então o arquivo grande só atrapalha (transferência lenta pro celular, e perto do limite de 8 MB da API da Meta).
+   PNG acima de 2 MB quase sempre é foto de fundo sem otimizar: o Instagram recomprime pra 1080 de largura de qualquer jeito, então o arquivo grande só atrapalha (transferência lenta pro celular, e perto do limite de 8 MB da API da Meta).
 
    E a olho: texto sobre foto precisa de overlay suficiente pra ler no celular; título não pode estourar o slide nem ficar com viúva (palavra sozinha na última linha); nada de texto a menos de 60px da borda (o Instagram corta a prévia).
 
@@ -356,7 +353,6 @@ conteudo/<tipo>-<tema>-<YYYY-MM-DD>/
   texto.md              ← texto aprovado + legenda
   foto-<nome>.png       ← fotos geradas por IA (se houver)
   carrossel.html
-  render.js
   instagram/
     slide-01.png → slide-NN.png
   tiktok/ (se pedido — formato 9:16)
@@ -421,8 +417,8 @@ Se sim, chamar `/publicar-tema` com o mesmo tema.
 - Fotos IA: **usar o script que já vem** (`scripts/gerar-imagem.js`). Não escrever script novo, não instalar biblioteca, não improvisar outra ferramenta
 - Fotos IA: cada tentativa custa dinheiro do usuário — mudar um elemento por vez ao regenerar, e dizer o que mudou
 - Fotos IA: nunca apresentar foto gerada como se fosse foto real do negócio (produto, equipe, fachada). Se for pra parecer real, usar foto real
-- HTMLs: um único arquivo `carrossel.html` com todos os slides + `render.js` na mesma pasta. Inline CSS
-- Render: Playwright instalado só em `scripts/` — nunca rodar `npm install` dentro da pasta do conteúdo
+- HTMLs: um único arquivo `carrossel.html` com todos os slides. Inline CSS
+- Render: sempre `node scripts/gerar-png.js`. Não escrever `render.js`, não instalar Playwright nem rodar `npm install` pra isso
 - Não repetir layout entre slides — usar variação visual
 - Legenda: respeitar 2.200 caracteres e 30 hashtags
 - Conferir legibilidade no tamanho real antes de entregar (texto sobre foto, viúvas, margem de 60px)

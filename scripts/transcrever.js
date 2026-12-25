@@ -14,6 +14,12 @@
  *   node scripts/transcrever.js <gravação> [saida.txt]
  *   node scripts/transcrever.js "https://youtu.be/..."   (precisa do yt-dlp instalado)
  *
+ * Link do YouTube: primeiro a legenda que o vídeo já tem (a feita pelo canal, ou a
+ * automática quando o vídeo é no idioma pedido). Sai em segundos, sem chave, sem
+ * custo e sem limite de tamanho. Só sem legenda o áudio é baixado e vai pro
+ * provedor. Legenda automática traduzida de outra língua não conta como
+ * transcrição: aí vale o áudio. --audio pula a legenda (quando ela está ruim).
+ *
  * Opções:
  *   --provedor openai|gemini   (padrão: detecta pela chave que existir no .env)
  *   --modelo <nome>            (padrão: whisper-1 na OpenAI, gemini-2.5-flash no Gemini)
@@ -22,6 +28,11 @@
  *   --partes <minutos>         tamanho de cada parte ao cortar (padrão: calculado pelo limite)
  *   --simular                  mostra o plano (provedor, tamanho, partes) e não chama a API
  *   --manter                   não apaga os arquivos temporários (áudio convertido, partes)
+ *   --audio                    link do YouTube: ignora a legenda e transcreve o áudio
+ *   --navegador <nome>         link do YouTube que pede login ("confirme que não é um robô"):
+ *                              usa o login do YouTube que já está no navegador (chrome,
+ *                              firefox, safari, edge, brave). O yt-dlp lê o cookie na máquina
+ *                              e só o YouTube recebe; no Mac o Chrome pede a senha do chaveiro
  *   --ajuda                    mostra este texto
  *
  * Formatos aceitos: mp3, m4a, wav, mp4, webm, ogg, flac, aac, mpeg, mpga, mov
@@ -42,7 +53,8 @@
  * reunião é dado pessoal e pode ter segredo de cliente. Quem chama o script
  * confirma isso com o usuário antes; o script não pergunta de novo.
  *
- * O script procura o .env na pasta atual e até 3 níveis acima.
+ * O script procura o .env na pasta atual e até 3 níveis acima, e depois o cofre
+ * ~/.contexos/.env (chave fora da pasta sincronizada; ver scripts/env.js).
  * Node 18 ou mais novo. Sem dependência nenhuma pra instalar.
  */
 
@@ -88,42 +100,24 @@ function morrer(msg, dica) {
   process.exit(1);
 }
 
-/** Lê variáveis do .env (pasta atual e até 3 acima), sem depender de flag do Node. */
-function lerEnv() {
-  const achadas = {};
-  let dir = process.cwd();
-  for (let i = 0; i <= 3; i++) {
-    const env = path.join(dir, ".env");
-    if (fs.existsSync(env)) {
-      for (const linha of fs.readFileSync(env, "utf8").split("\n")) {
-        const m = linha.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
-        if (m) {
-          const valor = m[2].trim().replace(/^["']|["']$/g, "");
-          if (valor && !achadas[m[1]]) achadas[m[1]] = valor;
-        }
-      }
-    }
-    const pai = path.dirname(dir);
-    if (pai === dir) break;
-    dir = pai;
-  }
-  return achadas;
-}
+/** As chaves: o .env do workspace (pasta atual e até 3 acima) e o cofre ~/.contexos/.env. Detalhes em scripts/env.js. */
+const lerEnv = () => require("./env.js").lerEnv().vars;
 
 function lerArgs(argv) {
   const posicionais = [];
-  const opts = { provedor: null, modelo: null, idioma: "pt", dica: "", partes: 0, simular: false, manter: false, ajuda: false };
+  const opts = { provedor: null, modelo: null, idioma: "pt", dica: "", partes: 0, simular: false, manter: false, audio: false, navegador: null, ajuda: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (["--provedor", "--modelo", "--idioma", "--dica", "--partes"].includes(a)) {
+    if (["--provedor", "--modelo", "--idioma", "--dica", "--partes", "--navegador"].includes(a)) {
       const v = (argv[++i] || "").trim();
       if (a === "--partes") opts.partes = parseFloat(v.replace(",", ".")) || 0;
       else opts[a.slice(2)] = v;
     } else if (a === "--simular") opts.simular = true;
     else if (a === "--manter") opts.manter = true;
+    else if (a === "--audio") opts.audio = true;
     else if (a === "--ajuda" || a === "--help" || a === "-h") opts.ajuda = true;
     else if (a.startsWith("--")) {
-      morrer(`Opção desconhecida: ${a}`, "Válidas: --provedor, --modelo, --idioma, --dica, --partes, --simular, --manter, --ajuda");
+      morrer(`Opção desconhecida: ${a}`, "Válidas: --provedor, --modelo, --idioma, --dica, --partes, --simular, --manter, --audio, --navegador, --ajuda");
     } else posicionais.push(a);
   }
   return { posicionais, opts };
@@ -345,7 +339,85 @@ async function viaGemini({ chave, arquivo, opts, base, offset }) {
 
 // ─────────────────────────── YouTube ───────────────────────────
 
-function baixarLink(url, pastaTmp) {
+/**
+ * Qual legenda pegar. A feita pelo canal no idioma pedido vence. Depois a
+ * automática, mas só quando o vídeo é nesse idioma: a automática em português de
+ * um vídeo em inglês é tradução de máquina, não o que foi dito. Devolve
+ * { codigo, automatica } ou null.
+ */
+function escolherLegenda(info, idioma = "pt") {
+  const casa = (c) => c === idioma || c.startsWith(idioma + "-");
+  const ordem = (a, b) => (a === idioma ? -1 : b === idioma ? 1 : a.localeCompare(b));
+  const manuais = Object.keys(info.subtitles || {}).filter((c) => casa(c) && c !== "live_chat").sort(ordem);
+  if (manuais.length) return { codigo: manuais[0], automatica: false };
+  const autos = Object.keys(info.automatic_captions || {});
+  if (autos.includes(`${idioma}-orig`)) return { codigo: `${idioma}-orig`, automatica: true };
+  const lingua = String(info.language || "").toLowerCase();
+  const outraOriginal = autos.some((c) => c.endsWith("-orig") && !casa(c.replace(/-orig$/, "")));
+  const noIdioma = lingua ? casa(lingua) : !outraOriginal;
+  const auto = autos.filter((c) => casa(c) && !c.endsWith("-orig")).sort(ordem)[0];
+  return noIdioma && auto ? { codigo: auto, automatica: true } : null;
+}
+
+/**
+ * Legenda .vtt → texto com o minuto a cada ~30 s, no mesmo formato da
+ * transcrição pela API. A automática repete a linha anterior em cada bloco
+ * (é assim que ela "rola" na tela); aqui cada linha entra uma vez só.
+ */
+function vttParaTexto(vtt, passo = 30) {
+  // Linha a linha, não por bloco: a linha "vazia" dentro do bloco da legenda
+  // automática é um espaço, e editor que apaga espaço no fim da linha partiria o
+  // bloco no meio. Cada linha de tempo abre um trecho; o que vem depois é dele.
+  const TEMPO = /(?:(\d+):)?(\d{1,2}):(\d{2})[.,]\d{3}\s*-->/;
+  const linhas = String(vtt).replace(/\r/g, "").split("\n");
+  const grupos = [];
+  let ultima = "", atual = null, seg = null;
+  for (let i = 0; i < linhas.length; i++) {
+    const m = linhas[i].match(TEMPO);
+    if (m) { seg = (+(m[1] || 0)) * 3600 + (+m[2]) * 60 + (+m[3]); continue; }
+    if (seg === null) continue;                                  // cabeçalho: WEBVTT, Kind, Language
+    if (linhas[i + 1] !== undefined && TEMPO.test(linhas[i + 1])) continue;   // número do trecho, antes da linha de tempo
+    const l = linhas[i].replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
+    if (!l || l === ultima) continue;
+    ultima = l;
+    if (!atual || seg - atual.inicio >= passo) { atual = { inicio: seg, partes: [] }; grupos.push(atual); }
+    atual.partes.push(l);
+  }
+  return grupos.map((g) => `[${tempo(g.inicio)}] ${g.partes.join(" ")}`).join("\n");
+}
+
+const cookies = (opts) => (opts && opts.navegador ? ["--cookies-from-browser", opts.navegador] : []);
+const BLOQUEIO = /Sign in to confirm|not a bot|confirme que você não é um robô/i;
+
+function morrerBloqueado() {
+  morrer(
+    "O YouTube pediu login pra esta conexão (o aviso \"confirme que você não é um robô\"). Sem isso, nem a legenda nem o áudio saem.",
+    "Duas saídas:\n" +
+    "  1. Sem instalar nada: no YouTube, abra a descrição do vídeo, clique em \"Mostrar transcrição\", copie e cole no chat\n" +
+    "  2. Usar o login que já está no seu navegador: rode de novo com --navegador chrome (ou firefox, safari, edge, brave).\n" +
+    "     O cookie é lido na sua máquina e só vai pro YouTube; no Mac o Chrome pede a senha do chaveiro uma vez"
+  );
+}
+
+/** A legenda do vídeo, se houver uma que valha: { texto, codigo, automatica, titulo }, { bloqueado: true } ou null. */
+function legendaDoLink(url, idioma, pastaTmp, opts) {
+  const info = spawnSync("yt-dlp", ["-J", "--no-playlist", "--no-warnings", ...cookies(opts), url], { encoding: "utf8", maxBuffer: 256 * MB });
+  if (info.status !== 0) return BLOQUEIO.test(info.stderr || "") ? { bloqueado: true } : null;
+  let dados;
+  try { dados = JSON.parse(info.stdout); } catch { return null; }
+  const escolha = escolherLegenda(dados, idioma);
+  if (!escolha) return null;
+  const molde = path.join(pastaTmp, "legenda.%(ext)s");
+  const r = spawnSync("yt-dlp", ["--skip-download", "--no-playlist", "--no-warnings", ...cookies(opts), escolha.automatica ? "--write-auto-subs" : "--write-subs",
+    "--sub-format", "vtt", "--sub-langs", escolha.codigo, "-o", molde, url], { encoding: "utf8" });
+  if (r.status !== 0) return null;
+  const arq = fs.readdirSync(pastaTmp).find((f) => f.startsWith("legenda.") && f.endsWith(".vtt"));
+  if (!arq) return null;
+  const texto = vttParaTexto(fs.readFileSync(path.join(pastaTmp, arq), "utf8"));
+  return texto ? { texto, ...escolha, titulo: dados.title || url, duracao: dados.duration || 0 } : null;
+}
+
+function baixarLink(url, pastaTmp, opts) {
   if (!existeComando("yt-dlp")) {
     morrer(
       "Pra transcrever um link do YouTube o script precisa do yt-dlp, e ele não está instalado.",
@@ -357,7 +429,9 @@ function baixarLink(url, pastaTmp) {
   }
   console.log(`→ Baixando o áudio com yt-dlp...`);
   const padrao = path.join(pastaTmp, "youtube.%(ext)s");
-  const r = spawnSync("yt-dlp", ["--no-playlist", "-f", "bestaudio[ext=m4a]/bestaudio/best", "-o", padrao, url], { stdio: "inherit" });
+  const r = spawnSync("yt-dlp", ["--no-playlist", ...cookies(opts), "-f", "bestaudio[ext=m4a]/bestaudio/best", "-o", padrao, url], { stdio: ["ignore", "inherit", "pipe"], encoding: "utf8" });
+  if (r.stderr) process.stderr.write(r.stderr);
+  if (r.status !== 0 && BLOQUEIO.test(r.stderr || "")) morrerBloqueado();
   if (r.status !== 0) morrer("O yt-dlp não conseguiu baixar o vídeo.", "Confira se o link abre no navegador e se o vídeo não é privado. Se o yt-dlp for antigo: brew upgrade yt-dlp");
   const baixado = fs.readdirSync(pastaTmp).find((f) => f.startsWith("youtube."));
   if (!baixado) morrer("O yt-dlp terminou sem gerar arquivo.");
@@ -380,6 +454,37 @@ async function main() {
     morrer("Faltou a gravação.", 'Exemplo:\n  node scripts/transcrever.js "dados/reuniao-acme.m4a"\n  node scripts/transcrever.js "https://youtu.be/xxxx" dados/transcricao.txt');
   }
   if (typeof fetch !== "function") morrer("Seu Node é antigo demais.", "Precisa do Node 18 ou mais novo. Veja com: node --version");
+
+  // ── link do YouTube: a legenda que o vídeo já tem vem antes de qualquer chave ──
+  if (/^https?:\/\//i.test(entrada) && !opts.audio) {
+    if (opts.simular) console.log("ℹ Link: primeiro a legenda do vídeo (sem chave e sem custo); sem legenda que valha, o áudio vai pro provedor");
+    else if (existeComando("yt-dlp")) {
+      console.log("→ Procurando a legenda do vídeo...");
+      const tmpLeg = fs.mkdtempSync(path.join(os.tmpdir(), "contexos-legenda-"));
+      let leg = null;
+      try { leg = legendaDoLink(entrada, opts.idioma || "pt", tmpLeg, opts); }
+      finally { if (!opts.manter) fs.rmSync(tmpLeg, { recursive: true, force: true }); }
+      if (leg && leg.bloqueado) morrerBloqueado();
+      if (leg) {
+        const pastaLink = fs.existsSync(path.join(process.cwd(), "dados")) ? path.join(process.cwd(), "dados") : process.cwd();
+        const destino = saida || path.join(pastaLink, "transcricao-" + new Date().toISOString().slice(0, 10) + ".txt");
+        const cab = [
+          `# Transcrição — ${leg.titulo} (${entrada})`,
+          `# Legenda do YouTube ${leg.automatica ? "automática" : "feita pelo canal"} (${leg.codigo}), baixada em ${new Date().toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}${leg.duracao ? ` · duração ${tempo(leg.duracao)}` : ""}`,
+          leg.automatica
+            ? "# Legenda automática: nome próprio, número e pontuação podem ter saído errados. Conferir antes de citar (ou rodar de novo com --audio)."
+            : "# Legenda feita pelo canal: pode resumir a fala. Pra citação literal, conferir no vídeo.",
+          "",
+        ].join("\n");
+        fs.mkdirSync(path.dirname(path.resolve(destino)), { recursive: true });
+        fs.writeFileSync(destino, cab + leg.texto + "\n");
+        const palavras = leg.texto.replace(/\[[\d:]+\]/g, "").split(/\s+/).filter(Boolean).length;
+        console.log(`✓ Salvo: ${destino}  (${palavras} palavras, da legenda ${leg.automatica ? "automática" : "do canal"}; nada foi enviado a provedor nenhum)`);
+        return;
+      }
+      console.log(`ℹ O vídeo não tem legenda em "${opts.idioma || "pt"}" que valha (automática traduzida de outra língua não conta). Indo pelo áudio.`);
+    }
+  }
 
   const env = { ...lerEnv(), ...process.env };
 
@@ -421,7 +526,7 @@ async function main() {
   const ehLink = /^https?:\/\//i.test(entrada);
   if (ehLink) {
     if (opts.simular) { console.log(`ℹ Link: ${entrada} (com --simular o download não roda)`); return; }
-    entrada = baixarLink(entrada, pastaTmp);
+    entrada = baixarLink(entrada, pastaTmp, opts);
   }
   if (!fs.existsSync(entrada)) morrer(`Não achei o arquivo: ${entrada}`, "Se a gravação está na pasta dados/, o caminho é dados/<nome do arquivo>.");
   const ext = path.extname(entrada).toLowerCase();
@@ -518,4 +623,4 @@ if (require.main === module) {
   main().catch((e) => morrer(`Erro inesperado: ${e.message}`));
 }
 
-module.exports = { montarMultipart, tempo, lerArgs };
+module.exports = { montarMultipart, tempo, lerArgs, escolherLegenda, vttParaTexto };

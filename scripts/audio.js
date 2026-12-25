@@ -65,27 +65,8 @@ const num = (x, casas = 1) => Number(x).toLocaleString("pt-BR", { minimumFractio
 const db = (x) => (x > 0 ? 20 * Math.log10(x) : -Infinity);
 const ganho = (dB) => Math.pow(10, dB / 20);
 
-/** Lê variáveis do .env (pasta atual e até 3 acima), sem depender de flag do Node. */
-function lerEnv() {
-  const achadas = {};
-  let dir = process.cwd();
-  for (let i = 0; i <= 3; i++) {
-    const env = path.join(dir, ".env");
-    if (fs.existsSync(env)) {
-      for (const linha of fs.readFileSync(env, "utf8").split("\n")) {
-        const m = linha.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/);
-        if (m) {
-          const valor = m[2].trim().replace(/^["']|["']$/g, "");
-          if (valor && !achadas[m[1]]) achadas[m[1]] = valor;
-        }
-      }
-    }
-    const pai = path.dirname(dir);
-    if (pai === dir) break;
-    dir = pai;
-  }
-  return achadas;
-}
+/** As chaves: o .env do workspace (pasta atual e até 3 acima) e o cofre ~/.contexos/.env. Detalhes em scripts/env.js. */
+const lerEnv = () => require("./env.js").lerEnv().vars;
 
 const BOOLEANAS = new Set(["aceito-licenca", "uso-pessoal", "pago"]);
 

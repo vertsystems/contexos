@@ -410,6 +410,31 @@ function vaziasSeguidas(historico, rotina) {
 
 // ─────────────────────────── COMANDOS ───────────────────────────
 
+/** A rotina venceu? A mesma conta serve ao `vencidas` e ao gancho de início de sessão. */
+function vencimento(cad, ultimaExec, agora) {
+  const ultimaOc = ultimaOcorrencia(cad, agora);
+  const exec = ultimaExec ? lerData(ultimaExec) : null;
+  const vencida = !!ultimaOc && (!exec || exec < new Date(ultimaOc.getFullYear(), ultimaOc.getMonth(), ultimaOc.getDate()));
+  return { vencida, ultimaOc, exec };
+}
+
+/** As vencidas de um rotinas.md, sem imprimir nada: [{ rotina, desde, nunca }]. Arquivo ausente: lista vazia. */
+function listarVencidas(arquivo, agora = new Date()) {
+  if (!fs.existsSync(arquivo)) return [];
+  const reg = lerRegistro(arquivo);
+  if (!reg.ativas.cab) return [];
+  const colUltima = reg.ativas.cab.find((c) => c.startsWith("ultima"));
+  const lista = [];
+  for (const r of reg.ativas.rows) {
+    if (!r.quando) continue;
+    const cad = lerCadencia(r.quando);
+    if (cad.tipo === "invalida" || cad.tipo === "evento") continue;
+    const v = vencimento(cad, colUltima ? r[colUltima] : null, agora);
+    if (v.vencida) lista.push({ rotina: r.rotina, desde: v.ultimaOc, nunca: !v.exec });
+  }
+  return lista;
+}
+
 function cmdVencidas(arquivo, soListar) {
   const reg = lerRegistro(arquivo);
   const agora = new Date();
@@ -433,11 +458,10 @@ function cmdVencidas(arquivo, soListar) {
     } else if (soListar) {
       situacao = `ativa${r.modo ? ` · ${r.modo}` : ""}${r[colUltima] ? ` · rodou ${r[colUltima]}` : " · nunca rodou"}`;
     } else {
-      const ultimaOc = ultimaOcorrencia(cad, agora);
-      const exec = colUltima ? lerData(r[colUltima]) : null;
+      const { vencida, ultimaOc, exec } = vencimento(cad, colUltima ? r[colUltima] : null, agora);
       if (!ultimaOc) situacao = "ainda não chegou a primeira";
       else if (!exec) { situacao = `🔴 vencida: nunca rodou (devia ter rodado ${fmtCurto(ultimaOc)})`; vencidas++; }
-      else if (exec < new Date(ultimaOc.getFullYear(), ultimaOc.getMonth(), ultimaOc.getDate())) {
+      else if (vencida) {
         const dias = Math.floor((agora - ultimaOc) / 86400000);
         situacao = `🔴 vencida desde ${fmtCurto(ultimaOc)}${dias ? ` (há ${dias} dia${dias > 1 ? "s" : ""})` : ""}`;
         vencidas++;
@@ -659,6 +683,10 @@ function cmdEventos(arquivo, opts) {
 
 // ─────────────────────────── MAIN ───────────────────────────
 
+module.exports = { listarVencidas, lerCadencia, fmtCurto };
+
+if (require.main === module) {
+
 const o = args(process.argv.slice(2));
 const cmd = o._[0];
 
@@ -682,3 +710,4 @@ else if (cmd === "registrar") cmdRegistrar(o._[1], { ...o, arquivo: o.arquivo ? 
 else if (cmd === "desligar") cmdDesligar(o._[1], { ...o, arquivo: o.arquivo ? path.resolve(o.arquivo) : undefined });
 else if (cmd === "religar") cmdReligar(o._[1], { ...o, arquivo: o.arquivo ? path.resolve(o.arquivo) : undefined });
 else morrer(`comando desconhecido: ${cmd}`, "Rode sem argumento pra ver o uso.");
+}

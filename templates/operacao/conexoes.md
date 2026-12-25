@@ -19,8 +19,11 @@ com o passo a passo, o caminho é buscar na web na hora ("onde fica a chave de A
 
 ## Os três princípios, antes de qualquer ferramenta
 
-1. **Chave só no `.env` da raiz.** Nunca em skill, molde, `CLAUDE.md`, `conexoes.md`, mensagem
-   de commit ou chat. O `.env` é ignorado pelo git; o resto vai pro GitHub junto com o trabalho
+1. **Chave só no `.env` da raiz ou no cofre `~/.contexos/.env`.** Nunca em skill, molde,
+   `CLAUDE.md`, `conexoes.md`, mensagem de commit ou chat. O `.env` é ignorado pelo git; o resto
+   vai pro GitHub junto com o trabalho. No Claude Code, o gancho de escrita barra chave escrita em
+   qualquer outro arquivo, e o assistente não consegue ler o `.env` nem o cofre (regra de
+   `.claude/settings.json`): pra saber o que está definido, é o `conectar.js status`
 2. **O usuário cola a chave no arquivo, não no chat.** O assistente diz a linha exata pra
    escrever; quem abre o `.env` e cola é a pessoa. Chave colada no chat vai pro histórico da
    conversa, pro print de tela e pro log. Se ela colou no chat mesmo assim: gravar no `.env` sem
@@ -35,6 +38,25 @@ salvar. O `node scripts/conectar.js status` acusa cada um desses tropeços, o `.
 
 Ferramenta de um cliente (na convenção por cliente) usa o mesmo `.env`, com o nome do cliente na
 frente: `PADARIA_META_PAGE_ID=...`. O teste é `node scripts/conectar.js testar meta --prefixo padaria`.
+
+### O cofre: a chave fora da pasta
+
+O `.gitignore` protege a chave do git, não da sincronização. Pasta do negócio no Google Drive,
+Dropbox, OneDrive ou iCloud leva o `.env` junto pra nuvem, e o `conectar.js status` acusa isso.
+O conserto é o cofre, um arquivo na pasta do usuário, fora de qualquer workspace:
+
+```bash
+node scripts/conectar.js cofre                     # onde cada chave está, e se a pasta sobe pra nuvem
+node scripts/conectar.js cofre OPENAI_API_KEY      # leva essa pro cofre e tira do .env da pasta
+node scripts/conectar.js cofre --tudo              # leva todas as chaves; ID, endereço e configuração ficam
+```
+
+Todo script lê os dois: o `.env` da pasta vence o cofre, e a variável exportada no terminal vence
+os dois. O cofre também resolve quem tem um workspace por cliente: a chave da conta pessoal
+(OpenAI, Gemini, Vercel) mora num lugar só, e chave de cliente vai com o prefixo dele
+(`PADARIA_META_PAGE_ID`). O arquivo nasce com permissão só do dono (600) e o status acusa se ela
+mudar. Caminho: `~/.contexos/.env` (no Windows, `C:\Users\<nome>\.contexos\.env`); a variável
+`CONTEXOS_COFRE` troca, se a pessoa preferir outro lugar.
 
 ---
 
@@ -211,6 +233,18 @@ liga o `origin`. O `/conectar` só confere (`testar github`) e manda pra lá.
 
 Erros: **401** é chave anon copiada pela metade; **404** é URL de outro serviço; **projeto
 pausado** no plano gratuito depois de uma semana sem uso (reativar no painel).
+
+**O conector (MCP), pra consultar o banco de dentro da conversa.** Entra por login, sem chave no
+`.env`, e sempre preso a um projeto e em modo só leitura:
+
+```bash
+claude mcp add --transport http supabase "https://mcp.supabase.com/mcp?project_ref=<id-do-projeto>&read_only=true"
+```
+
+O `<id-do-projeto>` está no endereço do painel. Sem `read_only=true` o assistente pode alterar e
+apagar tabela; mudança de estrutura é pela migração do `/backend`. E o que a consulta devolve
+entra na conversa: em projeto com dado de cliente de verdade, ligar só se o usuário decidir isso
+sabendo disso. Detalhes em `templates/ferramentas/catalogo.md`.
 
 ### Mailchimp e Brevo
 

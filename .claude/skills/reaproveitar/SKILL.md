@@ -16,7 +16,7 @@ Todo negócio já produziu mais conteúdo do que usou: live que ninguém reassis
 - **Fonte:** o conteúdo original (arquivo, link, transcrição, texto colado)
 - **Tom e marca:** `_memoria/preferencias.md`, `identidade/`
 - **Histórico:** `conteudo/indice.md` (pra não republicar igual)
-- **Se for vídeo do YouTube:** `yt-dlp` pra transcrição (ver `templates/ferramentas/catalogo.md`)
+- **Se for vídeo do YouTube:** `node scripts/transcrever.js "<link>"`. Sai primeiro pela legenda que o vídeo já tem, sem chave e sem custo; sem legenda, transcreve o áudio (precisa do `yt-dlp`, ver `templates/ferramentas/catalogo.md`)
 - **Se o vídeo longo já tem pacote de publicação:** `conteudo/youtube-<tema>-<AAAA-MM-DD>/upload.md` (`/publicar-video`) já traz a transcrição em capítulos e os minutos marcados — começar por ali em vez de reler o vídeo inteiro
 - **Referências de copy:**
   - `templates/copy/metodo.md` — diagnóstico antes de escrever: função, consciência, pilar, motor, barreira
