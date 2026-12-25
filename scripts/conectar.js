@@ -16,6 +16,9 @@
  *   node scripts/conectar.js lista                as ferramentas que o script conhece, e o que cada uma pede
  *   node scripts/conectar.js testar <ferramenta>  prova a ligação com um pedido real
  *   node scripts/conectar.js testar tudo          testa todas as que têm chave no .env
+ *   node scripts/conectar.js cofre                onde estão as chaves e se a pasta sobe pra nuvem
+ *   node scripts/conectar.js cofre NOME [NOME…]   leva essas chaves do .env da pasta pro cofre
+ *   node scripts/conectar.js cofre --tudo         leva todas as chaves (ID e endereço ficam na pasta)
  *                                                 (GitHub e Gmail não têm chave: testar pelo nome)
  *
  * Ferramentas: openai, gemini, meta, whatsapp, notion, vercel, netlify, cloudflare,
@@ -32,7 +35,8 @@
  * Sai com código 0 quando tudo que foi testado funcionou, 1 quando algo falhou, e 2
  * quando faltou chave pra testar.
  *
- * O script procura o .env na pasta atual e até 3 níveis acima. Se acha só um
+ * O script procura o .env na pasta atual e até 3 níveis acima, e depois o cofre
+ * ~/.contexos/.env, que fica fora de qualquer workspace (ver scripts/env.js). Se acha só um
  * `.env.txt` (o Bloco de Notas do Windows põe a extensão sem avisar), diz isso.
  * Node 18 ou mais novo. Sem dependência nenhuma pra instalar.
  */
@@ -61,41 +65,11 @@ function opcoes(args) {
 }
 
 /**
- * Lê o .env (pasta atual e até 3 acima). Devolve as variáveis e os avisos de forma:
- * aspas, espaço em volta do "=", "export " na frente, BOM. Cada um desses já fez
- * alguém achar que a chave estava errada quando só o arquivo estava torto.
+ * As chaves: o .env do workspace (pasta atual e até 3 acima) e o cofre ~/.contexos/.env.
+ * Devolve também os avisos de forma (aspas, espaço em volta do "=", "export ", BOM) e
+ * de onde veio cada nome. O leitor é o de scripts/env.js, o mesmo de todos os scripts.
  */
-function lerEnv() {
-  const vars = {};
-  const avisos = [];
-  let arquivo = null;
-  let dir = process.cwd();
-  for (let i = 0; i <= 3; i++) {
-    const env = path.join(dir, ".env");
-    if (fs.existsSync(env)) {
-      arquivo = env;
-      let texto = fs.readFileSync(env, "utf8");
-      if (texto.charCodeAt(0) === 0xfeff) { avisos.push("o .env começa com BOM (marca invisível do editor): salve como UTF-8 sem BOM"); texto = texto.slice(1); }
-      texto.split(/\r?\n/).forEach((linha, n) => {
-        if (!linha.trim() || linha.trim().startsWith("#")) return;
-        const m = linha.match(/^\s*(export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
-        if (!m) { avisos.push(`linha ${n + 1} não tem a forma NOME=valor`); return; }
-        const [, exp, nome, bruto] = m;
-        if (exp) avisos.push(`linha ${n + 1}: "export" na frente de ${nome} não é preciso aqui`);
-        if (bruto.trim() && /\s=|=\s/.test(linha.split("#")[0])) avisos.push(`linha ${n + 1}: espaço em volta do "=" em ${nome}; alguns leitores guardam o espaço como parte da chave`);
-        let valor = bruto.trim();
-        if (/^(["']).*\1$/.test(valor)) { avisos.push(`linha ${n + 1}: ${nome} está entre aspas; funciona aqui, mas não em todo leitor de .env`); valor = valor.slice(1, -1); }
-        if (valor && !(nome in vars)) vars[nome] = valor;
-      });
-      break;
-    }
-    if (fs.existsSync(env + ".txt")) { avisos.push(`achei ${env}.txt: o editor salvou com extensão .txt. Renomeie pra .env, sem nada depois`); break; }
-    const pai = path.dirname(dir);
-    if (pai === dir) break;
-    dir = pai;
-  }
-  return { vars, avisos, arquivo };
-}
+const { lerEnv, lerArquivo, nuvemDe, ehSegredo } = require("./env.js");
 
 /** Pedido HTTP com tempo máximo. Devolve status, corpo em texto e o JSON quando houver. */
 async function pedir(url, { metodo = "GET", cabecalhos = {}, corpo, tempo = 15000 } = {}) {
@@ -349,34 +323,103 @@ const rede = (r) => ({ ok: false, detalhe: `sem resposta da API (${r.falha})`, d
 // ─────────────────────────── comandos ───────────────────────────
 
 function status() {
-  const { vars, avisos, arquivo } = lerEnv();
-  console.log("\nCONEXÕES: o que está definido no .env (o valor nunca aparece aqui)\n");
-  if (!arquivo) {
-    erro("não achei o .env na pasta atual nem em 3 níveis acima");
+  const { vars, origem, avisos, arquivo, cofre, temCofre } = lerEnv();
+  console.log("\nCONEXÕES: o que está definido no .env e no cofre (o valor nunca aparece aqui)\n");
+  if (!arquivo && !temCofre) {
+    erro("não achei o .env na pasta atual nem em 3 níveis acima, nem o cofre em " + cofre);
     for (const a of avisos) erro(a);
     info("crie a partir do modelo: cp .env.example .env (o modelo traz Gemini, OpenAI, Meta e SITE_URL; as outras linhas você acrescenta)");
+    info("ou guarde as chaves fora da pasta, no cofre: node scripts/conectar.js cofre");
     return 2;
   }
-  info(`arquivo: ${arquivo}`);
-  if (comando("git", ["rev-parse", "--is-inside-work-tree"]) === "true") {
+  if (arquivo) info(`arquivo: ${arquivo}`);
+  if (temCofre) info(`cofre: ${cofre}`);
+  if (arquivo && comando("git", ["rev-parse", "--is-inside-work-tree"]) === "true") {
     const ign = comando("git", ["check-ignore", "-q", "--no-index", ".env"]);
     if (ign === null) erro("o .gitignore NÃO cobre o .env: um `git add .` levaria a chave junto. Acrescente a linha `.env` no .gitignore");
     else ok(".env coberto pelo .gitignore");
   }
+  const nuvem = arquivo && nuvemDe(arquivo);
+  const naNuvem = nuvem ? Object.keys(lerArquivo(arquivo).vars).filter(ehSegredo) : [];
+  if (naNuvem.length) {
+    erro(`o .env está numa pasta do ${nuvem}: ${naNuvem.join(", ")} sobe(m) pra nuvem junto com o resto. O .gitignore protege do git, não da sincronização`);
+    info("    conserto: node scripts/conectar.js cofre --tudo (leva as chaves pro cofre, fora da pasta, e tira do .env; ID e endereço ficam)");
+  }
   for (const a of avisos) erro(a);
   console.log("");
+  const onde = (nomes) => {
+    const s = new Set(nomes.map((n) => origem[n]));
+    return s.size === 1 ? (s.has("cofre") ? " [cofre]" : "") : " [pasta + cofre]";
+  };
   let definidas = 0;
   for (const [id, f] of Object.entries(FERRAMENTAS)) {
     if (!f.vars.length) { info(`${f.nome.padEnd(32)} sem chave no .env (${f.onde})`); continue; }
     const tem = f.vars.filter((n) => vars[n]);
     const falta = f.vars.filter((n) => !vars[n]);
     const opc = (f.opcionais || []).filter((n) => vars[n]);
-    if (!falta.length) { definidas++; ok(`${f.nome.padEnd(32)} definida${opc.length ? ` (+ ${opc.join(", ")})` : ""}  → testar: node scripts/conectar.js testar ${id}`); }
+    if (!falta.length) { definidas++; ok(`${f.nome.padEnd(32)} definida${onde(f.vars)}${opc.length ? ` (+ ${opc.join(", ")})` : ""}  → testar: node scripts/conectar.js testar ${id}`); }
     else if (tem.length) erro(`${f.nome.padEnd(32)} incompleta: falta ${falta.join(", ")}`);
     else info(`${f.nome.padEnd(32)} vazia (${f.vars.join(", ")})`);
   }
   console.log(`\n  ${definidas} ferramenta(s) com chave definida. Passo a passo de cada uma: templates/operacao/conexoes.md\n`);
-  return avisos.length ? 1 : 0;
+  return avisos.length || naNuvem.length ? 1 : 0;
+}
+
+/**
+ * Leva chaves do .env da pasta pro cofre (~/.contexos/.env), fora de qualquer
+ * workspace. Sem nome, só mostra onde cada uma está. A linha sai do .env da pasta
+ * depois de escrita no cofre; nome que já existe no cofre com outro valor fica onde
+ * está e é avisado, porque escolher qual dos dois vale é decisão do usuário.
+ */
+function moverParaCofre(nomes, tudo) {
+  const { arquivo, cofre } = lerEnv();
+  console.log(`\nCOFRE: ${cofre}\n`);
+  const noCofre = fs.existsSync(cofre) ? lerArquivo(cofre).vars : {};
+  const naPasta = arquivo ? lerArquivo(arquivo).vars : {};
+  const nuvem = arquivo && nuvemDe(arquivo);
+  if (!nomes.length && !tudo) {
+    if (arquivo) info(`na pasta (${arquivo}): ${Object.keys(naPasta).join(", ") || "nada"}`);
+    else info("nenhum .env na pasta");
+    info(`no cofre: ${Object.keys(noCofre).join(", ") || "nada"}`);
+    if (nuvem && Object.keys(naPasta).some(ehSegredo)) erro(`a pasta é sincronizada pelo ${nuvem}: o .env dela sobe pra nuvem`);
+    info("pra levar: node scripts/conectar.js cofre NOME [NOME…]   ou   --tudo (todas as chaves; ID, endereço e configuração ficam na pasta)");
+    info("chave de um cliente vai pro cofre com o prefixo dele (PADARIA_META_PAGE_ID), o mesmo do testar --prefixo");
+    return 0;
+  }
+  if (!arquivo) { erro("não achei o .env na pasta: não há o que levar"); return 2; }
+  const alvo = tudo ? Object.keys(naPasta).filter(ehSegredo) : nomes;
+  const levar = [], iguais = [], conflitos = [], ausentes = [];
+  for (const n of alvo) {
+    if (!(n in naPasta)) ausentes.push(n);
+    else if (!(n in noCofre)) levar.push(n);
+    else if (noCofre[n] === naPasta[n]) iguais.push(n);
+    else conflitos.push(n);
+  }
+  if (levar.length) {
+    fs.mkdirSync(path.dirname(cofre), { recursive: true, mode: 0o700 });
+    const antes = fs.existsSync(cofre) ? fs.readFileSync(cofre, "utf8") : "# Contex OS — cofre de chaves, fora de qualquer workspace. Nunca versionar nem sincronizar.\n";
+    const linhas = levar.map((n) => `${n}=${naPasta[n]}`).join("\n");
+    fs.writeFileSync(cofre, antes.replace(/\n*$/, "\n") + linhas + "\n", { mode: 0o600 });
+    if (process.platform !== "win32") fs.chmodSync(cofre, 0o600);
+    // confere a escrita antes de apagar da pasta: chave que some dos dois lugares não volta
+    const relido = lerArquivo(cofre).vars;
+    const falhou = levar.filter((n) => relido[n] !== naPasta[n]);
+    if (falhou.length) { erro(`a escrita no cofre não confere para ${falhou.join(", ")}; nada foi apagado da pasta`); return 1; }
+  }
+  const sair = new Set([...levar, ...iguais]);
+  if (sair.size) {
+    const bruto = fs.readFileSync(arquivo, "utf8");
+    const txt = bruto.split(/\r?\n/)
+      .filter((l) => { const m = l.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=/); return !(m && sair.has(m[1])); })
+      .join(bruto.includes("\r\n") ? "\r\n" : "\n");
+    fs.writeFileSync(arquivo, txt);
+  }
+  for (const n of levar) ok(`${n} foi pro cofre e saiu do .env da pasta`);
+  for (const n of iguais) ok(`${n} já estava no cofre com o mesmo valor; saiu do .env da pasta`);
+  for (const n of conflitos) erro(`${n} existe no cofre com outro valor: ficou na pasta, que vence o cofre. Decida qual vale e apague o outro`);
+  for (const n of ausentes) info(`${n} não está no .env da pasta`);
+  if (sair.size) info("confira com: node scripts/conectar.js status (e testar, se quiser a prova de que a chave segue funcionando)");
+  return conflitos.length ? 1 : 0;
 }
 
 function lista() {
@@ -409,8 +452,8 @@ async function testar(alvo, c) {
     erro(`não conheço "${alvo}". Ferramentas: ${Object.keys(FERRAMENTAS).join(", ")}`);
     return 2;
   }
-  if (!arquivo && alvo !== "tudo" && FERRAMENTAS[alvo].vars.length) {
-    erro("não achei o .env. Crie a partir do modelo: cp .env.example .env");
+  if (!arquivo && !lido.temCofre && alvo !== "tudo" && FERRAMENTAS[alvo].vars.length) {
+    erro("não achei o .env nem o cofre. Crie a partir do modelo: cp .env.example .env");
     for (const a of lido.avisos) erro(a);
     return 2;
   }
@@ -421,7 +464,7 @@ async function testar(alvo, c) {
     const falta = f.vars.filter((n) => !vars[n]);
     if (falta.length) {
       faltando++;
-      erro(`${f.nome}: falta ${falta.map((n) => (c.prefixo ? `${c.prefixo.toUpperCase()}_${n}` : n)).join(", ")} no .env`);
+      erro(`${f.nome}: falta ${falta.map((n) => (c.prefixo ? `${c.prefixo.toUpperCase()}_${n}` : n)).join(", ")} no .env (e no cofre)`);
       info(`    onde pegar: ${f.onde}`);
       continue;
     }
@@ -456,13 +499,15 @@ async function testar(alvo, c) {
   if (cmd === "status") codigo = status();
   else if (cmd === "lista") lista();
   else if (cmd === "testar" && o._[1]) codigo = await testar(o._[1], ctx);
+  else if (cmd === "cofre") codigo = moverParaCofre(o._.slice(1), o.tudo === true);
   else {
     console.log(`
 Uso:
-  node scripts/conectar.js status               o que está definido no .env, sem mostrar valor
+  node scripts/conectar.js status               o que está definido no .env e no cofre, sem mostrar valor
   node scripts/conectar.js lista                as ferramentas conhecidas e o que cada uma pede
   node scripts/conectar.js testar <ferramenta>  prova a ligação com um pedido real
   node scripts/conectar.js testar tudo          testa todas as que têm chave (github e gmail: pelo nome)
+  node scripts/conectar.js cofre [NOME…|--tudo] leva chaves do .env da pasta pro cofre ~/.contexos/.env
 
 Opções: --prefixo <CLIENTE> (chave de um cliente, ex.: PADARIA_META_PAGE_ID), --tempo <ms>, --versao <vNN.N>, --endpoint <url>
 

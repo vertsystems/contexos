@@ -11,7 +11,7 @@ Conforme você for ativando skills, isso aqui vai sendo populado. Lista do que c
 | Skill | Script esperado | O que faz |
 |---|---|---|
 | `/carrossel` (com foto IA) | **já vem pronto** em `scripts/gerar-imagem.js` | Gera foto por IA. Só precisa de `GEMINI_API_KEY` ou `OPENAI_API_KEY` no `.env` |
-| `/carrossel` (render PNG) | `render.js` (gerado pela skill, fica na pasta do conteúdo) | Playwright tira screenshot 1080x1350 de cada slide |
+| `/carrossel` (render PNG) | **já vem pronto** em `scripts/gerar-png.js` | Um PNG por slide em 1080x1350, com o Chrome da máquina e sem instalar nada; acusa slide fora do tamanho, texto estourando ou cortado, foto de fundo ausente e fonte que não carregou |
 | `/anuncio-google` | (nenhum — gera CSV direto) | — |
 | `/relatorio-ads` | (lê CSV exportado das plataformas) | — |
 | `/proposta` | (nenhum — gera HTML direto) | — |
@@ -27,9 +27,10 @@ Conforme você for ativando skills, isso aqui vai sendo populado. Lista do que c
 | `/planilha` | **já vem pronto** em `scripts/gerar-planilha.js` | Escreve .xlsx com fórmula viva a partir de uma spec JSON; `--ler` abre .xlsx e .csv |
 | `/word` | **já vem pronto** em `scripts/gerar-docx.js` | Markdown ou HTML → .docx editável; `--texto` e `--comparar` leem o que o cliente devolveu |
 | `/site` | **já vem pronto** em `scripts/site.js` | Confere menu, title/description, canonical e CSS de todas as páginas; gera o sitemap |
-| `/reuniao` | **já vem pronto** em `scripts/transcrever.js` | Gravação → texto pela OpenAI ou Gemini (chave no `.env`); YouTube via yt-dlp |
+| `/reuniao`, `/reaproveitar` | **já vem pronto** em `scripts/transcrever.js` | Gravação → texto pela OpenAI ou Gemini (chave no `.env`). Link do YouTube: primeiro a legenda que o vídeo já tem, sem chave e sem custo; sem legenda, o áudio via yt-dlp |
 | `/quebrar` | **já vem pronto** em `scripts/entregas.js` | Confere o ENTREGAS.md: bloqueios, ordem, faixa de prazo e a próxima entrega livre |
-| `/conectar` | **já vem pronto** em `scripts/conectar.js` | `status`, `lista` e `testar <ferramenta>`: prova que a chave do `.env` funciona sem mostrar o valor |
+| `/conectar` | **já vem pronto** em `scripts/conectar.js` | `status`, `lista` e `testar <ferramenta>`: prova que a chave do `.env` funciona sem mostrar o valor; `cofre` leva a chave pra `~/.contexos/.env`, fora da pasta sincronizada |
+| o próprio sistema | **já vem pronto** em `scripts/ganchos.js`, `scripts/env.js` e `scripts/segredo.js` | Os ganchos do Claude Code (`.claude/settings.json`): barram chave escrita fora do `.env` e comando que imprimiria o `.env`, e trazem pausa e rotina vencida no início da sessão. O leitor único das chaves (pasta e cofre) e a regra única do que é segredo |
 | `/rotina` | **já vem pronto** em `scripts/rotinas.js` | Rotinas vencidas, próxima ocorrência de "toda sexta 17h", registrar e desligar |
 | `/obrigacoes` | **já vem pronto** em `scripts/obrigacoes.js` | Calendário fiscal do ano por enquadramento, ajustado pra dia útil e feriado |
 | `/projecao` | **já vem pronto** em `scripts/projecao.js` | Projeção de 3 a 6 meses em três cenários, com a spec pro gerar-planilha.js |
@@ -160,23 +161,9 @@ São os **cinco** scripts que o sistema entrega prontos. Os outros da tabela aci
 
 **Outro gerador** (Midjourney, Leonardo, Firefly, o que você já paga): não há integração, e não vale montar. Gere a imagem lá e passe o arquivo — o `/carrossel` aceita foto pronta do mesmo jeito.
 
-O `.env` é ignorado pelo git. Nenhuma chave sai daqui.
+O `.env` é ignorado pelo git. Nenhuma chave sai daqui. Se a pasta do negócio está no Google Drive, Dropbox, OneDrive ou iCloud, o `.env` sobe junto com ela pra nuvem: aí a chave mora no cofre `~/.contexos/.env`, fora da pasta (`node scripts/conectar.js cofre`), e todo script lê de lá também.
 
-**Playwright** (pra renderizar HTML em PNG) — instalado **uma vez só, aqui nessa pasta**:
-
-```bash
-cd scripts
-npm install playwright
-npx playwright install chromium
-```
-
-Cada pasta de conteúdo reaproveita essa instalação apontando o `NODE_PATH` pra cá:
-
-```bash
-NODE_PATH="../../../scripts/node_modules" node render.js
-```
-
-Isso evita um `node_modules` de centenas de MB por carrossel criado. O `node_modules/` é ignorado pelo git.
+**Render de HTML em PNG** não precisa de instalação: o `scripts/gerar-png.js` usa o Chrome, Edge ou Brave que já está na máquina, pelo mesmo canal do `ver-pagina.js`. O caminho antigo (`npm install playwright` e um Chromium de uns 150 MB) não é mais necessário.
 
 ## Como o Contex OS lida com isso
 

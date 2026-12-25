@@ -74,7 +74,7 @@ MeuNegocio/
 │                       GLOSSARIO.md (/glossario), docs/MANUAL.md (/manual-do-sistema),
 │                       blindagem-*.md (/blindar) e prototipo/ (/prototipo)
 ├── dados/                 drop zone: arquivo que você joga aqui pra ser lido
-├── scripts/               utilitários e o Playwright (ver templates/scripts.md)
+├── scripts/               utilitários que as skills rodam (ver templates/scripts.md)
 ├── biblioteca.md          índice de ativos reutilizáveis
 ├── biblioteca/cases/      case de cliente com número provado e termo (/case)
 ├── tarefas.md             pipeline
